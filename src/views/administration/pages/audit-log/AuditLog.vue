@@ -13,7 +13,9 @@
         <BlockText element="h3">
           {{ $t('administration.overview.activity.sectionTitle') }}
         </BlockText>
-        <BlockText>{{ $t('administration.overview.activity.description') }}</BlockText>
+        <BlockText>
+          {{ $t('administration.overview.activity.description') }}
+        </BlockText>
       </FlexBox>
     </FlexBox>
 
@@ -41,10 +43,6 @@
                 :label="$t('administration.overview.activity.actions.filter')"
                 @click="openActivityFilters"
               />
-
-              <BaseButton variant="surface" tone="neutral" disabled>
-                {{ $t('administration.overview.activity.actions.export') }}
-              </BaseButton>
             </FlexBox>
           </FlexBox>
         </CardListSection>
@@ -137,7 +135,6 @@ import { useAuditDetailActions } from '@/views/administration/hooks/useAuditDeta
 import { useActivityFilters } from '@/views/administration/hooks/useActivityFilters'
 
 import IconButton from '@/library/components/buttons/IconButton.vue'
-import BaseButton from '@/library/components/buttons/BaseButton.vue'
 import SearchField from '@/library/components/inputs/SearchField.vue'
 import GridBox from '@/library/components/grid/GridBox.vue'
 

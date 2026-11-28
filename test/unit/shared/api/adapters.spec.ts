@@ -47,6 +47,42 @@ describe('public library adapter', () => {
 })
 
 describe('administration adapters', () => {
+  it('hydrates a users page from a summary-only response', async () => {
+    const summary = {
+      id: userFixture.id,
+      createdAt: userFixture.createdAt,
+      version: 8,
+      identity: { email: userFixture.identity.email },
+      profile: {
+        name: { first: '', last: 'User' },
+        media: { avatar: { url: '/avatar.webp' } },
+      },
+      roles: [{ key: 'user', label: 'User' }],
+      status: { key: 'active', label: 'Active' },
+    }
+    const meta = {
+      page: 2,
+      take: 10,
+      itemCount: 11,
+      pageCount: 2,
+      hasPreviousPage: true,
+      hasNextPage: false,
+    }
+    responseData = { data: [summary], meta }
+
+    const page = await useAdministrationRoutes().users.getUsers('access', { page: 2, take: 10 })
+
+    expect(page.data).toEqual([{ ...summary, createdAt: new Date(summary.createdAt) }])
+    expect(page.data[0]?.getFullName()).toBe('User')
+    expect(page.data[0]?.getInitials()).toBe('U')
+    expect(page.meta).toEqual(meta)
+    expect(requests[0]).toMatchObject({
+      method: 'get',
+      url: 'administration/users',
+      params: { page: 2, take: 10 },
+    })
+  })
+
   it('sends version and controlled reason with the supplied key and hydrates the returned revision', async () => {
     const result = await useAdministrationRoutes().users.updateUser(
       'access',
@@ -120,8 +156,15 @@ describe('administration adapters', () => {
   )
 
   it('hydrates audit search and user activity with the default queries', async () => {
+    const actorUser = {
+      id: userFixture.id,
+      name: 'Test User',
+      email: userFixture.identity.email,
+      status: userFixture.status,
+      avatar: null,
+    }
     responseData = {
-      data: [auditFixture],
+      data: [{ ...auditFixture, actorId: actorUser.id, actorUser }],
       meta: {
         page: 1,
         take: 25,
@@ -135,6 +178,10 @@ describe('administration adapters', () => {
     const search = await audits.search('access')
     const activity = await users.activity('access', userFixture.id)
     expect(search.data[0]?.occurredAt).toBeInstanceOf(Date)
+    expect(search.data[0]?.actorUser).toEqual({ name: actorUser.name })
+    expect(search.data[0]?.actorId).toBe(actorUser.id)
+    expect(search.data[0]).not.toHaveProperty('changes')
+    expect(search.meta).toMatchObject({ page: 1, take: 25, itemCount: 1 })
     expect(activity.data[0]?.id).toBe(auditFixture.id)
     expect(requests[0]?.url).toBe('administration/audits')
     expect(requests[1]?.url).toBe('administration/users/' + userFixture.id + '/activity')
@@ -149,22 +196,95 @@ describe('administration adapters', () => {
 })
 
 describe('profile and session adapters', () => {
-  it('loads one account activity record with access and CSRF credentials', async () => {
-    responseData = auditFixture
+  it.each(['full record', 'summary'] as const)(
+    'maps account activity pagination from a %s response',
+    async (payload) => {
+      const summary = {
+        id: auditFixture.id,
+        domain: auditFixture.domain,
+        event: auditFixture.event,
+        occurredAt: auditFixture.occurredAt,
+        ipAddress: '192.0.2.10',
+        browser: 'Firefox',
+        os: 'Windows',
+        ipLocation: { city: 'Toronto', regionName: 'Ontario' },
+      }
+      const meta = {
+        page: 2,
+        take: 10,
+        itemCount: 11,
+        pageCount: 2,
+        hasPreviousPage: true,
+        hasNextPage: false,
+      }
+      responseData = {
+        data: [
+          payload === 'summary'
+            ? summary
+            : {
+                ...auditFixture,
+                ...summary,
+                ipLocation: { ...auditFixture.ipLocation, ...summary.ipLocation },
+              },
+        ],
+        meta,
+      }
 
-    const record = await useAccountRoutes().activityDetail('access', 'csrf', auditFixture.id)
+      const page = await useAccountRoutes().activity('access', 'csrf', { page: 2, take: 10 })
 
-    expect(record.id).toBe(auditFixture.id)
-    expect(record.occurredAt).toBeInstanceOf(Date)
-    expect(requests).toHaveLength(1)
-    expect(requests[0]).toMatchObject({
-      method: 'get',
-      url: `account/activity/${auditFixture.id}`,
-      withCredentials: true,
-    })
-    expect(requests[0]!.headers.get('Authorization')).toBe('Bearer access')
-    expect(requests[0]!.headers.get('X-CSRF-Token')).toBe('csrf')
-  })
+      expect(page.data).toEqual([{ ...summary, occurredAt: new Date(summary.occurredAt) }])
+      expect(page.meta).toEqual(meta)
+      expect(requests[0]).toMatchObject({
+        method: 'get',
+        url: 'account/activity',
+        params: { page: 2, take: 10 },
+      })
+    },
+  )
+
+  it.each(['full record', 'profile detail'] as const)(
+    'keeps only Profile modal fields from a %s response',
+    async (payload) => {
+      const detail = {
+        event: auditFixture.event,
+        occurredAt: auditFixture.occurredAt,
+        ipAddress: '192.0.2.10',
+        browser: 'Firefox',
+        browserVersion: '133.0',
+        device: 'Desktop',
+        os: 'Windows',
+        osVersion: '10.0',
+        ipLocation: {
+          city: 'Toronto',
+          regionName: 'Ontario',
+          regionCode: 'ON',
+          countryName: 'Canada',
+        },
+      }
+      responseData =
+        payload === 'profile detail'
+          ? detail
+          : {
+              ...auditFixture,
+              ...detail,
+              route: '/api/v1/authentication/sign-in',
+              userAgent: 'Mozilla/5.0 Firefox/133.0',
+              ipLocation: { ...auditFixture.ipLocation, ...detail.ipLocation },
+            }
+
+      const record = await useAccountRoutes().activityDetail('access', 'csrf', auditFixture.id)
+
+      expect(record).toEqual({ ...detail, occurredAt: new Date(detail.occurredAt) })
+      expect(requests).toHaveLength(1)
+      expect(requests[0]).toMatchObject({
+        method: 'get',
+        url: `account/activity/${auditFixture.id}`,
+        withCredentials: true,
+      })
+      expect(requests[0]!.headers.get('Authorization')).toBe('Bearer access')
+      expect(requests[0]!.headers.get('X-CSRF-Token')).toBe('csrf')
+    },
+  )
 
   it('hydrates the backend session array, including activity status and timestamp strings', async () => {
     responseData = [

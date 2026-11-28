@@ -356,6 +356,17 @@ export class SessionDto extends BaseDto {
   }
 }
 
+export function formatUserFullName({ first, last }: Pick<UserName, 'first' | 'last'>): string {
+  return [first, last].filter(Boolean).join(' ')
+}
+
+export function formatUserInitials({ first, last }: Pick<UserName, 'first' | 'last'>): string {
+  return [first, last]
+    .filter(Boolean)
+    .map((value) => value.charAt(0).toUpperCase())
+    .join('')
+}
+
 export class UserDto extends BaseDto {
   public readonly identity: UserIdentityDto
   public readonly profile: UserProfileDto
@@ -380,18 +391,11 @@ export class UserDto extends BaseDto {
   }
 
   public getFullName(): string {
-    const { first, last } = this.profile.name
-
-    return [first, last].filter(Boolean).join(' ')
+    return formatUserFullName(this.profile.name)
   }
 
   public getInitials(): string {
-    const { first, last } = this.profile.name
-
-    return [first, last]
-      .filter(Boolean)
-      .map((value: string): string => value.charAt(0).toUpperCase())
-      .join('')
+    return formatUserInitials(this.profile.name)
   }
 
   public getPermissions(): string[] {

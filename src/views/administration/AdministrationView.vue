@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import FixedSidebar from '@/shared/layouts/FixedSidebar.vue'
+import FixedSidebar from '@/shared/layouts/pages/FixedSidebar.vue'
 
 import AdministrationNavigation from './widgets/AdministrationNavigation.vue'
 import { administrationNavigation } from './config/navigation'

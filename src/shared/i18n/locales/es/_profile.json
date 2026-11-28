@@ -125,9 +125,7 @@
       "browser": "Navegador",
       "device": "Dispositivo",
       "location": "Ubicación",
-      "os": "Sistema operativo",
-      "route": "Ruta",
-      "userAgent": "Agente de usuario"
+      "os": "Sistema operativo"
     },
     "filters": {
       "title": "Filtros de actividad"

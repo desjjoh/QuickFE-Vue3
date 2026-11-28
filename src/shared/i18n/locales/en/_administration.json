@@ -146,6 +146,12 @@
       "stats": {
         "totalUsers": "Total users",
         "activeSessions": "Active sessions",
+        "accountActivity": "Account activity",
+        "mfaAdoption": "MFA adoption",
+        "thisMonth": "this month",
+        "acrossUsers": "Across {count} users",
+        "vsLastMonth": "vs. last month",
+        "protectedAccounts": "{count} protected accounts",
         "mostRepresentedCountry": "Most represented country",
         "primaryAgeGroup": "Primary age group",
         "inLast30Days": "in the last 30 days",
@@ -154,7 +160,31 @@
       },
       "actions": {
         "export": "Export",
-        "bulk": "Bulk actions"
+        "bulk": "Bulk actions",
+        "viewDetails": "View user details",
+        "deleteUser": "Delete user"
+      },
+      "detail": {
+        "title": "User details",
+        "personalDetails": "Personal details",
+        "account": "@:profile.page.title",
+        "userId": "User ID",
+        "roles": "Roles",
+        "noRoles": "No roles assigned",
+        "createdAt": "Account created",
+        "security": "@:profile.cards.security.title",
+        "twoFactor": "Two-factor authentication",
+        "lastEmailChange": "Last email change",
+        "lastPasswordChange": "Last password change",
+        "lastTwoFactorChange": "Last 2FA change",
+        "enabled": "Enabled",
+        "disabled": "Disabled",
+        "errors": {
+          "unavailable": "This user is no longer available.",
+          "forbidden": "You do not have permission to view this user.",
+          "unauthorized": "Sign in to view this user.",
+          "failed": "Unable to load user details."
+        }
       },
       "table": {
         "user": "User",

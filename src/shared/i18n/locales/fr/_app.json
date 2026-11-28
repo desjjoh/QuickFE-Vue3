@@ -1,6 +1,15 @@
 {
   "brand": {
-    "name": "QuickFE"
+    "ecosystem": "QuickReference",
+    "name": "QuickFE",
+    "framework": "Vue3",
+    "identity": "@:app.brand.ecosystem > @:app.brand.name > @:app.brand.framework"
+  },
+  "company": {
+    "name": "Little Knight Software, inc."
+  },
+  "footer": {
+    "copyright": "© {year} @:app.company.name"
   },
   "routes": {
     "home": "Accueil",
@@ -43,6 +52,7 @@
   "navigation": {
     "primary": "Principal",
     "more": "Plus",
-    "account": "Compte"
+    "account": "Compte",
+    "footer": "Navigation de pied de page"
   }
 }

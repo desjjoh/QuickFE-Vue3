@@ -7,7 +7,7 @@ import ModalHost from '@/library/components/modal/ModalHost.vue'
 import { useAdministrationActivityStore } from '@/views/administration/stores/activity'
 import { useModalStore } from '@/shared/stores/modal'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
-import { AuditDto } from '@/library/models/audit'
+import { AuditDto, AuditSummaryDto } from '@/library/models/audit'
 import { auditFixture } from '@test/support/api-fixtures'
 import { useAuditDetail } from '@/views/administration/hooks/useAuditDetail'
 import { deferred } from '@test/support/async'
@@ -84,6 +84,7 @@ describe('audit detail lifecycle', () => {
     const dialog = () => document.querySelector('[role=dialog]')!
     const loading = () => dialog().querySelector('[role=status]')
     expect(loading()?.textContent).toContain('Loading')
+    expect(loading()?.querySelectorAll('.loading-dots__dot[aria-hidden=true]')).toHaveLength(3)
     expect(
       document.getElementById(dialog().getAttribute('aria-labelledby')!)?.textContent,
     ).toContain('Loading')
@@ -253,7 +254,7 @@ describe('audit detail lifecycle', () => {
   it('clears table and detail state together when the page is unloaded', async () => {
     const store = useAdministrationActivityStore()
     await store.loadDetail('audit-example', 'owner')
-    store.activity = [new AuditDto(auditFixture)]
+    store.activity = [new AuditSummaryDto(auditFixture)]
     store.clear()
     expect(store.activity).toEqual([])
     expect(store.detail).toBeNull()

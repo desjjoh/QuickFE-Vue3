@@ -1,10 +1,9 @@
 import { computed, type ComputedRef, type Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { formatIsoDate, formatLocalizedDateTime } from '@/shared/helpers/date.ts'
+import { formatLocalizedDateTime } from '@/shared/helpers/date.ts'
 import type { UserDto } from '@/library/models/user'
-import { useReferenceTranslations } from '@/shared/hooks/useReferenceTranslations.ts'
-import { useFormatter } from '@/shared/hooks/useFormatter'
+import { usePersonalDetails } from '@/shared/hooks/usePersonalDetails'
 
 export type ProfileDataItem = {
   key: string
@@ -22,8 +21,7 @@ export type ProfileData = {
 
 export function useProfileData(user: Ref<UserDto>): ProfileData {
   const { locale, t } = useI18n()
-  const { genderLabel, countryLabel, timezoneLabel } = useReferenceTranslations()
-  const { formatPhoneNumber, formatAddressLineOne } = useFormatter()
+  const overviewData = usePersonalDetails(() => user.value.profile)
 
   function getLastChangedLabel(value: Date | null): string {
     return formatLocalizedDateTime(value, String(locale.value))
@@ -106,47 +104,6 @@ export function useProfileData(user: Ref<UserDto>): ProfileData {
       },
     ]
   })
-
-  const overviewData = computed<ProfileDataItem[]>(() => [
-    {
-      key: 'preferred_name',
-      label: t('profile.data.overview.preferredName'),
-      value: user.value.profile.name.preferred,
-      emptyLabel: t('profile.cards.overview.empty.preferredName'),
-    },
-    {
-      key: 'dob',
-      label: t('profile.data.overview.dateOfBirth'),
-      value: formatIsoDate(user.value.profile.personal.dob, locale.value),
-    },
-    {
-      key: 'gender',
-      label: t('profile.data.overview.gender'),
-      value: genderLabel(user.value.profile.personal.gender),
-    },
-    {
-      key: 'country',
-      label: t('profile.data.overview.country'),
-      value: countryLabel(user.value.profile.region.country),
-    },
-    {
-      key: 'timezone',
-      label: t('profile.data.overview.timezone'),
-      value: timezoneLabel(user.value.profile.region.timezone),
-    },
-    {
-      key: 'phone',
-      label: t('profile.data.overview.phone'),
-      value: formatPhoneNumber(user.value.profile.contact.phone),
-      emptyLabel: t('settings.profile.items.phone.empty'),
-    },
-    {
-      key: 'address',
-      label: t('profile.data.overview.address'),
-      value: formatAddressLineOne(user.value.profile.contact.address),
-      emptyLabel: t('settings.profile.items.address.empty'),
-    },
-  ])
 
   return {
     timelineData,

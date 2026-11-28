@@ -1,7 +1,7 @@
 <template>
   <button
     class="button-link"
-    :class="[`tone-${tone}`, `underline-${underline}`]"
+    :class="[`tone-${tone}`, `underline-${underline}`, size && `size-${size}`]"
     :type="type"
     :disabled="disabled"
   >
@@ -48,6 +48,12 @@ $link-tones: (
   text-underline-offset: 0.15em;
   cursor: pointer;
   font-weight: font-weight(semibold);
+
+  @each $size, $value in $font-size {
+    &.size-#{$size} {
+      font-size: $value;
+    }
+  }
 
   &:focus-visible {
     outline: none;

@@ -62,9 +62,9 @@ import type { CountryDto } from '@/library/models/reference'
 
 import { useReferenceTranslations } from '@/shared/hooks/useReferenceTranslations'
 
-import FormLayout from '@/shared/layouts/FormLayout.vue'
+import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
-import FormField from '@/shared/layouts/FormField.vue'
+import FormField from '@/shared/layouts/forms/FormField.vue'
 import { useFormUtil } from '@/shared/hooks/useForm.ts'
 import { validationSchema, type FormValues, type proptype } from '../types/update-country.ts'
 

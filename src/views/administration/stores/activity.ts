@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 
 import { AuditPermissions } from '@/config/permissions'
-import type { AuditDto, AuditActorType, AuditSort } from '@/library/models/audit'
+import type { AuditDto, AuditActorType, AuditSort, AuditSummaryDto } from '@/library/models/audit'
 import type { PaginationMeta } from '@/library/models/pagination'
 import type { AdministrationAuditQuery } from '@/shared/api/routes/useAdministrationRoutes'
 import { useLocalHostAPI } from '@/shared/api/useLocalhostAPI'
@@ -88,7 +88,7 @@ const defaultPagination = (): PaginationMeta => ({
 
 export const useAdministrationActivityStore = defineStore('administration-activity', {
   state: () => ({
-    activity: [] as AuditDto[],
+    activity: [] as AuditSummaryDto[],
     pagination: defaultPagination(),
     loading: false,
     requestId: crypto.randomUUID(),

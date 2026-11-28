@@ -399,10 +399,11 @@ export function useSettingsActions(t: (key: string) => string) {
         callback: modalStore.close,
         callbackSubmit: handleModalSubmit(
           async (avatar: File) => {
-            const [accessToken, csrfToken] = await Promise.all([
-              authStore.getValidAccessToken(),
-              authStore.getValidCsrfToken(),
-            ])
+            const accessToken = await authStore.getValidAccessToken()
+
+            session.assertCurrent()
+
+            const csrfToken = await authStore.getValidCsrfToken()
 
             session.assertCurrent()
 

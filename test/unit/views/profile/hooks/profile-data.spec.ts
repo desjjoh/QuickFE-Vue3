@@ -4,7 +4,7 @@ import { mountLibrary } from '@test/support/mount'
 import { buildUser, buildAudit } from '@test/support/fixtures'
 import { UserDto, PhoneDto, AddressDto } from '@/library/models/user'
 import { CountryDto } from '@/library/models/reference'
-import { AuditDto } from '@/library/models/audit'
+import { AccountActivityDetailDto, AccountActivitySummaryDto } from '@/library/models/audit'
 import { useLibraryStore } from '@/shared/stores/library'
 import { useProfileStore } from '@/views/profile/stores/profile'
 import { useFormatter } from '@/shared/hooks/useFormatter'
@@ -112,14 +112,14 @@ describe('profile formatting and reactive projections', () => {
     expect(data.overviewData.value.find((item) => item.key === 'preferred_name')?.value).toBe(
       'Preferred',
     )
-    store.feedActivity = [new AuditDto(buildAudit())]
+    store.feedActivity = [new AccountActivitySummaryDto(buildAudit())]
     expect(activity.activityItems.value).toHaveLength(1)
     store.feedActivity = []
     expect(activity.activityItems.value).toEqual([])
     expect(data.securityData.value.find((item) => item.key === '2fa')?.value).toBe('')
   })
   it('formats details for the current activity record and handles missing values', () => {
-    const record = ref<AuditDto | null>(new AuditDto(buildAudit()))
+    const record = ref<AccountActivityDetailDto | null>(new AccountActivityDetailDto(buildAudit()))
     let details!: ReturnType<typeof useProfileActivityDetails>
     mountLibrary(
       defineComponent({
@@ -133,16 +133,14 @@ describe('profile formatting and reactive projections', () => {
     expect(details.unavailable.value).toBe('Not available')
     expect(details.originFields.value.every(({ value }) => !value)).toBe(true)
 
-    record.value = new AuditDto(
+    record.value = new AccountActivityDetailDto(
       buildAudit({
-        route: '/api/v1/authentication/sign-in',
         ipAddress: '192.0.2.10',
         browser: 'Firefox',
         browserVersion: '132.0',
         device: 'Desktop',
         os: 'Windows',
         osVersion: '10.0',
-        userAgent: 'Mozilla/5.0 Firefox/132.0',
         ipLocation: {
           ...buildAudit().ipLocation,
           city: 'Toronto',
@@ -153,13 +151,11 @@ describe('profile formatting and reactive projections', () => {
       }),
     )
     expect(details.originFields.value).toEqual([
-      { key: 'detail.route', value: '/api/v1/authentication/sign-in' },
       { key: 'table.ipAddress', value: '192.0.2.10' },
       { key: 'detail.location', value: 'Toronto, Ontario, Canada' },
       { key: 'detail.browser', value: 'Firefox 132.0' },
       { key: 'detail.device', value: 'Desktop' },
       { key: 'detail.os', value: 'Windows 10.0' },
-      { key: 'detail.userAgent', value: 'Mozilla/5.0 Firefox/132.0' },
     ])
 
     record.value = null

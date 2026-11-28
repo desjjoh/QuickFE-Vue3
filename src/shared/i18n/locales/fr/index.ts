@@ -5,6 +5,7 @@ import auth from './_authentication.json'
 import common from './_common.json'
 import confirmation from './_confirmation.json'
 import errors from './_errors.json'
+import home from './_home.json'
 import library from './_library.json'
 import playground from './_playground.json'
 import template from './_template.json'
@@ -20,6 +21,7 @@ export default {
   common,
   confirmation,
   errors,
+  home,
   library,
   playground,
   profile,

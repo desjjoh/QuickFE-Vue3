@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 
-import type { AuditDto } from '@/library/models/audit'
+import type { AccountActivityDetailDto, AccountActivitySummaryDto } from '@/library/models/audit'
 import type { PaginationMeta } from '@/library/models/pagination'
 import { useLocalHostAPI } from '@/shared/api/useLocalhostAPI'
 import { useErrorMessage } from '@/shared/hooks/useErrorMessage'
@@ -23,14 +23,14 @@ const defaultPagination = (): PaginationMeta => ({
 
 export const useProfileStore = defineStore('profile', {
   state: () => ({
-    feedActivity: [] as AuditDto[],
-    tableActivity: [] as AuditDto[],
+    feedActivity: [] as AccountActivitySummaryDto[],
+    tableActivity: [] as AccountActivitySummaryDto[],
     pagination: defaultPagination(),
     loading: { feedActivity: false, tableActivity: false },
     errors: { feedActivity: null as string | null, tableActivity: null as string | null },
     requestIds: { feedActivity: crypto.randomUUID(), tableActivity: crypto.randomUUID() },
     activityDetail: {
-      detail: null as AuditDto | null,
+      detail: null as AccountActivityDetailDto | null,
       detailError: null as DetailReadError | null,
       detailOwner: null as string | null,
       detailRequestId: crypto.randomUUID(),

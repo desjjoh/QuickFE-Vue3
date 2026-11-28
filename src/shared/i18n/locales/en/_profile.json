@@ -125,9 +125,7 @@
       "browser": "Browser",
       "device": "Device",
       "location": "Location",
-      "os": "Operating system",
-      "route": "Route",
-      "userAgent": "User agent"
+      "os": "Operating system"
     },
     "filters": {
       "title": "Activity filters"

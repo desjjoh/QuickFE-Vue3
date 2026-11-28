@@ -8,6 +8,7 @@
       leading && `leading-${leading}`,
       font && `font-${font}`,
       truncate && 'is-truncated',
+      spaced && `letter-spaced`,
     ]"
   >
     <slot></slot>
@@ -25,11 +26,13 @@ type props = {
   leading?: Leading
   font?: Font
   truncate?: boolean
+  spaced?: boolean
 }
 
 withDefaults(defineProps<props>(), {
   element: 'span',
   truncate: false,
+  spaced: false,
 })
 </script>
 
@@ -76,6 +79,11 @@ $text-line-heights: (
   base: prose-line-height(base),
   lg: prose-line-height(lg),
 );
+
+.letter-spaced {
+  text-transform: uppercase;
+  letter-spacing: $letter-spaced;
+}
 
 :where(span, small, em, strong, b, i, code, mark, small) {
   color: inherit;

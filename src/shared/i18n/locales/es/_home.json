@@ -1,0 +1,14 @@
+{
+  "title": "Una base para el desarrollo moderno de aplicaciones.",
+  "description": "QuickFE Vue3 te ofrece una aplicación Vue funcional que puedes adaptar. Crea pantallas coherentes con componentes reutilizables, alterna entre los temas claro y oscuro, ofrece varios idiomas desde el principio y añade funciones con el enrutamiento y la gestión del estado ya configurados.",
+  "actions": {
+    "documentation": "Leer la documentación",
+    "source": "Ver en GitHub"
+  },
+  "version": "Actualmente {version}",
+  "technology": {
+    "vue": "Vue 3",
+    "typescript": "TypeScript",
+    "vite": "Vite"
+  }
+}

@@ -1,3 +1,6 @@
+// PUBLIC ROUTES
+import home from './_home'
+
 // DEVELOPMENT ROUTES
 import template from './_template'
 import playground from './_playground'
@@ -7,4 +10,4 @@ import administration from './_administration'
 import settings from './_settings'
 import profile from './_profile'
 
-export const routes = [profile, settings, administration, template, playground]
+export const routes = [home, profile, settings, administration, template, playground]

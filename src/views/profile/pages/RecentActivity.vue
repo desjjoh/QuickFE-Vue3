@@ -33,10 +33,6 @@
                 :label="$t('profile.activityHistory.actions.filter')"
                 @click="openActivityFilters"
               />
-
-              <BaseButton variant="surface" tone="neutral" disabled>
-                {{ $t('profile.activityHistory.actions.export') }}
-              </BaseButton>
             </FlexBox>
           </FlexBox>
         </CardListSection>
@@ -113,7 +109,6 @@ import { useProfileStore, PROFILE_ACTIVITY_DEFAULT_TAKE } from '../stores/profil
 import { useViewport } from '@/shared/hooks/useViewport'
 import { Eye, ListFilter } from '@lucide/vue'
 import IconButton from '@/library/components/buttons/IconButton.vue'
-import BaseButton from '@/library/components/buttons/BaseButton.vue'
 import SearchField from '@/library/components/inputs/SearchField.vue'
 import GridBox from '@/library/components/grid/GridBox.vue'
 import { useModalStore } from '@/shared/stores/modal'

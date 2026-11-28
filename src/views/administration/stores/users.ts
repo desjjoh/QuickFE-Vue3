@@ -1,9 +1,13 @@
 import { defineStore } from 'pinia'
 
 import type { PaginationMeta } from '@/library/models/pagination'
-import type { UserAdministrationDto } from '@/library/models/administration'
+import type {
+  UserAdministrationDto,
+  UserAdministrationSummaryDto,
+} from '@/library/models/administration'
 import { useLocalHostAPI } from '@/shared/api/useLocalhostAPI'
 import type { AdministrationUsersQuery } from '@/shared/api/routes/useAdministrationRoutes'
+import { clearDetailRead, loadDetailRead, type DetailReadError } from '@/shared/helpers/detail-read'
 import { loadAuthorizedRead } from '@/shared/helpers/load-authorized-read'
 import { UserAdministrationPermissions } from '@/config/permissions'
 
@@ -20,13 +24,29 @@ const defaultPagination = (): PaginationMeta => ({
 
 export const useAdministrationUsersStore = defineStore('administration-users', {
   state: () => ({
-    users: [] as UserAdministrationDto[],
+    users: [] as UserAdministrationSummaryDto[],
     pagination: defaultPagination(),
     loading: false,
     error: null as string | null,
     requestId: crypto.randomUUID(),
+    userDetail: {
+      detail: null as UserAdministrationDto | null,
+      detailError: null as DetailReadError | null,
+      detailOwner: null as string | null,
+      detailRequestId: crypto.randomUUID(),
+    },
   }),
   actions: {
+    clearDetail(owner?: string): void {
+      clearDetailRead(this.userDetail, owner)
+    },
+    loadDetail(userId: string, owner: string): Promise<void> {
+      return loadDetailRead(this.userDetail, owner, {
+        permissions: [UserAdministrationPermissions.READ_USERS],
+        getCredentials: (auth) => auth.getValidAccessToken(),
+        load: (token) => useLocalHostAPI().administration.users.getUser(token, userId),
+      })
+    },
     clear(): void {
       this.requestId = crypto.randomUUID()
       this.users = []

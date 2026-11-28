@@ -146,6 +146,12 @@
       "stats": {
         "totalUsers": "Nombre total d’utilisateurs",
         "activeSessions": "Sessions actives",
+        "accountActivity": "Activité des comptes",
+        "mfaAdoption": "Adoption de l’AMF",
+        "thisMonth": "ce mois-ci",
+        "acrossUsers": "Pour {count} utilisateurs",
+        "vsLastMonth": "par rapport au mois dernier",
+        "protectedAccounts": "{count} comptes protégés",
         "mostRepresentedCountry": "Pays le plus représenté",
         "primaryAgeGroup": "Tranche d’âge principale",
         "inLast30Days": "au cours des 30 derniers jours",
@@ -154,7 +160,31 @@
       },
       "actions": {
         "export": "Exporter",
-        "bulk": "Actions groupées"
+        "bulk": "Actions groupées",
+        "viewDetails": "Voir les détails de l’utilisateur",
+        "deleteUser": "Supprimer l’utilisateur"
+      },
+      "detail": {
+        "title": "Détails de l’utilisateur",
+        "personalDetails": "Détails personnels",
+        "account": "@:profile.page.title",
+        "userId": "Identifiant de l’utilisateur",
+        "roles": "Rôles",
+        "noRoles": "Aucun rôle attribué",
+        "createdAt": "Compte créé le",
+        "security": "@:profile.cards.security.title",
+        "twoFactor": "Authentification à deux facteurs",
+        "lastEmailChange": "Dernière modification de l’adresse e-mail",
+        "lastPasswordChange": "Dernière modification du mot de passe",
+        "lastTwoFactorChange": "Dernière modification de l’A2F",
+        "enabled": "Activée",
+        "disabled": "Désactivée",
+        "errors": {
+          "unavailable": "Cet utilisateur n’est plus disponible.",
+          "forbidden": "Vous n’avez pas l’autorisation de consulter cet utilisateur.",
+          "unauthorized": "Connectez-vous pour consulter cet utilisateur.",
+          "failed": "Impossible de charger les détails de l’utilisateur."
+        }
       },
       "table": {
         "user": "Utilisateur",

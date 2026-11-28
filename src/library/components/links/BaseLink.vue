@@ -1,7 +1,7 @@
 <template>
   <a
     :href="href"
-    :class="[`tone-${tone}`, `underline-${underline}`]"
+    :class="[`tone-${tone}`, `underline-${underline}`, size && `size-${size}`]"
     :target="external ? '_blank' : undefined"
     :rel="external ? 'noopener noreferrer' : undefined"
   >
@@ -10,12 +10,14 @@
 </template>
 
 <script setup lang="ts">
+import type { Size } from '../text/text'
 import type { Tone } from './links'
 
 withDefaults(
   defineProps<{
     href: string
     tone?: Tone
+    size?: Size
     external?: boolean
     underline?: 'always' | 'hover'
   }>(),
@@ -43,6 +45,12 @@ a {
   text-underline-offset: 0.15em;
   cursor: pointer;
   font-weight: font-weight(semibold);
+
+  @each $size, $value in $font-size {
+    &.size-#{$size} {
+      font-size: $value;
+    }
+  }
 
   // FOCUS
   &:focus-visible {

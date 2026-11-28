@@ -4,11 +4,19 @@
       <slot></slot>
     </div>
 
-    <footer v-if="$slots.footer" class="stacked__footer">
-      <slot name="footer"></slot>
+    <footer v-if="!hideFooter" class="stacked__footer">
+      <slot name="footer">
+        <AppFooter />
+      </slot>
     </footer>
   </div>
 </template>
+
+<script setup lang="ts">
+import AppFooter from '@/app/widgets/footer/AppFooter.vue'
+
+defineProps<{ hideFooter?: boolean }>()
+</script>
 
 <style scoped lang="scss">
 .stacked-layout {
@@ -31,7 +39,6 @@
 .stacked__footer {
   padding: space(10);
 
-  background-color: color(bg, page);
   flex-shrink: 0;
 }
 </style>

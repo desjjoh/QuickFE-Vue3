@@ -63,6 +63,9 @@ verification and release evidence.
 - [ ] **Panel navigation.** Check deep links and landing routes for administrators
       with different permissions. Cover loading, empty, forbidden, and retry
       states for each panel.
+- [ ] **Administration action reasons.** Review how administrators record reasons
+      for audited user actions. User deletion currently sends the same
+      `policy_enforcement` code for every request.
 
 ## 4. Qualify the shipped starter
 
@@ -81,5 +84,3 @@ The starter is complete when all scoped public pages and shared navigation work,
 journeys pass against disposable NestJS, required checks pass for the candidate
 commit, and the production artifact passes smoke and rollback rehearsal. Record
 hosted qualification separately.
-
-- [ ] Labels clicked do not open dropdowns

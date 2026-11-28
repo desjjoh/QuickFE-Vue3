@@ -17,7 +17,7 @@ const router = createRouter({
           error: () => null,
         },
       },
-      redirect: { name: 'template' },
+      redirect: { name: 'home' },
       component: () => import('@/app/AppFrame.vue'),
       children: [...routes],
     },

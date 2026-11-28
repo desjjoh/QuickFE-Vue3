@@ -189,8 +189,8 @@ import TextField from '@/library/components/inputs/TextField.vue'
 import FormLabel from '@/library/components/text/FormLabel.vue'
 import GridBox from '@/library/components/grid/GridBox.vue'
 import GridCell from '@/library/components/grid/GridCell.vue'
-import FormField from '@/shared/layouts/FormField.vue'
-import FormLayout from '@/shared/layouts/FormLayout.vue'
+import FormField from '@/shared/layouts/forms/FormField.vue'
+import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
 
 import {
   validationSchema,

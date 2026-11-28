@@ -60,8 +60,8 @@ import TextField from '@/library/components/inputs/TextField.vue'
 import BaseButton from '@/library/components/buttons/BaseButton.vue'
 
 import { useFormUtil } from '@/shared/hooks/useForm'
-import FormLayout from '@/shared/layouts/FormLayout.vue'
-import FormField from '@/shared/layouts/FormField.vue'
+import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
+import FormField from '@/shared/layouts/forms/FormField.vue'
 
 import { useErrorMessage } from '../hooks/useErrorMessage'
 

@@ -1,6 +1,15 @@
 {
   "brand": {
-    "name": "QuickFE"
+    "ecosystem": "QuickReference",
+    "name": "QuickFE",
+    "framework": "Vue3",
+    "identity": "@:app.brand.ecosystem > @:app.brand.name > @:app.brand.framework"
+  },
+  "company": {
+    "name": "Little Knight Software, inc."
+  },
+  "footer": {
+    "copyright": "© {year} @:app.company.name"
   },
   "routes": {
     "home": "Home",
@@ -34,7 +43,7 @@
   "loading": {
     "title": "Getting the interface ready",
     "message": "Preparing your workspace…",
-    "footer": "© 2026 LittleKnightSoftware, inc."
+    "footer": "© 2026 @:app.company.name"
   },
   "error": {
     "title": "An unexpected error has occurred",
@@ -43,6 +52,7 @@
   "navigation": {
     "primary": "Primary",
     "more": "More",
-    "account": "Account"
+    "account": "Account",
+    "footer": "Footer navigation"
   }
 }

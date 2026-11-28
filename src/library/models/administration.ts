@@ -1,5 +1,5 @@
-import { UserDto, type User } from './user'
-import type { SortOrder } from './pagination'
+import { formatUserFullName, formatUserInitials, UserDto, type User, type UserName } from './user'
+import { PaginatedDto, type Paginated, type SortOrder } from './pagination'
 
 export const administrationReasonCodes = [
   'security_response',
@@ -21,6 +21,59 @@ export class UserAdministrationDto extends UserDto {
   public constructor(payload: UserAdministration) {
     super(payload)
     this.version = payload.version
+  }
+}
+
+export type UserAdministrationSummary = Pick<UserAdministration, 'id' | 'createdAt' | 'version'> & {
+  identity: Pick<User['identity'], 'email'>
+  profile: {
+    name: Pick<UserName, 'first' | 'last'>
+    media: { avatar: { url: string } | null }
+  }
+  roles: Pick<User['roles'][number], 'key' | 'label'>[]
+  status: Pick<User['status'], 'key' | 'label'>
+}
+
+export class UserAdministrationSummaryDto {
+  public readonly id: string
+  public readonly createdAt: Date
+  public readonly version: number
+  public readonly identity: UserAdministrationSummary['identity']
+  public readonly profile: UserAdministrationSummary['profile']
+  public readonly roles: UserAdministrationSummary['roles']
+  public readonly status: UserAdministrationSummary['status']
+
+  public constructor(payload: UserAdministrationSummary) {
+    const { first, last } = payload.profile.name
+    const { avatar } = payload.profile.media
+
+    this.id = payload.id
+    this.createdAt = new Date(payload.createdAt)
+    this.version = payload.version
+    this.identity = { email: payload.identity.email }
+    this.profile = {
+      name: { first, last },
+      media: { avatar: avatar ? { url: avatar.url } : null },
+    }
+    this.roles = payload.roles.map(({ key, label }) => ({ key, label }))
+    this.status = { key: payload.status.key, label: payload.status.label }
+  }
+
+  public getFullName(): string {
+    return formatUserFullName(this.profile.name)
+  }
+
+  public getInitials(): string {
+    return formatUserInitials(this.profile.name)
+  }
+}
+
+export class UserAdministrationSummaryPageDto extends PaginatedDto<
+  UserAdministrationSummaryDto,
+  UserAdministrationSummary
+> {
+  public constructor(payload: Paginated<UserAdministrationSummary>) {
+    super(payload, UserAdministrationSummaryDto)
   }
 }
 

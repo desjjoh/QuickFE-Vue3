@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
-import { AxiosError, type AxiosInstance } from 'axios'
+import { AxiosError, type AxiosAdapter, type AxiosInstance } from 'axios'
 import { flushPromises } from '@vue/test-utils'
 import { buildUser } from '@test/support/fixtures'
 import { deferred, useTestClock } from '@test/support/async'
@@ -114,6 +114,57 @@ beforeEach(async () => {
 })
 
 describe('real auth store and interceptor recovery', () => {
+  it.each(['expired', 'already refreshing'] as const)(
+    'waits for %s access credentials before reusing CSRF for avatar upload',
+    async (state) => {
+      const { useSettingsActions } = await import('@/views/settings/hooks/useProfileActions')
+      const { useModalStore } = await import('@/shared/stores/modal')
+      const modal = useModalStore()
+      const refreshResponse = deferred<ReturnType<typeof credentials>>()
+      pendingRefresh = refreshResponse.promise
+      const getCsrf = vi.spyOn(auth, 'getValidCsrfToken')
+      const adapter = instance.defaults.adapter as AxiosAdapter
+      const upload = vi.fn<AxiosAdapter>(async (config) => ({
+        data: credentials('fresh-access').user,
+        status: 201,
+        statusText: 'Created',
+        headers: {},
+        config,
+      }))
+      instance.defaults.adapter = (config) =>
+        config.url === 'account/profile/avatar' ? upload(config) : adapter(config)
+
+      if (state === 'expired') vi.setSystemTime(Date.now() + 100_000)
+      const refreshing = state === 'already refreshing' ? auth.verifyToken() : undefined
+      if (refreshing) await flushPromises()
+
+      useSettingsActions((key) => key).updateAvatar()
+      const submit = modal.getOptions.props?.callbackSubmit as (file: File) => Promise<void>
+      const submitting = submit(new File(['avatar'], 'avatar.png', { type: 'image/png' }))
+      await flushPromises()
+      const duringRefresh = {
+        csrfReads: getCsrf.mock.calls.length,
+        csrfRequests,
+        refreshes,
+        uploads: upload.mock.calls.length,
+      }
+
+      refreshResponse.resolve(credentials('fresh-access'))
+      await Promise.all([submitting, refreshing])
+
+      expect(duringRefresh).toEqual({ csrfReads: 1, csrfRequests: 1, refreshes: 1, uploads: 0 })
+      expect(getCsrf).toHaveBeenCalledTimes(2)
+      expect(csrfRequests).toBe(1)
+      expect(refreshes).toBe(1)
+      expect(upload).toHaveBeenCalledOnce()
+      const [config] = upload.mock.calls[0]!
+      expect(config.headers.get('Authorization')).toBe('Bearer fresh-access')
+      expect(config.headers.get('X-CSRF-Token')).toBe('csrf-1')
+      expect(modal.isOpen).toBe(false)
+      modal.completeClose()
+    },
+  )
+
   it('renews a mismatched CSRF pair once before refreshing without changing session ownership', async () => {
     const key = auth.$sessionKey
     rotateCsrf = true

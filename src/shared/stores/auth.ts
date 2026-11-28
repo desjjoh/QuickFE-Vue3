@@ -538,7 +538,9 @@ export const useAuthStore: StoreDef = defineStore('auth', {
       assertSession(this, this.$sessionKey)
       const session = this.isAuthenticated ? createSessionScope(this) : undefined
 
-      if (this.$access_token && this.$access_token.exp > Date.now() / second)
+      const refreshing = runtime(this).refresh?.key === this.$sessionKey
+
+      if (!refreshing && this.$access_token && this.$access_token.exp > Date.now() / second)
         return this.$access_token.token
       await this.verifyToken()
       session?.assertCurrent()

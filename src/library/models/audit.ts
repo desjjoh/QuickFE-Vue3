@@ -135,9 +135,6 @@ export interface AuditRecord {
   updatedAt: string
 }
 
-// The current backend returns the same audit event DTO for account activity.
-export type CurrentUserActivityRecord = AuditRecord
-
 export class AuditIpLocationDto {
   public readonly ip: string | null
   public readonly countryCode: string | null
@@ -236,8 +233,109 @@ export class AuditPageDto extends PaginatedDto<AuditDto, AuditRecord> {
   }
 }
 
-export type AccountActivityResponse = AuditPageDto
+export type AccountActivitySummaryRecord = Pick<
+  AuditRecord,
+  'id' | 'domain' | 'event' | 'occurredAt' | 'ipAddress' | 'browser' | 'os'
+> & {
+  ipLocation: Pick<AuditIpLocationRecord, 'city' | 'regionName'>
+}
+
+export type AuditSummaryRecord = AccountActivitySummaryRecord &
+  Pick<AuditRecord, 'actorId' | 'actorType'> & {
+    actorUser: Pick<AuditUser, 'name'> | null
+  }
+
+export class AccountActivitySummaryDto {
+  public readonly id: string
+  public readonly domain: string
+  public readonly event: string
+  public readonly occurredAt: Date
+  public readonly ipAddress: string | null
+  public readonly browser: string | null
+  public readonly os: string | null
+  public readonly ipLocation: AccountActivitySummaryRecord['ipLocation']
+
+  public constructor(payload: AccountActivitySummaryRecord) {
+    this.id = payload.id
+    this.domain = payload.domain
+    this.event = payload.event
+    this.occurredAt = new Date(payload.occurredAt)
+    this.ipAddress = payload.ipAddress
+    this.browser = payload.browser
+    this.os = payload.os
+    this.ipLocation = { city: payload.ipLocation.city, regionName: payload.ipLocation.regionName }
+  }
+}
+
+export class AuditSummaryDto extends AccountActivitySummaryDto {
+  public readonly actorId: string | null
+  public readonly actorType: AuditActorType
+  public readonly actorUser: AuditSummaryRecord['actorUser']
+
+  public constructor(payload: AuditSummaryRecord) {
+    super(payload)
+    this.actorId = payload.actorId
+    this.actorType = payload.actorType
+    this.actorUser = payload.actorUser ? { name: payload.actorUser.name } : null
+  }
+}
+
+export class AccountActivitySummaryPageDto extends PaginatedDto<
+  AccountActivitySummaryDto,
+  AccountActivitySummaryRecord
+> {
+  public constructor(payload: Paginated<AccountActivitySummaryRecord>) {
+    super(payload, AccountActivitySummaryDto)
+  }
+}
+
+export class AuditSummaryPageDto extends PaginatedDto<AuditSummaryDto, AuditSummaryRecord> {
+  public constructor(payload: Paginated<AuditSummaryRecord>) {
+    super(payload, AuditSummaryDto)
+  }
+}
+
 export type AuditPage = AuditPageDto
+
+export type AccountActivityDetailRecord = Pick<
+  AuditRecord,
+  | 'event'
+  | 'occurredAt'
+  | 'ipAddress'
+  | 'browser'
+  | 'browserVersion'
+  | 'device'
+  | 'os'
+  | 'osVersion'
+> & {
+  ipLocation: Pick<AuditIpLocationRecord, 'city' | 'regionName' | 'regionCode' | 'countryName'>
+}
+
+export class AccountActivityDetailDto {
+  public readonly event: string
+  public readonly occurredAt: Date
+  public readonly ipAddress: string | null
+  public readonly browser: string | null
+  public readonly browserVersion: string | null
+  public readonly device: string | null
+  public readonly os: string | null
+  public readonly osVersion: string | null
+  public readonly ipLocation: AccountActivityDetailRecord['ipLocation']
+
+  public constructor(payload: AccountActivityDetailRecord) {
+    const { city, regionName, regionCode, countryName } = payload.ipLocation
+
+    this.event = payload.event
+    this.occurredAt = new Date(payload.occurredAt)
+    this.ipAddress = payload.ipAddress
+    this.browser = payload.browser
+    this.browserVersion = payload.browserVersion
+    this.device = payload.device
+    this.os = payload.os
+    this.osVersion = payload.osVersion
+    this.ipLocation = { city, regionName, regionCode, countryName }
+  }
+}
 
 export type AuditSort = 'occurredAt' | 'createdAt' | 'domain' | 'event' | 'actorType'
 

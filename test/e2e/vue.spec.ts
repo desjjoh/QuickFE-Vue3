@@ -269,22 +269,18 @@ test('keeps the profile feed and table isolated and leaves settings for account 
   await expect(dialog.getByText('Signed in', { exact: true })).toBeVisible()
   const origin = dialog.locator('dl').last()
   await expect(origin.locator('dt')).toHaveText([
-    'Route',
     'IP address',
     'Location',
     'Browser',
     'Device',
     'Operating system',
-    'User agent',
   ])
   await expect(origin.locator('dd')).toHaveText([
-    '/api/v1/authentication/sign-in',
     '192.0.2.10',
     'Toronto, ON, Canada',
     'Firefox 133.0',
     'Desktop',
     'Windows 10.0',
-    'Mozilla/5.0 Firefox/132.0',
   ])
   await expect(dialog.getByText('internal-request-example', { exact: true })).toHaveCount(0)
   await page.keyboard.press('Escape')
@@ -389,11 +385,15 @@ test('navigates administration sections and their nested tabs', async ({
     })
   })
   const requests: string[] = []
+  const deletions: { method: string; key?: string; payload: unknown }[] = []
+  let deleted = false
   await page.route('**/api/v1/administration/**', (route) => {
     requests.push(new URL(route.request().url()).pathname)
+    const showUser = route.request().url().includes('/administration/users') && !deleted
+
     return route.fulfill({
       json: {
-        data: route.request().url().includes('/administration/users')
+        data: showUser
           ? [
               {
                 ...userFixture,
@@ -402,20 +402,46 @@ test('navigates administration sections and their nested tabs', async ({
                   { ...admin.roles[0], key: 'user', label: 'Untranslated user' },
                   { ...admin.roles[0], label: 'Untranslated administrator' },
                 ],
-                status: { ...userFixture.status, key: 'deleted', label: 'Untranslated deleted' },
+                status: { ...userFixture.status, key: 'locked', label: 'Untranslated locked' },
               },
             ]
           : [],
         meta: {
           page: 1,
           take: 10,
-          itemCount: route.request().url().includes('/administration/users') ? 1 : 0,
+          itemCount: showUser ? 1 : 0,
           pageCount: 1,
           hasPreviousPage: false,
           hasNextPage: false,
         },
       },
     })
+  })
+  let releaseUserDetail!: () => void
+  const userDetailPending = new Promise<void>((resolve) => {
+    releaseUserDetail = resolve
+  })
+  await page.route(`**/api/v1/administration/users/${userFixture.id}`, async (route) => {
+    await userDetailPending
+    return route.fulfill({
+      json: {
+        ...userFixture,
+        version: 2,
+        roles: [admin.roles[0], { ...admin.roles[0], key: 'user', label: 'User' }],
+        metadata: { ...userFixture.metadata, lastSignIn: timestamp, mfaEnabled: true },
+      },
+    })
+  })
+  await page.route(`**/api/v1/administration/users/${userFixture.id}/delete`, (route) => {
+    const request = route.request()
+
+    deletions.push({
+      method: request.method(),
+      key: request.headers()['idempotency-key'],
+      payload: request.postDataJSON(),
+    })
+    deleted = true
+    return route.fulfill({ status: 204 })
   })
   await page.goto('/administration')
   await expect(page).toHaveURL(/\/administration\/overview\/dashboard$/)
@@ -434,7 +460,7 @@ test('navigates administration sections and their nested tabs', async ({
     page.locator('tbody .badge').getByText('Administrator', { exact: true }),
   ).toBeVisible()
   await expect(
-    page.locator('tbody .badge.tone-danger').getByText('Deleted', { exact: true }),
+    page.locator('tbody .badge.tone-warning').getByText('Locked', { exact: true }),
   ).toBeVisible()
   await expect(nav.getByRole('link', { name: 'Users', exact: true })).toHaveClass(/is-active/)
   await checkAccessibility('identity-table', '.data-table')
@@ -446,6 +472,60 @@ test('navigates administration sections and their nested tabs', async ({
   await selectAll.press('Space')
   await expect(rowSelection).not.toBeChecked()
   await verifyStickyPrimaryColumn(page, true)
+  const viewUser = page.getByRole('button', { name: 'View user details', exact: true })
+  const userDialog = page.getByRole('dialog', { name: 'User details', exact: true })
+  await viewUser.press('Enter')
+  try {
+    const loadingDialog = page.getByRole('dialog')
+
+    await expect(loadingDialog.getByRole('status')).toHaveText(/Loading/)
+    await expect(loadingDialog.locator('dl')).toHaveCount(0)
+  } finally {
+    releaseUserDetail()
+  }
+  await expect(userDialog.getByText('Test User', { exact: true })).toBeVisible()
+  await expect(userDialog.getByText(userFixture.identity.email, { exact: true })).toBeVisible()
+  const account = userDialog.locator('dl').first()
+  await expect(account.locator('dt')).toHaveText(['User ID', 'Roles', 'Status', 'Account created'])
+  const roleList = account.locator('dd').nth(1).locator('.flex-box')
+  await expect(roleList).toHaveCSS('flex-direction', 'column')
+  await expect(roleList).toHaveCSS('align-items', /^(flex-end|flow-end)$/)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(roleList).toHaveCSS('align-items', /^(flex-start|flow-start)$/)
+  await page.setViewportSize({ width: 1600, height: 1000 })
+  await expect(account.locator('dd').nth(2)).toHaveText('Active')
+  await expect(userDialog.getByText(userFixture.id, { exact: true })).toBeVisible()
+  await expect(userDialog.getByText('Administrator', { exact: true })).toBeVisible()
+  await expect(userDialog.getByText('User', { exact: true })).toBeVisible()
+  await expect(userDialog.getByText('Account created', { exact: true })).toBeVisible()
+  await expect(userDialog.getByText('Last sign-in', { exact: true })).toBeVisible()
+  await expect(userDialog.getByText('Two-factor authentication', { exact: true })).toBeVisible()
+  await expect(userDialog.getByText('Enabled', { exact: true })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(userDialog).toBeHidden()
+  await expect(viewUser).toBeFocused()
+  const deleteUser = page.getByRole('button', { name: 'Delete user', exact: true })
+  const confirmation = page.getByRole('dialog', { name: 'Permanently delete', exact: true })
+
+  await deleteUser.click()
+  await expect(confirmation.getByPlaceholder('permanently delete')).toBeVisible()
+  await expect(confirmation.getByRole('combobox')).toHaveCount(0)
+  await confirmation.getByRole('button', { name: 'Cancel', exact: true }).click()
+  await expect(confirmation).toBeHidden()
+  expect(deletions).toEqual([])
+
+  await deleteUser.click()
+  await confirmation.getByPlaceholder('permanently delete').fill('permanently delete')
+  await confirmation.getByRole('button', { name: 'Delete', exact: true }).click()
+  await expect(confirmation).toBeHidden()
+  await expect(deleteUser).toHaveCount(0)
+  expect(deletions).toEqual([
+    {
+      method: 'POST',
+      key: expect.any(String),
+      payload: { expected_version: 1, reason_code: 'policy_enforcement' },
+    },
+  ])
   await nav.getByRole('link', { name: 'Overview', exact: true }).click()
   await expect(page).toHaveURL(/\/administration\/overview\/dashboard$/)
   await nav.getByRole('link', { name: 'Audit log', exact: true }).click()
@@ -457,7 +537,11 @@ test('navigates administration sections and their nested tabs', async ({
   await expect(page.getByText('No audit events found.', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeVisible()
   expect(refreshCount).toBe(1)
-  expect(requests).toEqual(['/api/v1/administration/users', '/api/v1/administration/audits'])
+  expect(requests).toEqual([
+    '/api/v1/administration/users',
+    '/api/v1/administration/users',
+    '/api/v1/administration/audits',
+  ])
 })
 
 test.describe('administration audit details', () => {

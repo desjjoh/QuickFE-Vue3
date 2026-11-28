@@ -1,7 +1,7 @@
 import { computed, type ComputedRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { ActivityTimelineItemData } from '@/library/components/timeline/ActivityTimeline.vue'
-import type { AuditDto } from '@/library/models/audit'
+import type { AccountActivityDetailDto } from '@/library/models/audit'
 import { useProfileStore } from '../stores/profile'
 import { useAuditPresentation } from '@/shared/hooks/useAuditPresentation'
 
@@ -26,7 +26,7 @@ export function useProfileActivity(): ProfileActivity {
   return { activityItems }
 }
 
-export function useProfileActivityDetails(record: () => AuditDto | null) {
+export function useProfileActivityDetails(record: () => AccountActivityDetailDto | null) {
   const { t } = useI18n()
 
   const unavailable = computed(() => t('profile.data.security.notAvailable'))
@@ -38,7 +38,6 @@ export function useProfileActivityDetails(record: () => AuditDto | null) {
     const { city, regionName, regionCode, countryName } = item.ipLocation
 
     return [
-      { key: 'detail.route', value: item.route },
       { key: 'table.ipAddress', value: item.ipAddress },
       {
         key: 'detail.location',
@@ -50,7 +49,6 @@ export function useProfileActivityDetails(record: () => AuditDto | null) {
       },
       { key: 'detail.device', value: item.device },
       { key: 'detail.os', value: [item.os, item.osVersion].filter(Boolean).join(' ') },
-      { key: 'detail.userAgent', value: item.userAgent },
     ]
   })
 

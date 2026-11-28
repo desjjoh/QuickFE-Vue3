@@ -44,7 +44,7 @@ type Reference = {
   countryLabel: (country: CountryDto) => string
   genderLabel: (gender: GenderDto) => string
   regionLabel: (region: RegionDto) => string
-  roleLabel: (role: RoleDto) => string
+  roleLabel: (role: Pick<RoleDto, 'key' | 'label'>) => string
   timezoneLabel: (timezone: TimezoneDto) => string
   statusLabel: (status: Pick<AccountStatusDto, 'key' | 'label'>) => string
   activityDomainLabel: (domain: string) => string
@@ -76,7 +76,7 @@ export function useReferenceTranslations(): Reference {
     )
   }
 
-  function roleLabel(role: RoleDto): string {
+  function roleLabel(role: Pick<RoleDto, 'key' | 'label'>): string {
     return translateReference(`library.roles.${normalizeKey(role.key)}`, role.label)
   }
 

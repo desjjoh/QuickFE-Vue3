@@ -1,6 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
-import { AuditPageDto, type AuditRecord } from '@/library/models/audit'
+import {
+  AccountActivityDetailDto,
+  AccountActivitySummaryPageDto,
+  type AuditRecord,
+} from '@/library/models/audit'
+import { buildAudit } from '@test/support/fixtures'
 import { useProfileStore } from '@/views/profile/stores/profile'
 import { deferred as rejectable } from '@test/support/async'
 import { flushPromises } from '@vue/test-utils'
@@ -23,7 +28,7 @@ vi.mock('@/shared/api/useLocalhostAPI', () => ({
 }))
 vi.mock('@/shared/stores/auth', () => ({ useAuthStore: () => mocks.auth }))
 
-function page(id: string, take: number): AuditPageDto {
+function page(id: string, take: number): AccountActivitySummaryPageDto {
   const timestamp = '2026-10-12T12:00:00.000Z'
   const record: AuditRecord = {
     id,
@@ -68,7 +73,7 @@ function page(id: string, take: number): AuditPageDto {
     createdAt: timestamp,
     updatedAt: timestamp,
   }
-  return new AuditPageDto({
+  return new AccountActivitySummaryPageDto({
     data: [record],
     meta: { page: 1, take, itemCount: 1, pageCount: 1, hasPreviousPage: false, hasNextPage: false },
   })
@@ -95,8 +100,8 @@ beforeEach(() => {
 describe('profile activity page state', () => {
   it('clears replaced detail and discards an older response without affecting the activity list', async () => {
     const store = useProfileStore()
-    const previous = page('previous', 10).data[0]!
-    const next = page('next', 10).data[0]!
+    const previous = new AccountActivityDetailDto(buildAudit({ browser: 'Firefox' }))
+    const next = new AccountActivityDetailDto(buildAudit({ browser: 'Safari' }))
     const late = rejectable<typeof previous>()
     const pending = rejectable<typeof next>()
     mocks.activity.mockResolvedValueOnce(page('table', 10))
@@ -105,22 +110,22 @@ describe('profile activity page state', () => {
       .mockReturnValueOnce(late.promise)
       .mockReturnValueOnce(pending.promise)
     await store.loadActivity('tableActivity')
-    await store.loadActivityDetail(previous.id, 'previous-owner')
-    expect(store.activityDetail.detail?.id).toBe(previous.id)
+    await store.loadActivityDetail('previous', 'previous-owner')
+    expect(store.activityDetail.detail).toEqual(previous)
 
-    const oldRequest = store.loadActivityDetail(previous.id, 'previous-owner')
+    const oldRequest = store.loadActivityDetail('previous', 'previous-owner')
     await flushPromises()
-    const newRequest = store.loadActivityDetail(next.id, 'next-owner')
+    const newRequest = store.loadActivityDetail('next', 'next-owner')
     expect(store.activityDetail.detail).toBeNull()
     store.clearActivityDetail('previous-owner')
     late.resolve(previous)
     await oldRequest
     expect(store.activityDetail.detail).toBeNull()
-    expect(mocks.activityDetail).toHaveBeenLastCalledWith('access', 'csrf', next.id)
+    expect(mocks.activityDetail).toHaveBeenLastCalledWith('access', 'csrf', 'next')
 
     pending.resolve(next)
     await newRequest
-    expect(store.activityDetail.detail?.id).toBe(next.id)
+    expect(store.activityDetail.detail).toEqual(next)
     expect(store.tableActivity[0]?.id).toBe('table')
     store.clearActivityDetail('next-owner')
     expect(store.activityDetail.detail).toBeNull()
@@ -136,7 +141,7 @@ describe('profile activity page state', () => {
       expect(store.errors[target]).toBeTruthy()
       expect(store[target]).toEqual([])
       expect(store.loading[target]).toBe(false)
-      const old = rejectable<AuditPageDto>()
+      const old = rejectable<AccountActivitySummaryPageDto>()
       mocks.activity.mockReturnValueOnce(old.promise).mockResolvedValueOnce(page('recovered', 10))
       const pending = store.loadActivity(target)
       await flushPromises()
@@ -153,7 +158,7 @@ describe('profile activity page state', () => {
     async (phase) => {
       const store = useProfileStore()
       const token = rejectable<string>()
-      const result = rejectable<AuditPageDto>()
+      const result = rejectable<AccountActivitySummaryPageDto>()
       if (phase === 'credentials') mocks.auth.getValidAccessToken.mockReturnValueOnce(token.promise)
       else mocks.activity.mockReturnValueOnce(result.promise)
       const pending = store.loadActivity('tableActivity')
@@ -187,8 +192,8 @@ describe('profile activity page state', () => {
   })
   it('loads the feed and table concurrently and cleans each page independently', async () => {
     const profile = useProfileStore()
-    const feed = deferred<AuditPageDto>()
-    const table = deferred<AuditPageDto>()
+    const feed = deferred<AccountActivitySummaryPageDto>()
+    const table = deferred<AccountActivitySummaryPageDto>()
     mocks.activity.mockReturnValueOnce(feed.promise).mockReturnValueOnce(table.promise)
     const pendingFeed = profile.loadActivity('feedActivity', { page: 1, take: 5 })
     await vi.waitFor(() => expect(mocks.activity).toHaveBeenCalledTimes(1))
@@ -217,7 +222,7 @@ describe('profile activity page state', () => {
     'ignores late responses after %s is cleared',
     async (target) => {
       const store = useProfileStore()
-      const response = deferred<AuditPageDto>()
+      const response = deferred<AccountActivitySummaryPageDto>()
       mocks.activity.mockReturnValue(response.promise)
       const pending = store.loadActivity(target, { take: 5 })
       await vi.waitFor(() => expect(mocks.activity).toHaveBeenCalledTimes(1))
@@ -231,8 +236,8 @@ describe('profile activity page state', () => {
 
   it('prevents an older table response from replacing a newer request or clearing its loading state', async () => {
     const store = useProfileStore()
-    const older = deferred<AuditPageDto>()
-    const newer = deferred<AuditPageDto>()
+    const older = deferred<AccountActivitySummaryPageDto>()
+    const newer = deferred<AccountActivitySummaryPageDto>()
     mocks.activity.mockReturnValueOnce(older.promise).mockReturnValueOnce(newer.promise)
     const first = store.loadActivity('tableActivity', { page: 1 })
     await vi.waitFor(() => expect(mocks.activity).toHaveBeenCalledTimes(1))

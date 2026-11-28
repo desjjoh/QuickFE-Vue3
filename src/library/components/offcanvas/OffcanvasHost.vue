@@ -38,7 +38,7 @@
 
                 <template #fallback>
                   <div :id="titleId" class="offcanvas__loading" role="status">
-                    {{ $t('common.loading') }}
+                    <LoadingDots />
                   </div>
                 </template>
               </Suspense>
@@ -59,6 +59,7 @@ import { X } from '@lucide/vue'
 import { useOffcanvas } from '@/shared/stores/offcanvas'
 
 import IconButton from '../buttons/IconButton.vue'
+import LoadingDots from '../progress/LoadingDots.vue'
 
 type OffcanvasSide = 'left' | 'right' | 'top' | 'bottom'
 type OffcanvasSize = 'sm' | 'md' | 'lg' | 'xl' | 'full'

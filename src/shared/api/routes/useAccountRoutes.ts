@@ -18,11 +18,11 @@ import type {
 } from '@/library/models/mfa'
 import type { EmailOtpChallenge, VerifyEmailOtpInput } from '@/library/models/email-otp'
 import {
-  AuditDto,
-  AuditPageDto,
+  AccountActivityDetailDto,
+  AccountActivitySummaryPageDto,
   AccountActivityQueryDto,
-  type AccountActivityResponse,
-  type CurrentUserActivityRecord,
+  type AccountActivitySummaryRecord,
+  type AccountActivityDetailRecord,
   type AccountActivityQuery,
 } from '@/library/models/audit'
 import type { Paginated } from '@/library/models/pagination'
@@ -49,8 +49,12 @@ export interface AccountRoutes {
     accessToken: string,
     csrfToken: string,
     query?: AccountActivityQuery,
-  ) => Promise<AccountActivityResponse>
-  activityDetail: (accessToken: string, csrfToken: string, id: string) => Promise<AuditDto>
+  ) => Promise<AccountActivitySummaryPageDto>
+  activityDetail: (
+    accessToken: string,
+    csrfToken: string,
+    id: string,
+  ) => Promise<AccountActivityDetailDto>
   changePassword: (
     accessToken: string,
     csrfToken: string,
@@ -126,26 +130,26 @@ export function useAccountRoutes(): AccountRoutes {
     accessToken: string,
     csrfToken: string,
     query: AccountActivityQuery = {},
-  ): Promise<AccountActivityResponse> {
+  ): Promise<AccountActivitySummaryPageDto> {
     return instance
-      .get<Paginated<CurrentUserActivityRecord>>('account/activity', {
+      .get<Paginated<AccountActivitySummaryRecord>>('account/activity', {
         ...protectedConfig(accessToken, csrfToken),
         params: { ...new AccountActivityQueryDto(query) },
       })
-      .then(({ data }) => new AuditPageDto(data))
+      .then(({ data }) => new AccountActivitySummaryPageDto(data))
   }
 
   async function activityDetail(
     accessToken: string,
     csrfToken: string,
     id: string,
-  ): Promise<AuditDto> {
+  ): Promise<AccountActivityDetailDto> {
     return instance
-      .get<CurrentUserActivityRecord>(
+      .get<AccountActivityDetailRecord>(
         `account/activity/${encodeURIComponent(id)}`,
         protectedConfig(accessToken, csrfToken),
       )
-      .then(parseResponse(AuditDto))
+      .then(parseResponse(AccountActivityDetailDto))
   }
 
   async function updateMfa(
