@@ -3,42 +3,42 @@
     <FlexBox direction="column" :gap="6" grow>
       <FlexBox direction="column" :gap="4">
         <BlockText element="h2">{{ $t('administration.identity.layout.title') }}</BlockText>
-        <MediaGrid>
+        <MediaGrid v-if="metrics">
           <StatCard
             :title="$t('administration.identity.users.stats.totalUsers')"
-            :value="$n(metrics.totalUsers)"
-            :change="$n(metrics.newUsersThisMonth, { signDisplay: 'exceptZero' })"
-            :trend="trendFor(metrics.newUsersThisMonth)"
-            :footer-text="$t('administration.identity.users.stats.thisMonth')"
+            :value="$n(metrics.users.total)"
+            :change="$n(userChange, { signDisplay: 'exceptZero' })"
+            :trend="trendFor(userChange)"
+            :trend-tone="userChange === 0 ? 'warning' : undefined"
+            :footer-text="$t('administration.identity.users.stats.vsLast30Days')"
           />
           <StatCard
             :title="$t('administration.identity.users.stats.activeSessions')"
-            :value="$n(metrics.activeSessions)"
+            :value="$n(metrics.sessions.active)"
             :footer-text="
               $t('administration.identity.users.stats.acrossUsers', {
-                count: $n(metrics.usersWithActiveSessions),
+                count: $n(metrics.sessions.usersWithActiveSessions),
               })
             "
           />
           <StatCard
             :title="$t('administration.identity.users.stats.accountActivity')"
-            :value="$n(metrics.accountActivity)"
-            :change="
-              $n(metrics.activityChange, {
-                style: 'percent',
-                maximumFractionDigits: 1,
-                signDisplay: 'exceptZero',
-              })
-            "
-            :trend="trendFor(metrics.activityChange)"
-            :footer-text="$t('administration.identity.users.stats.vsLastMonth')"
+            :value="$n(metrics.activity.last30Days)"
+            :change="$n(activityChange, { signDisplay: 'exceptZero' })"
+            :trend="trendFor(activityChange)"
+            :trend-tone="activityChange === 0 ? 'warning' : undefined"
+            :footer-text="$t('administration.identity.users.stats.vsLast30Days')"
           />
           <StatCard
             :title="$t('administration.identity.users.stats.mfaAdoption')"
-            :value="$n(metrics.mfaAdoption, { style: 'percent', maximumFractionDigits: 1 })"
+            :value="
+              mfaAdoption === null
+                ? '—'
+                : $n(mfaAdoption, { style: 'percent', maximumFractionDigits: 1 })
+            "
             :footer-text="
               $t('administration.identity.users.stats.protectedAccounts', {
-                count: $n(metrics.mfaProtectedUsers),
+                count: $n(metrics.mfa.enabledUsers),
               })
             "
           />
@@ -57,6 +57,8 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
 import StatCard from '@/library/components/card/StatCard.vue'
 import MediaGrid from '@/library/components/grid/MediaGrid.vue'
 import Tab from '@/library/components/tabs/TabRouter.vue'
@@ -66,27 +68,12 @@ import TabLayout from '@/library/components/tabs/TabLayout.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
 import CenteredLayout from '@/shared/layouts/pages/CenteredLayout.vue'
 
-interface UserManagementMetrics {
-  totalUsers: number
-  newUsersThisMonth: number
-  activeSessions: number
-  usersWithActiveSessions: number
-  accountActivity: number
-  activityChange: number
-  mfaAdoption: number
-  mfaProtectedUsers: number
-}
+import { useAdministrationUsersStore } from '@/views/administration/stores/users'
 
-const metrics: UserManagementMetrics = {
-  totalUsers: 1284,
-  newUsersThisMonth: 42,
-  activeSessions: 214,
-  usersWithActiveSessions: 187,
-  accountActivity: 4291,
-  activityChange: 0.124,
-  mfaAdoption: 0.784,
-  mfaProtectedUsers: 1007,
-}
+const { metrics } = storeToRefs(useAdministrationUsersStore())
+const userChange = computed(() => metrics.value?.getUserChange() ?? 0)
+const activityChange = computed(() => metrics.value?.getActivityChange() ?? 0)
+const mfaAdoption = computed(() => metrics.value?.getMfaAdoption() ?? null)
 
 function trendFor(change: number): 'up' | 'down' | 'neutral' {
   if (change > 0) return 'up'

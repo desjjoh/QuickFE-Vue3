@@ -12,13 +12,49 @@ import {
 } from '@/library/models/audit'
 import {
   UserAdministrationDto,
+  UserAdministrationMetricsDto,
   UpdateUserAdministrationDto,
   UserAdministrationActionDto,
   AdministrationUsersQueryDto,
+  SessionDto,
+  UserMetadataDto,
+  type Session,
   type UserAdministration,
-} from '@/library/models/administration'
-import { SessionDto, UserMetadataDto, type Session } from '@/library/models/user'
+} from '@/library/models/user'
 import { PaginationMetaDto } from '@/library/models/pagination'
+
+describe('UserAdministrationMetricsDto', () => {
+  const payload = {
+    users: { total: 10, netLast30Days: -1, netPrior30Days: 2 },
+    sessions: { active: 5, usersWithActiveSessions: 4 },
+    activity: { last30Days: 15, prior30Days: 10 },
+    mfa: { enabledUsers: 8, eligibleUsers: 10 },
+  }
+
+  it('maps the grouped counts and calculates the comparisons', () => {
+    const metrics = new UserAdministrationMetricsDto(payload)
+
+    expect(metrics).toEqual(payload)
+    expect(metrics.users).not.toBe(payload.users)
+    expect(metrics.sessions).not.toBe(payload.sessions)
+    expect(metrics.activity).not.toBe(payload.activity)
+    expect(metrics.mfa).not.toBe(payload.mfa)
+    expect(metrics.getUserChange()).toBe(-3)
+    expect(metrics.getActivityChange()).toBe(5)
+    expect(metrics.getMfaAdoption()).toBe(0.8)
+  })
+
+  it('compares activity against zero and leaves MFA adoption unavailable without eligible accounts', () => {
+    const metrics = new UserAdministrationMetricsDto({
+      ...payload,
+      activity: { last30Days: 15, prior30Days: 0 },
+      mfa: { enabledUsers: 0, eligibleUsers: 0 },
+    })
+
+    expect(metrics.getActivityChange()).toBe(15)
+    expect(metrics.getMfaAdoption()).toBeNull()
+  })
+})
 
 const timestamp = '2026-10-12T12:00:00.000Z'
 const base = { id: 'abcdefghijklmnop', createdAt: timestamp, updatedAt: timestamp }

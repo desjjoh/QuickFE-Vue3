@@ -1,5 +1,5 @@
 import { test, expect } from './fixtures'
-import { userFixture } from '@test/support/api-fixtures'
+import { userFixture, userManagementSummaryFixture } from '@test/support/api-fixtures'
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
@@ -61,6 +61,9 @@ for (const [path, endpoint, sessions] of [
             },
       })
     })
+    await page.route('**/api/v1/administration/metrics/users', (route) =>
+      route.fulfill({ json: userManagementSummaryFixture }),
+    )
     await page.goto(path)
     await expect(
       page.getByRole('alert').filter({ hasText: 'You need to be signed in' }),

@@ -9,7 +9,8 @@
     "name": "Little Knight Software, inc."
   },
   "footer": {
-    "copyright": "© {year} @:app.company.name"
+    "copyright": "© {year} @:app.company.name",
+    "allRightsReserved": "Todos los derechos reservados."
   },
   "routes": {
     "home": "Inicio",

@@ -7,8 +7,7 @@ import { useAuthRoutes } from '@/shared/api/routes/useAuthRoutes'
 import { useSecurityRoutes } from '@/shared/api/routes/useSecurityRoutes'
 import { usePublicRoutes } from '@/shared/api/routes/usePublicRoutes'
 import { CountryDto, GenderDto, TimezoneDto } from '@/library/models/reference'
-import { UserAdministrationDto } from '@/library/models/administration'
-import { SessionDto, UserDto } from '@/library/models/user'
+import { SessionDto, UserAdministrationDto, UserDto } from '@/library/models/user'
 import { auditFixture, libraryStartupFixture, userFixture } from '@test/support/api-fixtures'
 
 const originalAdapter = instance.defaults.adapter

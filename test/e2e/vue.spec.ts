@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { test, expect } from './fixtures'
-import { userFixture, auditFixture } from '@test/support/api-fixtures'
+import { userFixture, auditFixture, userManagementSummaryFixture } from '@test/support/api-fixtures'
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
@@ -388,7 +388,11 @@ test('navigates administration sections and their nested tabs', async ({
   const deletions: { method: string; key?: string; payload: unknown }[] = []
   let deleted = false
   await page.route('**/api/v1/administration/**', (route) => {
-    requests.push(new URL(route.request().url()).pathname)
+    const path = new URL(route.request().url()).pathname
+    requests.push(path)
+    if (path === '/api/v1/administration/metrics/users')
+      return route.fulfill({ json: userManagementSummaryFixture })
+
     const showUser = route.request().url().includes('/administration/users') && !deleted
 
     return route.fulfill({
@@ -538,6 +542,7 @@ test('navigates administration sections and their nested tabs', async ({
   await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeVisible()
   expect(refreshCount).toBe(1)
   expect(requests).toEqual([
+    '/api/v1/administration/metrics/users',
     '/api/v1/administration/users',
     '/api/v1/administration/users',
     '/api/v1/administration/audits',

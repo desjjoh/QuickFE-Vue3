@@ -2,6 +2,8 @@ import { AxiosService, type IdempotencyOptions } from '@/shared/helpers/request'
 import type { Paginated } from '@/library/models/pagination'
 import {
   UserAdministrationDto,
+  UserAdministrationMetricsDto,
+  type UserAdministrationMetrics,
   AdministrationUsersQueryDto,
   UpdateUserAdministrationDto,
   UserAdministrationActionDto,
@@ -9,7 +11,9 @@ import {
   type UserAdministration,
   type UserAdministrationSummary,
   type UserAdministrationAction,
-} from '@/library/models/administration'
+  type AdministrationUsersQuery,
+  type AdministrationUserUpdate,
+} from '@/library/models/user'
 import {
   AuditDto,
   AuditPageDto,
@@ -23,18 +27,16 @@ import {
 
 import { instance } from '../useLocalhostAPI'
 
-import type {
-  AdministrationUsersQuery,
-  AdministrationUserUpdate,
-} from '@/library/models/administration'
 export { administrationReasonCodes } from '@/library/models/administration'
+export type {
+  AdministrationReasonCode,
+  AdministrationSortOrder,
+} from '@/library/models/administration'
 export type {
   AdministrationUsersQuery,
   AdministrationUserUpdate,
-  AdministrationReasonCode,
   AdministrationUserSort,
-  AdministrationSortOrder,
-} from '@/library/models/administration'
+} from '@/library/models/user'
 import type {
   AdministrationAuditQuery,
   AdministrationUserActivityQuery,
@@ -76,7 +78,12 @@ export interface AdministrationAuditRoutes {
   detail: (token: string, id: string) => Promise<AuditDto>
 }
 
+export interface AdministrationMetricsRoutes {
+  users: (token: string) => Promise<UserAdministrationMetricsDto>
+}
+
 export interface AdministrationRoutes {
+  metrics: AdministrationMetricsRoutes
   users: AdministrationUserRoutes
   audits: AdministrationAuditRoutes
 }
@@ -88,7 +95,18 @@ export function useAdministrationRoutes(): AdministrationRoutes {
   return {
     users,
     audits,
+    metrics: useAdministrationMetricsRoutes(),
   }
+}
+
+export function useAdministrationMetricsRoutes(): AdministrationMetricsRoutes {
+  async function users(token: string): Promise<UserAdministrationMetricsDto> {
+    return instance
+      .get<UserAdministrationMetrics>('administration/metrics/users', requestConfig({ token }))
+      .then(parseResponse(UserAdministrationMetricsDto))
+  }
+
+  return { users }
 }
 
 export function useAdministrationUserRoutes(): AdministrationUserRoutes {

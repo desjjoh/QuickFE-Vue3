@@ -13,11 +13,11 @@ import { useOffcanvas } from '@/shared/stores/offcanvas'
 import { useToastStore } from '@/shared/stores/toasts'
 import { AccountActivitySummaryDto, AuditDto, AuditSummaryDto } from '@/library/models/audit'
 import {
+  SessionDto,
   UserAdministrationDto,
   UserAdministrationSummaryDto,
-} from '@/library/models/administration'
+} from '@/library/models/user'
 import { JwtResponseDto } from '@/library/models/token'
-import { SessionDto } from '@/library/models/user'
 import { CountryDto } from '@/library/models/reference'
 import { auditFixture, userFixture } from '@test/support/api-fixtures'
 import { deferred } from '@test/support/async'

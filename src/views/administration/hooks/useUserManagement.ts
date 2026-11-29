@@ -1,10 +1,7 @@
 import { computed, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import { UserAdministrationPermissions } from '@/config/permissions'
-import type {
-  UserAdministrationAction,
-  UserAdministrationSummaryDto,
-} from '@/library/models/administration'
+import type { UserAdministrationAction, UserAdministrationSummaryDto } from '@/library/models/user'
 import { useLocalHostAPI } from '@/shared/api/useLocalhostAPI'
 import PermanentlyDelete from '@/shared/forms/PermanentlyDelete.vue'
 import { toAdministrationUsersQuery } from '@/shared/helpers/api-queries'

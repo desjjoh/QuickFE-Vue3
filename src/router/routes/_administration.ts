@@ -73,7 +73,14 @@ const route: RouteRecordRaw = {
       name: 'administration-identity',
       redirect: { name: 'administration-user-management' },
       component: () => import('@/views/administration/pages/users/AdministrationUsers.vue'),
-      meta: { requiredPermissions: [UserAdministrationPermissions.READ_USERS] },
+      meta: {
+        requiredPermissions: [UserAdministrationPermissions.READ_USERS],
+        dataLoader: {
+          load: () => useAdministrationUsersStore().loadMetrics(),
+          clear: () => useAdministrationUsersStore().clearMetrics(),
+          error: () => useAdministrationUsersStore().metricsRead.error,
+        },
+      },
       children: [
         {
           path: 'users',

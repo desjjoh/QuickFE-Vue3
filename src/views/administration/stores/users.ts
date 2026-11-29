@@ -3,10 +3,11 @@ import { defineStore } from 'pinia'
 import type { PaginationMeta } from '@/library/models/pagination'
 import type {
   UserAdministrationDto,
+  UserAdministrationMetricsDto,
   UserAdministrationSummaryDto,
-} from '@/library/models/administration'
+  AdministrationUsersQuery,
+} from '@/library/models/user'
 import { useLocalHostAPI } from '@/shared/api/useLocalhostAPI'
-import type { AdministrationUsersQuery } from '@/shared/api/routes/useAdministrationRoutes'
 import { clearDetailRead, loadDetailRead, type DetailReadError } from '@/shared/helpers/detail-read'
 import { loadAuthorizedRead } from '@/shared/helpers/load-authorized-read'
 import { UserAdministrationPermissions } from '@/config/permissions'
@@ -24,6 +25,12 @@ const defaultPagination = (): PaginationMeta => ({
 
 export const useAdministrationUsersStore = defineStore('administration-users', {
   state: () => ({
+    metrics: null as UserAdministrationMetricsDto | null,
+    metricsRead: {
+      requestId: crypto.randomUUID(),
+      loading: false,
+      error: null as string | null,
+    },
     users: [] as UserAdministrationSummaryDto[],
     pagination: defaultPagination(),
     loading: false,
@@ -37,6 +44,27 @@ export const useAdministrationUsersStore = defineStore('administration-users', {
     },
   }),
   actions: {
+    clearMetrics(): void {
+      this.metricsRead.requestId = crypto.randomUUID()
+      this.metricsRead.loading = false
+      this.metricsRead.error = null
+      this.metrics = null
+    },
+    loadMetrics(): Promise<void> {
+      return loadAuthorizedRead(this.metricsRead, {
+        permissions: [UserAdministrationPermissions.READ_USERS],
+        load: (token) => useLocalHostAPI().administration.metrics.users(token),
+        clear: () => this.clearMetrics(),
+        onSuccess: (metrics) => {
+          this.metrics = metrics
+        },
+        onError: (cause) => {
+          this.clearMetrics()
+          this.metricsRead.error =
+            cause instanceof Error ? cause.message : 'Unable to load the user summary.'
+        },
+      })
+    },
     clearDetail(owner?: string): void {
       clearDetailRead(this.userDetail, owner)
     },

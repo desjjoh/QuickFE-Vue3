@@ -6,6 +6,11 @@ import { installRouteDataLifecycle } from '@/router/data-lifecycle'
 import { useRouteDataStore } from '@/shared/stores/route-data'
 import type { RouteDataLoader } from '@/router/route-data'
 import { deferred } from '@test/support/async'
+import administrationRoute from '@/router/routes/_administration'
+import { useAdministrationUsersStore } from '@/views/administration/stores/users'
+import { UserAdministrationMetricsDto } from '@/library/models/user'
+import { instance } from '@/shared/api/useLocalhostAPI'
+import { userManagementSummaryFixture } from '@test/support/api-fixtures'
 
 const auth = reactive({
   $sessionKey: 'session-one',
@@ -13,8 +18,12 @@ const auth = reactive({
   user: { id: 'one' } as { id: string } | null,
   hasRequiredRole: vi.fn(() => true),
   canActivate: vi.fn(() => true),
+  getValidAccessToken: vi.fn(async () => 'access'),
 })
 vi.mock('@/shared/stores/auth', () => ({ useAuthStore: () => auth }))
+vi.mock('@/views/administration/AdministrationView.vue', () => ({ default: {} }))
+vi.mock('@/views/administration/pages/users/AdministrationUsers.vue', () => ({ default: {} }))
+vi.mock('@/views/administration/pages/users/pages/UserManagement.vue', () => ({ default: {} }))
 
 function dataset(isPublic = false) {
   let value: string | null = null
@@ -238,6 +247,62 @@ describe('router-owned data lifecycle', () => {
     await router.push('/outside')
     expect(parent.value()).toBeNull()
     expect(parent.loader.clear).toHaveBeenCalledOnce()
+  })
+
+  it('populates User management metrics before the directory loader starts', async () => {
+    const { data } = setup()
+    router.addRoute({ ...administrationRoute, path: '/administration' })
+    const store = useAdministrationUsersStore()
+    const loadUsers = vi.spyOn(store, 'loadUsers').mockImplementation(async () => {
+      expect(store.metrics).toBeInstanceOf(UserAdministrationMetricsDto)
+      expect(store.metrics?.users.total).toBe(1284)
+    })
+
+    const original = instance.defaults.adapter
+    const release = deferred<void>()
+    const summaryRequest = vi.fn(async (config) => {
+      await release.promise
+
+      return {
+        data: userManagementSummaryFixture,
+        status: 200,
+        statusText: 'OK',
+        headers: {},
+        config,
+      }
+    })
+    instance.defaults.adapter = summaryRequest
+
+    try {
+      const entering = router.push('/administration/identity/users')
+      await vi.waitFor(() => expect(summaryRequest).toHaveBeenCalledOnce())
+      expect(summaryRequest).toHaveBeenCalledWith(
+        expect.objectContaining({ method: 'get', url: 'administration/metrics/users' }),
+      )
+      expect(loadUsers).not.toHaveBeenCalled()
+      release.resolve()
+      await entering
+      expect(loadUsers).toHaveBeenCalledOnce()
+      expect(data.isPrepared(router.currentRoute.value)).toBe(true)
+
+      const metrics = store.metrics
+      store.clear()
+      await router.push('/administration/identity/users?page=2')
+      expect(summaryRequest).toHaveBeenCalledOnce()
+      expect(store.metrics).toBe(metrics)
+
+      await router.push('/outside')
+      expect(store.metrics).toBeNull()
+
+      await router.push('/administration/identity/users')
+      expect(summaryRequest).toHaveBeenCalledTimes(2)
+      expect(loadUsers).toHaveBeenCalledTimes(2)
+      expect(store.metrics).toBeInstanceOf(UserAdministrationMetricsDto)
+      expect(store.metrics).not.toBe(metrics)
+    } finally {
+      release.resolve()
+      instance.defaults.adapter = original
+    }
   })
 
   it('retries a failed parent loader on the next child entry instead of retaining failed data', async () => {

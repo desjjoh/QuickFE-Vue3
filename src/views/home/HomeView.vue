@@ -24,7 +24,7 @@
           {{ $t('home.title') }}
         </BlockText>
 
-        <BlockText size="h5" tone="inherit" text-align="center">
+        <BlockText size="h4" tone="inherit" text-align="center">
           {{ $t('home.description') }}
         </BlockText>
 
@@ -37,12 +37,12 @@
           </ButtonLink>
         </FlexBox>
 
-        <BlockText size="sm" tone="secondary" text-align="center">
+        <BlockText tone="secondary" text-align="center">
           {{ $t('home.version', { version: versionLabel }) }}
           <span aria-hidden="true">&nbsp;- </span>
           <template v-for="(technology, index) in technologies" :key="technology.label">
             <span v-if="index > 0" aria-hidden="true">&nbsp;· </span>
-            <BaseLink :href="technology.href" size="sm" external>
+            <BaseLink :href="technology.href" external>
               {{ $t(technology.label) }}
             </BaseLink>
           </template>
