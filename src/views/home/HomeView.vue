@@ -77,7 +77,7 @@ const technologies = [
 
 <style scoped lang="scss">
 .home-hero__content {
-  max-inline-size: min(100%, 100ch);
+  max-inline-size: min(100%, 115ch);
 }
 
 .home-hero__title {
