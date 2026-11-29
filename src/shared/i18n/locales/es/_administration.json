@@ -146,6 +146,11 @@
       "stats": {
         "totalUsers": "Total de usuarios",
         "activeSessions": "Sesiones activas",
+        "accountActivity": "Actividad de las cuentas",
+        "mfaAdoption": "Adopción de MFA",
+        "acrossUsers": "Entre {count} usuarios",
+        "vsLast30Days": "vs. los últimos 30 días",
+        "protectedAccounts": "{count} cuentas protegidas",
         "mostRepresentedCountry": "País más representado",
         "primaryAgeGroup": "Grupo de edad principal",
         "inLast30Days": "en los últimos 30 días",
@@ -154,7 +159,31 @@
       },
       "actions": {
         "export": "Exportar",
-        "bulk": "Acciones en bloque"
+        "bulk": "Acciones en bloque",
+        "viewDetails": "Ver los detalles del usuario",
+        "deleteUser": "Eliminar usuario"
+      },
+      "detail": {
+        "title": "Detalles del usuario",
+        "personalDetails": "Datos personales",
+        "account": "@:profile.page.title",
+        "userId": "ID de usuario",
+        "roles": "Roles",
+        "noRoles": "Sin roles asignados",
+        "createdAt": "Fecha de creación de la cuenta",
+        "security": "@:profile.cards.security.title",
+        "twoFactor": "Autenticación de dos factores",
+        "lastEmailChange": "Último cambio de correo electrónico",
+        "lastPasswordChange": "Último cambio de contraseña",
+        "lastTwoFactorChange": "Último cambio de 2FA",
+        "enabled": "Activada",
+        "disabled": "Desactivada",
+        "errors": {
+          "unavailable": "Este usuario ya no está disponible.",
+          "forbidden": "No tienes permiso para consultar los datos de este usuario.",
+          "unauthorized": "Inicia sesión para consultar los datos de este usuario.",
+          "failed": "No se han podido cargar los detalles del usuario."
+        }
       },
       "table": {
         "user": "Usuario",

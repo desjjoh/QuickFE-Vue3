@@ -18,10 +18,11 @@ import type {
 } from '@/library/models/mfa'
 import type { EmailOtpChallenge, VerifyEmailOtpInput } from '@/library/models/email-otp'
 import {
-  AuditPageDto,
+  AccountActivityDetailDto,
+  AccountActivitySummaryPageDto,
   AccountActivityQueryDto,
-  type AccountActivityResponse,
-  type CurrentUserActivityRecord,
+  type AccountActivitySummaryRecord,
+  type AccountActivityDetailRecord,
   type AccountActivityQuery,
 } from '@/library/models/audit'
 import type { Paginated } from '@/library/models/pagination'
@@ -48,7 +49,12 @@ export interface AccountRoutes {
     accessToken: string,
     csrfToken: string,
     query?: AccountActivityQuery,
-  ) => Promise<AccountActivityResponse>
+  ) => Promise<AccountActivitySummaryPageDto>
+  activityDetail: (
+    accessToken: string,
+    csrfToken: string,
+    id: string,
+  ) => Promise<AccountActivityDetailDto>
   changePassword: (
     accessToken: string,
     csrfToken: string,
@@ -124,13 +130,26 @@ export function useAccountRoutes(): AccountRoutes {
     accessToken: string,
     csrfToken: string,
     query: AccountActivityQuery = {},
-  ): Promise<AccountActivityResponse> {
+  ): Promise<AccountActivitySummaryPageDto> {
     return instance
-      .get<Paginated<CurrentUserActivityRecord>>('account/activity', {
+      .get<Paginated<AccountActivitySummaryRecord>>('account/activity', {
         ...protectedConfig(accessToken, csrfToken),
         params: { ...new AccountActivityQueryDto(query) },
       })
-      .then(({ data }) => new AuditPageDto(data))
+      .then(({ data }) => new AccountActivitySummaryPageDto(data))
+  }
+
+  async function activityDetail(
+    accessToken: string,
+    csrfToken: string,
+    id: string,
+  ): Promise<AccountActivityDetailDto> {
+    return instance
+      .get<AccountActivityDetailRecord>(
+        `account/activity/${encodeURIComponent(id)}`,
+        protectedConfig(accessToken, csrfToken),
+      )
+      .then(parseResponse(AccountActivityDetailDto))
   }
 
   async function updateMfa(
@@ -163,6 +182,7 @@ export function useAccountRoutes(): AccountRoutes {
     changeEmail,
     confirmEmail,
     activity,
+    activityDetail,
     changePassword,
     deleteAccount,
     updateMfa,

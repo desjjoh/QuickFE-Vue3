@@ -30,9 +30,6 @@
                   :icon="ListFilter"
                   :label="t('accessibility.filter')"
                 />
-                <BaseButton variant="surface" tone="neutral" disabled>
-                  {{ $t('administration.identity.users.actions.export') }}
-                </BaseButton>
               </FlexBox>
             </FlexBox>
           </CardListSection>
@@ -97,11 +94,25 @@
                 </InlineText>
               </template>
 
-              <template #actions>
+              <template #actions="{ row }">
                 <FlexBox align-items="center" :gap="2">
-                  <IconButton :icon="Eye" tone="info" variant="surface" />
-                  <IconButton :icon="Pencil" tone="warning" variant="surface" />
-                  <IconButton :icon="Trash2" tone="danger" variant="surface" />
+                  <IconButton
+                    :icon="Eye"
+                    :label="$t('administration.identity.users.actions.viewDetails')"
+                    tone="info"
+                    variant="surface"
+                    :disabled="!canReadUsers"
+                    @click="openUserDetail(row.id)"
+                  />
+                  <!-- <IconButton :icon="Pencil" tone="warning" variant="surface" /> -->
+                  <IconButton
+                    :icon="Trash2"
+                    :label="$t('administration.identity.users.actions.deleteUser')"
+                    tone="danger"
+                    variant="surface"
+                    :disabled="!canDeleteUsers"
+                    @click="deleteUser(row)"
+                  />
                 </FlexBox>
               </template>
             </DataTable>
@@ -121,13 +132,15 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { Eye, ListFilter, Pencil, Trash2 } from '@lucide/vue'
+import {
+  Eye,
+  ListFilter,
+  // Pencil,
+  Trash2,
+} from '@lucide/vue'
 
 import { useViewport } from '@/shared/hooks/useViewport'
-import { usePaginatedQuery, type PaginatedQuery } from '@/shared/hooks/usePaginatedQuery'
-import { toAdministrationUsersQuery } from '@/shared/helpers/api-queries'
 
 import GridBox from '@/library/components/grid/GridBox.vue'
 import GridCell from '@/library/components/grid/GridCell.vue'
@@ -147,16 +160,20 @@ import IconButton from '@/library/components/buttons/IconButton.vue'
 import { useUserPresentation } from '@/shared/hooks/useUserPresentation'
 import { useReferenceTranslations } from '@/shared/hooks/useReferenceTranslations'
 import { useAuditPresentation } from '@/shared/hooks/useAuditPresentation'
-
-import {
-  useAdministrationUsersStore,
-  ADMINISTRATION_USERS_DEFAULT_TAKE,
-} from '@/views/administration/stores/users'
+import { useUserManagement } from '@/views/administration/hooks/useUserManagement'
 
 const { primaryRole, roleTone, statusTone } = useUserPresentation()
 const { roleLabel, statusLabel } = useReferenceTranslations()
-const usersStore = useAdministrationUsersStore()
-const route = useRoute()
+const {
+  usersStore,
+  query,
+  updateQuery,
+  toggleSort,
+  canReadUsers,
+  canDeleteUsers,
+  openUserDetail,
+  deleteUser,
+} = useUserManagement()
 const { isTabletUp, isDesktop, isTablet } = useViewport()
 const { t } = useI18n()
 const { formatDateTime } = useAuditPresentation({
@@ -189,14 +206,4 @@ const rowAlignItems = computed<'stretch' | 'center'>(() => {
 const rowSubDirection = computed<'row' | 'column'>(() => {
   return isTabletUp.value ? 'row' : 'column'
 })
-
-const { query, updateQuery, toggleSort } = usePaginatedQuery(
-  { page: 1, take: ADMINISTRATION_USERS_DEFAULT_TAKE },
-  (value: PaginatedQuery) => {
-    if (route.name === 'administration-user-management') {
-      return usersStore.loadUsers(toAdministrationUsersQuery(value))
-    }
-  },
-  false,
-)
 </script>

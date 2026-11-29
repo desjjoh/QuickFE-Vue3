@@ -1,5 +1,5 @@
 import { test, expect } from './fixtures'
-import { userFixture, auditFixture } from '@test/support/api-fixtures'
+import { userFixture, auditFixture, userManagementSummaryFixture } from '@test/support/api-fixtures'
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
@@ -82,6 +82,9 @@ for (const [path, endpoint, users] of [
         },
       })
     })
+    await page.route('**/api/v1/administration/metrics/users', (route) =>
+      route.fulfill({ json: userManagementSummaryFixture }),
+    )
     await page.goto(path)
     await expect(page.locator('tbody')).toContainText(marker('account-A'))
     await page.getByRole('button', { name: 'User avatar', exact: true }).click()

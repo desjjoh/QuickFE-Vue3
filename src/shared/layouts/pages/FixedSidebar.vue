@@ -19,7 +19,7 @@ import { computed, inject, onBeforeUnmount, onMounted, ref } from 'vue'
 
 import { assertDefined } from '@/shared/helpers/assert'
 import { APP_SHELL_SCROLL_REF_KEY } from '@/shared/helpers/window'
-import { useViewport } from '../hooks/useViewport'
+import { useViewport } from '@/shared/hooks/useViewport'
 
 const { isMobile } = useViewport()
 

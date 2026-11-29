@@ -1,7 +1,7 @@
 import { useI18n } from 'vue-i18n'
 
 import type { ActivityTimelineTone } from '@/library/components/timeline/ActivityTimeline.vue'
-import type { AuditDto } from '@/library/models/audit'
+import type { AccountActivitySummaryDto } from '@/library/models/audit'
 import type { Tone } from '@/library/components/badges/badges'
 import {
   formatLocalizedDateTime,
@@ -56,7 +56,7 @@ export function useAuditPresentation(options: AuditPresentationOptions = {}) {
     return [city, region, country].filter(Boolean).join(', ') || t(unavailableKey)
   }
 
-  function activityDescription(activity: AuditDto): string {
+  function activityDescription(activity: AccountActivitySummaryDto): string {
     return (
       [
         deviceDescription(activity.browser, activity.os),

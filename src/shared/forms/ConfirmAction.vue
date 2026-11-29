@@ -39,7 +39,7 @@ import { useFormUtil } from '@/shared/hooks/useForm'
 
 import BlockText from '@/library/components/text/BlockText.vue'
 import BaseButton from '@/library/components/buttons/BaseButton.vue'
-import FormLayout from '@/shared/layouts/FormLayout.vue'
+import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
 import type { proptype } from '../types/confirm-action'
 import type { AxiosError } from 'axios'
 import { useErrorMessage } from '../hooks/useErrorMessage'

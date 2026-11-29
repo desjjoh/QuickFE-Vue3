@@ -1,11 +1,15 @@
 import { defineStore } from 'pinia'
 
 import type { PaginationMeta } from '@/library/models/pagination'
-import type { UserAdministrationDto } from '@/library/models/administration'
+import type {
+  UserAdministrationDto,
+  UserAdministrationMetricsDto,
+  UserAdministrationSummaryDto,
+  AdministrationUsersQuery,
+} from '@/library/models/user'
 import { useLocalHostAPI } from '@/shared/api/useLocalhostAPI'
-import type { AdministrationUsersQuery } from '@/shared/api/routes/useAdministrationRoutes'
-import { createSessionScope } from '@/shared/helpers/session-scope'
-import { useAuthStore } from '@/shared/stores/auth'
+import { clearDetailRead, loadDetailRead, type DetailReadError } from '@/shared/helpers/detail-read'
+import { loadAuthorizedRead } from '@/shared/helpers/load-authorized-read'
 import { UserAdministrationPermissions } from '@/config/permissions'
 
 export const ADMINISTRATION_USERS_DEFAULT_TAKE = 10
@@ -21,13 +25,56 @@ const defaultPagination = (): PaginationMeta => ({
 
 export const useAdministrationUsersStore = defineStore('administration-users', {
   state: () => ({
-    users: [] as UserAdministrationDto[],
+    metrics: null as UserAdministrationMetricsDto | null,
+    metricsRead: {
+      requestId: crypto.randomUUID(),
+      loading: false,
+      error: null as string | null,
+    },
+    users: [] as UserAdministrationSummaryDto[],
     pagination: defaultPagination(),
     loading: false,
     error: null as string | null,
     requestId: crypto.randomUUID(),
+    userDetail: {
+      detail: null as UserAdministrationDto | null,
+      detailError: null as DetailReadError | null,
+      detailOwner: null as string | null,
+      detailRequestId: crypto.randomUUID(),
+    },
   }),
   actions: {
+    clearMetrics(): void {
+      this.metricsRead.requestId = crypto.randomUUID()
+      this.metricsRead.loading = false
+      this.metricsRead.error = null
+      this.metrics = null
+    },
+    loadMetrics(): Promise<void> {
+      return loadAuthorizedRead(this.metricsRead, {
+        permissions: [UserAdministrationPermissions.READ_USERS],
+        load: (token) => useLocalHostAPI().administration.metrics.users(token),
+        clear: () => this.clearMetrics(),
+        onSuccess: (metrics) => {
+          this.metrics = metrics
+        },
+        onError: (cause) => {
+          this.clearMetrics()
+          this.metricsRead.error =
+            cause instanceof Error ? cause.message : 'Unable to load the user summary.'
+        },
+      })
+    },
+    clearDetail(owner?: string): void {
+      clearDetailRead(this.userDetail, owner)
+    },
+    loadDetail(userId: string, owner: string): Promise<void> {
+      return loadDetailRead(this.userDetail, owner, {
+        permissions: [UserAdministrationPermissions.READ_USERS],
+        getCredentials: (auth) => auth.getValidAccessToken(),
+        load: (token) => useLocalHostAPI().administration.users.getUser(token, userId),
+      })
+    },
     clear(): void {
       this.requestId = crypto.randomUUID()
       this.users = []
@@ -35,61 +82,20 @@ export const useAdministrationUsersStore = defineStore('administration-users', {
       this.loading = false
       this.error = null
     },
-    async loadUsers(query: AdministrationUsersQuery = {}): Promise<void> {
-      const authStore = useAuthStore()
-      const session = createSessionScope(authStore)
-
-      if (
-        !session.isCurrent() ||
-        !authStore.canActivate([UserAdministrationPermissions.READ_USERS])
-      ) {
-        this.clear()
-
-        return
-      }
-
-      const requestId = crypto.randomUUID()
-      const stillAuthorized = () =>
-        session.isCurrent() && authStore.canActivate([UserAdministrationPermissions.READ_USERS])
-
-      this.requestId = requestId
-      this.loading = true
-      this.error = null
-
-      try {
-        const token = await authStore.getValidAccessToken()
-
-        if (requestId !== this.requestId) return
-        if (!stillAuthorized()) {
+    loadUsers(query: AdministrationUsersQuery = {}): Promise<void> {
+      return loadAuthorizedRead(this, {
+        permissions: [UserAdministrationPermissions.READ_USERS],
+        load: (token) => useLocalHostAPI().administration.users.getUsers(token, query),
+        clear: () => this.clear(),
+        onSuccess: (result) => {
+          this.users = result.data
+          this.pagination = result.meta
+        },
+        onError: (cause) => {
           this.clear()
-
-          return
-        }
-
-        const result = await useLocalHostAPI().administration.users.getUsers(token, query)
-
-        if (requestId !== this.requestId) return
-        if (!stillAuthorized()) {
-          this.clear()
-
-          return
-        }
-
-        this.users = result.data
-        this.pagination = result.meta
-      } catch (cause) {
-        if (requestId !== this.requestId) return
-        if (!stillAuthorized()) {
-          this.clear()
-
-          return
-        }
-
-        this.clear()
-        this.error = cause instanceof Error ? cause.message : 'Unable to load users.'
-      } finally {
-        if (requestId === this.requestId) this.loading = false
-      }
+          this.error = cause instanceof Error ? cause.message : 'Unable to load users.'
+        },
+      })
     },
   },
 })

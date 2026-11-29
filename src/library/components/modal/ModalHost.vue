@@ -32,7 +32,7 @@
                     />
                     <template #fallback>
                       <div :id="titleId" class="modal__loading" role="status">
-                        {{ $t('common.loading') }}
+                        <LoadingDots />
                       </div>
                     </template>
                   </Suspense>
@@ -57,6 +57,7 @@ import { useModalStore } from '@/shared/stores/modal'
 import BaseCard from '../card/BaseCard.vue'
 import CardBody from '../card/CardBody.vue'
 import IconButton from '../buttons/IconButton.vue'
+import LoadingDots from '../progress/LoadingDots.vue'
 
 const modalStore = useModalStore()
 const titleId = useId()

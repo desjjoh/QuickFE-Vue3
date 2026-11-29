@@ -25,7 +25,7 @@ import TabLayout from '@/library/components/tabs/TabLayout.vue'
 
 import FlexBox from '@/library/components/flex/FlexBox.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
-import CenteredLayout from '@/shared/layouts/CenteredLayout.vue'
+import CenteredLayout from '@/shared/layouts/pages/CenteredLayout.vue'
 import type { UserDto } from '@/library/models/user'
 import { computed } from 'vue'
 import { useAuthStore, type AuthStore } from '@/shared/stores/auth'

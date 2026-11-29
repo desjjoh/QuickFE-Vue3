@@ -7,7 +7,7 @@ import { useOffcanvas } from '@/shared/stores/offcanvas'
 import { useToastStore } from '@/shared/stores/toasts'
 import ModalHost from '@/library/components/modal/ModalHost.vue'
 import OffcanvasHost from '@/library/components/offcanvas/OffcanvasHost.vue'
-import FormLayout from '@/shared/layouts/FormLayout.vue'
+import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
 import { deferred, useTestClock } from '@test/support/async'
 import { flushPromises } from '@vue/test-utils'
 
@@ -100,6 +100,7 @@ describe('overlay host composition and cleanup', () => {
     const dialog = document.querySelector('[role=dialog]')!
     const status = dialog.querySelector('[role=status]')!
     expect(status.textContent).toContain('Loading')
+    expect(status.querySelectorAll('.loading-dots__dot[aria-hidden=true]')).toHaveLength(3)
     expect(status.id).toBe(dialog.getAttribute('aria-labelledby'))
     store.close()
     await flushPromises()

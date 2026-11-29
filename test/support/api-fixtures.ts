@@ -64,6 +64,13 @@ export const libraryStartupFixture = {
   timezones: [userFixture.profile.region.timezone],
 }
 
+export const userManagementSummaryFixture = {
+  users: { total: 1284, netLast30Days: 42, netPrior30Days: 17 },
+  sessions: { active: 214, usersWithActiveSessions: 187 },
+  activity: { last30Days: 4291, prior30Days: 3818 },
+  mfa: { enabledUsers: 1007, eligibleUsers: 1284 },
+}
+
 export const auditFixture: AuditRecord = {
   id: 'audit-example',
   domain: 'identity',

@@ -3,9 +3,8 @@ import { createPinia, setActivePinia } from 'pinia'
 import { flushPromises } from '@vue/test-utils'
 import { deferred } from '@test/support/async'
 import { buildAudit, buildUser } from '@test/support/fixtures'
-import { AuditDto } from '@/library/models/audit'
-import { SessionDto } from '@/library/models/user'
-import { UserAdministrationDto } from '@/library/models/administration'
+import { AccountActivitySummaryDto, AuditDto, AuditSummaryDto } from '@/library/models/audit'
+import { SessionDto, UserAdministrationSummaryDto } from '@/library/models/user'
 import { useProfileStore } from '@/views/profile/stores/profile'
 import { useSettingsStore } from '@/views/settings/stores/settings'
 import { useAdministrationUsersStore } from '@/views/administration/stores/users'
@@ -82,7 +81,7 @@ function dataset(name: (typeof names)[number]) {
       ids: () => profile.feedActivity.map((row) => row.id),
       error: () => profile.errors.feedActivity,
       loading: () => profile.loading.feedActivity,
-      response: (id: string) => page(audit(id)),
+      response: (id: string) => page(new AccountActivitySummaryDto(buildAudit({ id }))),
     },
     'profile table': {
       api: mocks.activity,
@@ -90,7 +89,7 @@ function dataset(name: (typeof names)[number]) {
       ids: () => profile.tableActivity.map((row) => row.id),
       error: () => profile.errors.tableActivity,
       loading: () => profile.loading.tableActivity,
-      response: (id: string) => page(audit(id)),
+      response: (id: string) => page(new AccountActivitySummaryDto(buildAudit({ id }))),
     },
     'account sessions': {
       api: mocks.sessions,
@@ -107,7 +106,7 @@ function dataset(name: (typeof names)[number]) {
       error: () => users.error,
       loading: () => users.loading,
       response: (id: string) =>
-        page(new UserAdministrationDto({ ...buildUser({ id }), version: 1 })),
+        page(new UserAdministrationSummaryDto({ ...buildUser({ id }), version: 1 })),
     },
     'administration activity': {
       api: mocks.search,
@@ -115,7 +114,7 @@ function dataset(name: (typeof names)[number]) {
       ids: () => activity.activity.map((row) => row.id),
       error: () => activity.error,
       loading: () => activity.loading,
-      response: (id: string) => page(audit(id)),
+      response: (id: string) => page(new AuditSummaryDto(buildAudit({ id }))),
     },
     'audit detail': {
       api: mocks.detail,

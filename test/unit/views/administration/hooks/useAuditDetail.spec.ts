@@ -7,7 +7,7 @@ import ModalHost from '@/library/components/modal/ModalHost.vue'
 import { useAdministrationActivityStore } from '@/views/administration/stores/activity'
 import { useModalStore } from '@/shared/stores/modal'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
-import { AuditDto } from '@/library/models/audit'
+import { AuditDto, AuditSummaryDto } from '@/library/models/audit'
 import { auditFixture } from '@test/support/api-fixtures'
 import { useAuditDetail } from '@/views/administration/hooks/useAuditDetail'
 import { deferred } from '@test/support/async'
@@ -84,6 +84,7 @@ describe('audit detail lifecycle', () => {
     const dialog = () => document.querySelector('[role=dialog]')!
     const loading = () => dialog().querySelector('[role=status]')
     expect(loading()?.textContent).toContain('Loading')
+    expect(loading()?.querySelectorAll('.loading-dots__dot[aria-hidden=true]')).toHaveLength(3)
     expect(
       document.getElementById(dialog().getAttribute('aria-labelledby')!)?.textContent,
     ).toContain('Loading')
@@ -106,6 +107,41 @@ describe('audit detail lifecycle', () => {
     expect(store.detail).toBeNull()
     expect(store.detailError).toBeNull()
   })
+
+  it('replaces the previous record with loading until the next record arrives', async () => {
+    const previous = new AuditDto({ ...auditFixture, id: 'previous-audit' })
+    const next = new AuditDto({ ...auditFixture, id: 'next-audit' })
+    const response = deferred<AuditDto>()
+    mocks.detail.mockResolvedValueOnce(previous).mockReturnValueOnce(response.promise)
+    wrappers.push(mountLibrary(ModalHost, { attachTo: document.body }))
+    const modal = useModalStore()
+    const store = useAdministrationActivityStore()
+    const content = () => document.querySelector('[role=dialog] .modal__content')!
+
+    modal.open({ view: AuditDetailModal, key: 'previous', props: { auditId: previous.id } })
+    await flushPromises()
+    expect(store.detail?.id).toBe(previous.id)
+    expect(content().textContent).toContain(previous.id)
+
+    modal.open({ view: AuditDetailModal, key: 'next', props: { auditId: next.id } })
+    await flushPromises()
+    expect(mocks.detail).toHaveBeenLastCalledWith('access', next.id)
+    expect(store.detail).toBeNull()
+    expect(store.detailError).toBeNull()
+    expect(content().children).toHaveLength(1)
+    const loading = content().querySelector('[role=status]')
+
+    expect(loading?.textContent).toContain('Loading')
+    expect(content().textContent?.trim()).toBe(loading?.textContent?.trim())
+
+    response.resolve(next)
+    await flushPromises()
+    expect(store.detail?.id).toBe(next.id)
+    expect(content().querySelector('[role=status]')).toBeNull()
+    expect(content().textContent).toContain(next.id)
+    expect(content().textContent).not.toContain(previous.id)
+  })
+
   it('ignores rejected stale requests without disturbing the new result', async () => {
     const old = deferred<AuditDto>()
     mocks.detail
@@ -218,7 +254,7 @@ describe('audit detail lifecycle', () => {
   it('clears table and detail state together when the page is unloaded', async () => {
     const store = useAdministrationActivityStore()
     await store.loadDetail('audit-example', 'owner')
-    store.activity = [new AuditDto(auditFixture)]
+    store.activity = [new AuditSummaryDto(auditFixture)]
     store.clear()
     expect(store.activity).toEqual([])
     expect(store.detail).toBeNull()

@@ -120,11 +120,12 @@
     },
     "detail": {
       "title": "Account activity details",
+      "loadFailed": "Unable to load activity details.",
       "origin": "Origin",
       "browser": "Browser",
       "device": "Device",
-      "deviceValue": "{device} on {os}",
-      "location": "Location"
+      "location": "Location",
+      "os": "Operating system"
     },
     "filters": {
       "title": "Activity filters"

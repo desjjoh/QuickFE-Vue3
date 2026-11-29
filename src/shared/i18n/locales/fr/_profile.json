@@ -120,11 +120,12 @@
     },
     "detail": {
       "title": "Détails de l’activité du compte",
+      "loadFailed": "Impossible de charger les détails de l’activité.",
       "origin": "Origine",
       "browser": "Navigateur",
       "device": "Appareil",
-      "deviceValue": "{device} sous {os}",
-      "location": "Localisation"
+      "location": "Localisation",
+      "os": "Système d’exploitation"
     },
     "filters": {
       "title": "Filtres d’activité"

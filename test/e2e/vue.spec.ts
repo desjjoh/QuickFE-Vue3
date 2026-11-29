@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { test, expect } from './fixtures'
-import { userFixture, auditFixture } from '@test/support/api-fixtures'
+import { userFixture, auditFixture, userManagementSummaryFixture } from '@test/support/api-fixtures'
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
@@ -120,10 +120,8 @@ async function verifyStickyPrimaryColumn(page: Page, selectable: boolean, testWi
   expect(mobile.edgeLeft).toBeCloseTo(mobile.viewportLeft, 0)
   await expect(page.locator('.table-pagination__pages')).toHaveCSS('justify-content', 'center')
   await page.setViewportSize({ width: 900, height: 1000 })
-  await expect(page.getByRole('button', { name: 'Export', exact: true }).locator('..')).toHaveCSS(
-    'justify-content',
-    /^(flex-end|flow-end)$/,
-  )
+  const filter = page.getByRole('button', { name: /^Filter(?: activity| audit log)?$/ })
+  await expect(filter.locator('..')).toHaveCSS('justify-content', /^(flex-end|flow-end)$/)
   await page.setViewportSize({ width: 1600, height: 1000 })
 }
 
@@ -191,60 +189,44 @@ test('keeps the profile feed and table isolated and leaves settings for account 
       },
     }),
   )
+  const timestamp = new Date().toISOString()
+  const activity = {
+    ...auditFixture,
+    actorId: userFixture.id,
+    subjectType: 'user',
+    subjectId: userFixture.id,
+    occurredAt: timestamp,
+    requestId: 'internal-request-example',
+    ipAddress: '192.0.2.10',
+    ipLocation: {
+      ...auditFixture.ipLocation,
+      countryName: 'Canada',
+      regionCode: 'ON',
+      city: 'Toronto',
+      resolvedAt: timestamp,
+    },
+    userAgent: 'Mozilla/5.0 Firefox/132.0',
+    browser: 'Firefox',
+    browserVersion: '132.0',
+    device: 'Desktop',
+    os: 'Windows',
+    osVersion: '10.0',
+    route: '/api/v1/authentication/sign-in',
+    before: null,
+    after: null,
+    changes: null,
+    createdAt: timestamp,
+    updatedAt: timestamp,
+  } as const
   const takes: number[] = []
   let activityQuery = new URLSearchParams()
   await page.route('**/api/v1/account/activity?*', (route) => {
     activityQuery = new URL(route.request().url()).searchParams
     const take = Number(activityQuery.get('take'))
     takes.push(take)
-    const timestamp = new Date().toISOString()
     return route.fulfill({
       json: {
-        data: [
-          {
-            id: `activity-${takes.length}`,
-            domain: 'identity',
-            event: 'identity.sign_in.succeeded',
-            actorType: 'user',
-            actorId: userFixture.id,
-            actorUser: null,
-            subjectType: 'user',
-            subjectId: userFixture.id,
-            resourceType: 'identity.user',
-            resourceId: userFixture.id,
-            occurredAt: timestamp,
-            operationId: null,
-            requestId: 'internal-request-example',
-            sessionId: null,
-            ipAddress: '192.0.2.10',
-            ipLocation: {
-              ip: null,
-              countryCode: null,
-              countryName: 'Canada',
-              regionCode: 'ON',
-              regionName: null,
-              city: 'Toronto',
-              source: 'unknown',
-              resolvedAt: timestamp,
-            },
-            userAgent: null,
-            browser: 'Firefox',
-            browserVersion: '132.0',
-            device: 'Desktop',
-            os: 'Windows',
-            osVersion: '10.0',
-            httpMethod: null,
-            route: null,
-            source: 'http',
-            before: null,
-            after: null,
-            changes: null,
-            metadata: null,
-            reasonCode: null,
-            createdAt: timestamp,
-            updatedAt: timestamp,
-          },
-        ],
+        data: [{ ...activity, id: `activity-${takes.length}` }],
         meta: {
           page: 1,
           take,
@@ -255,6 +237,18 @@ test('keeps the profile feed and table isolated and leaves settings for account 
         },
       },
     })
+  })
+  let detailCalls = 0
+  let releaseDetail!: () => void
+  const detailPending = new Promise<void>((resolve) => {
+    releaseDetail = resolve
+  })
+  await page.route('**/api/v1/account/activity/activity-2', async (route) => {
+    detailCalls += 1
+    const browserVersion = detailCalls === 1 ? '133.0' : '134.0'
+
+    if (detailCalls > 1) await detailPending
+    return route.fulfill({ json: { ...activity, id: 'activity-2', browserVersion } })
   })
   await page.route('**/api/v1/account/sessions', (route) => route.fulfill({ json: [] }))
   await page.goto('/profile/account')
@@ -271,14 +265,40 @@ test('keeps the profile feed and table isolated and leaves settings for account 
   await details.press('Enter')
   const dialog = page.getByRole('dialog', { name: 'Account activity details' })
   await expect(dialog.getByText('Signed in', { exact: true })).toBeVisible()
-  await expect(dialog.getByText('Firefox 132.0', { exact: true })).toBeVisible()
-  await expect(dialog.getByText('Desktop on Windows 10.0', { exact: true })).toBeVisible()
-  await expect(dialog.getByText('Toronto, ON', { exact: true })).toBeVisible()
-  await expect(dialog.getByText('192.0.2.10', { exact: true })).toBeVisible()
+  const origin = dialog.locator('dl').last()
+  await expect(origin.locator('dt')).toHaveText([
+    'IP address',
+    'Location',
+    'Browser',
+    'Device',
+    'Operating system',
+  ])
+  await expect(origin.locator('dd')).toHaveText([
+    '192.0.2.10',
+    'Toronto, ON, Canada',
+    'Firefox 133.0',
+    'Desktop',
+    'Windows 10.0',
+  ])
   await expect(dialog.getByText('internal-request-example', { exact: true })).toHaveCount(0)
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
   await expect(details).toBeFocused()
+
+  const modal = page.getByRole('dialog')
+  await details.press('Enter')
+  try {
+    await expect(modal.getByRole('status')).toHaveText(/Loading/)
+    await expect.poll(() => detailCalls).toBe(2)
+    await expect(modal.getByText('Firefox 133.0', { exact: true })).toHaveCount(0)
+    await expect(modal.locator('dl')).toHaveCount(0)
+  } finally {
+    releaseDetail()
+  }
+  await expect(dialog.getByText('Firefox 134.0', { exact: true })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+
   await page.getByRole('tab', { name: 'Overview', exact: true }).click()
   await expect(page).toHaveURL(/\/profile\/account$/)
   await expect(page.getByRole('link', { name: 'View all activity' })).toBeVisible()
@@ -316,7 +336,7 @@ test('keeps the profile feed and table isolated and leaves settings for account 
   await expect.poll(() => activityQuery.get('event')).toBeNull()
   expect(activityQuery.get('occurredFrom')).toBeNull()
   expect(activityQuery.get('occurredTo')).toBeNull()
-  await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeDisabled()
+  await expect(filter).toBeEnabled()
 
   await page.goto('/settings/sessions')
   await expect(page.getByRole('tab', { name: 'Activity', exact: true })).toHaveCount(0)
@@ -331,6 +351,7 @@ test('navigates administration sections and their nested tabs', async ({
   const timestamp = new Date().toISOString()
   const admin = {
     ...userFixture,
+    id: 'administrator001',
     roles: [
       {
         id: 'admin-role',
@@ -363,11 +384,19 @@ test('navigates administration sections and their nested tabs', async ({
     })
   })
   const requests: string[] = []
+  const deletions: { method: string; key?: string; payload: unknown }[] = []
+  let deleted = false
   await page.route('**/api/v1/administration/**', (route) => {
-    requests.push(new URL(route.request().url()).pathname)
+    const path = new URL(route.request().url()).pathname
+    requests.push(path)
+    if (path === '/api/v1/administration/metrics/users')
+      return route.fulfill({ json: userManagementSummaryFixture })
+
+    const showUser = route.request().url().includes('/administration/users') && !deleted
+
     return route.fulfill({
       json: {
-        data: route.request().url().includes('/administration/users')
+        data: showUser
           ? [
               {
                 ...userFixture,
@@ -376,20 +405,46 @@ test('navigates administration sections and their nested tabs', async ({
                   { ...admin.roles[0], key: 'user', label: 'Untranslated user' },
                   { ...admin.roles[0], label: 'Untranslated administrator' },
                 ],
-                status: { ...userFixture.status, key: 'deleted', label: 'Untranslated deleted' },
+                status: { ...userFixture.status, key: 'locked', label: 'Untranslated locked' },
               },
             ]
           : [],
         meta: {
           page: 1,
           take: 10,
-          itemCount: route.request().url().includes('/administration/users') ? 1 : 0,
+          itemCount: showUser ? 1 : 0,
           pageCount: 1,
           hasPreviousPage: false,
           hasNextPage: false,
         },
       },
     })
+  })
+  let releaseUserDetail!: () => void
+  const userDetailPending = new Promise<void>((resolve) => {
+    releaseUserDetail = resolve
+  })
+  await page.route(`**/api/v1/administration/users/${userFixture.id}`, async (route) => {
+    await userDetailPending
+    return route.fulfill({
+      json: {
+        ...userFixture,
+        version: 2,
+        roles: [admin.roles[0], { ...admin.roles[0], key: 'user', label: 'User' }],
+        metadata: { ...userFixture.metadata, lastSignIn: timestamp, mfaEnabled: true },
+      },
+    })
+  })
+  await page.route(`**/api/v1/administration/users/${userFixture.id}/delete`, (route) => {
+    const request = route.request()
+
+    deletions.push({
+      method: request.method(),
+      key: request.headers()['idempotency-key'],
+      payload: request.postDataJSON(),
+    })
+    deleted = true
+    return route.fulfill({ status: 204 })
   })
   await page.goto('/administration')
   await expect(page).toHaveURL(/\/administration\/overview\/dashboard$/)
@@ -408,7 +463,7 @@ test('navigates administration sections and their nested tabs', async ({
     page.locator('tbody .badge').getByText('Administrator', { exact: true }),
   ).toBeVisible()
   await expect(
-    page.locator('tbody .badge.tone-danger').getByText('Deleted', { exact: true }),
+    page.locator('tbody .badge.tone-warning').getByText('Locked', { exact: true }),
   ).toBeVisible()
   await expect(nav.getByRole('link', { name: 'Users', exact: true })).toHaveClass(/is-active/)
   await checkAccessibility('identity-table', '.data-table')
@@ -420,6 +475,60 @@ test('navigates administration sections and their nested tabs', async ({
   await selectAll.press('Space')
   await expect(rowSelection).not.toBeChecked()
   await verifyStickyPrimaryColumn(page, true)
+  const viewUser = page.getByRole('button', { name: 'View user details', exact: true })
+  const userDialog = page.getByRole('dialog', { name: 'User details', exact: true })
+  await viewUser.press('Enter')
+  try {
+    const loadingDialog = page.getByRole('dialog')
+
+    await expect(loadingDialog.getByRole('status')).toHaveText(/Loading/)
+    await expect(loadingDialog.locator('dl')).toHaveCount(0)
+  } finally {
+    releaseUserDetail()
+  }
+  await expect(userDialog.getByText('Test User', { exact: true })).toBeVisible()
+  await expect(userDialog.getByText(userFixture.identity.email, { exact: true })).toBeVisible()
+  const account = userDialog.locator('dl').first()
+  await expect(account.locator('dt')).toHaveText(['User ID', 'Roles', 'Status', 'Account created'])
+  const roleList = account.locator('dd').nth(1).locator('.flex-box')
+  await expect(roleList).toHaveCSS('flex-direction', 'column')
+  await expect(roleList).toHaveCSS('align-items', /^(flex-end|flow-end)$/)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(roleList).toHaveCSS('align-items', /^(flex-start|flow-start)$/)
+  await page.setViewportSize({ width: 1600, height: 1000 })
+  await expect(account.locator('dd').nth(2)).toHaveText('Active')
+  await expect(userDialog.getByText(userFixture.id, { exact: true })).toBeVisible()
+  await expect(userDialog.getByText('Administrator', { exact: true })).toBeVisible()
+  await expect(userDialog.getByText('User', { exact: true })).toBeVisible()
+  await expect(userDialog.getByText('Account created', { exact: true })).toBeVisible()
+  await expect(userDialog.getByText('Last sign-in', { exact: true })).toBeVisible()
+  await expect(userDialog.getByText('Two-factor authentication', { exact: true })).toBeVisible()
+  await expect(userDialog.getByText('Enabled', { exact: true })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(userDialog).toBeHidden()
+  await expect(viewUser).toBeFocused()
+  const deleteUser = page.getByRole('button', { name: 'Delete user', exact: true })
+  const confirmation = page.getByRole('dialog', { name: 'Permanently delete', exact: true })
+
+  await deleteUser.click()
+  await expect(confirmation.getByPlaceholder('permanently delete')).toBeVisible()
+  await expect(confirmation.getByRole('combobox')).toHaveCount(0)
+  await confirmation.getByRole('button', { name: 'Cancel', exact: true }).click()
+  await expect(confirmation).toBeHidden()
+  expect(deletions).toEqual([])
+
+  await deleteUser.click()
+  await confirmation.getByPlaceholder('permanently delete').fill('permanently delete')
+  await confirmation.getByRole('button', { name: 'Delete', exact: true }).click()
+  await expect(confirmation).toBeHidden()
+  await expect(deleteUser).toHaveCount(0)
+  expect(deletions).toEqual([
+    {
+      method: 'POST',
+      key: expect.any(String),
+      payload: { expected_version: 1, reason_code: 'policy_enforcement' },
+    },
+  ])
   await nav.getByRole('link', { name: 'Overview', exact: true }).click()
   await expect(page).toHaveURL(/\/administration\/overview\/dashboard$/)
   await nav.getByRole('link', { name: 'Audit log', exact: true }).click()
@@ -429,9 +538,14 @@ test('navigates administration sections and their nested tabs', async ({
     'true',
   )
   await expect(page.getByText('No audit events found.', { exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Filter audit log', exact: true })).toBeVisible()
   expect(refreshCount).toBe(1)
-  expect(requests).toEqual(['/api/v1/administration/users', '/api/v1/administration/audits'])
+  expect(requests).toEqual([
+    '/api/v1/administration/metrics/users',
+    '/api/v1/administration/users',
+    '/api/v1/administration/users',
+    '/api/v1/administration/audits',
+  ])
 })
 
 test.describe('administration audit details', () => {
@@ -644,7 +758,18 @@ test.describe('administration audit details', () => {
     expect(queries.at(-1)?.get('sort')).toBe('occurredAt')
     expect(queries.at(-1)?.get('take')).toBe('25')
     const pageSize = page.getByRole('combobox', { name: 'Rows per page', exact: true })
-    await pageSize.press('Enter')
+    await pageSize.press('Shift+Tab')
+    await page.keyboard.press('Tab')
+    await expect(pageSize).toBeFocused()
+    await expect(pageSize).toHaveAttribute('aria-expanded', 'false')
+
+    const pageSizeLabel = page.locator('label').filter({ hasText: /^Rows per page$/ })
+    await pageSizeLabel.click()
+    await expect(page.getByRole('listbox')).toBeFocused()
+    await pageSizeLabel.click()
+    await expect(pageSize).toHaveAttribute('aria-expanded', 'false')
+
+    await pageSize.click()
     await expect(page.getByRole('listbox')).toBeFocused()
     await page.keyboard.press('Home')
     await page.keyboard.press('Enter')

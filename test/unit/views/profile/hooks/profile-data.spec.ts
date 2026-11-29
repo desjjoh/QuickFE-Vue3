@@ -4,10 +4,11 @@ import { mountLibrary } from '@test/support/mount'
 import { buildUser, buildAudit } from '@test/support/fixtures'
 import { UserDto, PhoneDto, AddressDto } from '@/library/models/user'
 import { CountryDto } from '@/library/models/reference'
-import { AuditDto } from '@/library/models/audit'
+import { AccountActivityDetailDto, AccountActivitySummaryDto } from '@/library/models/audit'
 import { useLibraryStore } from '@/shared/stores/library'
 import { useProfileStore } from '@/views/profile/stores/profile'
 import { useFormatter } from '@/shared/hooks/useFormatter'
+import { usePersonalDetails } from '@/shared/hooks/usePersonalDetails'
 import { useProfileData } from '@/views/profile/hooks/useProfileData'
 import {
   useProfileActivity,
@@ -15,6 +16,27 @@ import {
 } from '@/views/profile/hooks/useProfileActivity'
 
 describe('profile formatting and reactive projections', () => {
+  it('clears personal details when no profile is available', () => {
+    const profile = ref(new UserDto(buildUser()).profile)
+    const source = ref<typeof profile.value | null>(null)
+    let details!: ReturnType<typeof usePersonalDetails>
+    const wrapper = mountLibrary(
+      defineComponent({
+        setup() {
+          details = usePersonalDetails(source)
+          return () => null
+        },
+      }),
+    )
+
+    expect(details.value).toEqual([])
+    source.value = profile.value
+    expect(details.value.map(({ key }) => key)).toContain('preferred_name')
+    source.value = null
+    expect(details.value).toEqual([])
+    wrapper.unmount()
+  })
+
   it('handles absent contact details and refreshes formatting when country references arrive', () => {
     let formatter!: ReturnType<typeof useFormatter>
     let library!: ReturnType<typeof useLibraryStore>
@@ -112,14 +134,14 @@ describe('profile formatting and reactive projections', () => {
     expect(data.overviewData.value.find((item) => item.key === 'preferred_name')?.value).toBe(
       'Preferred',
     )
-    store.feedActivity = [new AuditDto(buildAudit())]
+    store.feedActivity = [new AccountActivitySummaryDto(buildAudit())]
     expect(activity.activityItems.value).toHaveLength(1)
     store.feedActivity = []
     expect(activity.activityItems.value).toEqual([])
     expect(data.securityData.value.find((item) => item.key === '2fa')?.value).toBe('')
   })
   it('formats details for the current activity record and handles missing values', () => {
-    const record = ref(new AuditDto(buildAudit()))
+    const record = ref<AccountActivityDetailDto | null>(new AccountActivityDetailDto(buildAudit()))
     let details!: ReturnType<typeof useProfileActivityDetails>
     mountLibrary(
       defineComponent({
@@ -131,22 +153,34 @@ describe('profile formatting and reactive projections', () => {
     )
 
     expect(details.unavailable.value).toBe('Not available')
-    expect(details.browser.value).toBeNull()
-    expect(details.device.value).toBeNull()
-    expect(details.location.value).toBeNull()
+    expect(details.originFields.value.every(({ value }) => !value)).toBe(true)
 
-    record.value = new AuditDto(
+    record.value = new AccountActivityDetailDto(
       buildAudit({
+        ipAddress: '192.0.2.10',
         browser: 'Firefox',
         browserVersion: '132.0',
         device: 'Desktop',
         os: 'Windows',
         osVersion: '10.0',
-        ipLocation: { ...buildAudit().ipLocation, city: 'Toronto', regionCode: 'ON' },
+        ipLocation: {
+          ...buildAudit().ipLocation,
+          city: 'Toronto',
+          regionCode: 'ON',
+          regionName: 'Ontario',
+          countryName: 'Canada',
+        },
       }),
     )
-    expect(details.browser.value).toBe('Firefox 132.0')
-    expect(details.device.value).toBe('Desktop on Windows 10.0')
-    expect(details.location.value).toBe('Toronto, ON')
+    expect(details.originFields.value).toEqual([
+      { key: 'table.ipAddress', value: '192.0.2.10' },
+      { key: 'detail.location', value: 'Toronto, Ontario, Canada' },
+      { key: 'detail.browser', value: 'Firefox 132.0' },
+      { key: 'detail.device', value: 'Desktop' },
+      { key: 'detail.os', value: 'Windows 10.0' },
+    ])
+
+    record.value = null
+    expect(details.originFields.value).toEqual([])
   })
 })

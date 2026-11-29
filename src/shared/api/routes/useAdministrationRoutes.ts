@@ -1,36 +1,42 @@
 import { AxiosService, type IdempotencyOptions } from '@/shared/helpers/request'
-import { PaginatedDto, type Paginated } from '@/library/models/pagination'
+import type { Paginated } from '@/library/models/pagination'
 import {
   UserAdministrationDto,
+  UserAdministrationMetricsDto,
+  type UserAdministrationMetrics,
   AdministrationUsersQueryDto,
   UpdateUserAdministrationDto,
   UserAdministrationActionDto,
+  UserAdministrationSummaryPageDto,
   type UserAdministration,
+  type UserAdministrationSummary,
   type UserAdministrationAction,
-} from '@/library/models/administration'
+  type AdministrationUsersQuery,
+  type AdministrationUserUpdate,
+} from '@/library/models/user'
 import {
   AuditDto,
   AuditPageDto,
+  AuditSummaryPageDto,
   AdministrationAuditQueryDto,
   AdministrationUserActivityQueryDto,
   type AuditPage,
   type AuditRecord,
+  type AuditSummaryRecord,
 } from '@/library/models/audit'
 
 import { instance } from '../useLocalhostAPI'
 
-import type {
-  AdministrationUsersQuery,
-  AdministrationUserUpdate,
-} from '@/library/models/administration'
 export { administrationReasonCodes } from '@/library/models/administration'
+export type {
+  AdministrationReasonCode,
+  AdministrationSortOrder,
+} from '@/library/models/administration'
 export type {
   AdministrationUsersQuery,
   AdministrationUserUpdate,
-  AdministrationReasonCode,
   AdministrationUserSort,
-  AdministrationSortOrder,
-} from '@/library/models/administration'
+} from '@/library/models/user'
 import type {
   AdministrationAuditQuery,
   AdministrationUserActivityQuery,
@@ -46,7 +52,7 @@ export interface AdministrationUserRoutes {
   getUsers: (
     token: string,
     query?: AdministrationUsersQuery,
-  ) => Promise<PaginatedDto<UserAdministrationDto, UserAdministration>>
+  ) => Promise<UserAdministrationSummaryPageDto>
   getUser: (token: string, id: string) => Promise<UserAdministrationDto>
   deleteUser: (
     token: string,
@@ -68,11 +74,16 @@ export interface AdministrationUserRoutes {
 }
 
 export interface AdministrationAuditRoutes {
-  search: (token: string, query?: AdministrationAuditQuery) => Promise<AuditPage>
+  search: (token: string, query?: AdministrationAuditQuery) => Promise<AuditSummaryPageDto>
   detail: (token: string, id: string) => Promise<AuditDto>
 }
 
+export interface AdministrationMetricsRoutes {
+  users: (token: string) => Promise<UserAdministrationMetricsDto>
+}
+
 export interface AdministrationRoutes {
+  metrics: AdministrationMetricsRoutes
   users: AdministrationUserRoutes
   audits: AdministrationAuditRoutes
 }
@@ -84,26 +95,30 @@ export function useAdministrationRoutes(): AdministrationRoutes {
   return {
     users,
     audits,
+    metrics: useAdministrationMetricsRoutes(),
   }
+}
+
+export function useAdministrationMetricsRoutes(): AdministrationMetricsRoutes {
+  async function users(token: string): Promise<UserAdministrationMetricsDto> {
+    return instance
+      .get<UserAdministrationMetrics>('administration/metrics/users', requestConfig({ token }))
+      .then(parseResponse(UserAdministrationMetricsDto))
+  }
+
+  return { users }
 }
 
 export function useAdministrationUserRoutes(): AdministrationUserRoutes {
   async function getUsers(
     token: string,
     query: AdministrationUsersQuery = {},
-  ): Promise<PaginatedDto<UserAdministrationDto, UserAdministration>> {
+  ): Promise<UserAdministrationSummaryPageDto> {
     return instance
       .get<
-        Paginated<UserAdministration>
+        Paginated<UserAdministrationSummary>
       >('administration/users', requestConfig({ token, params: { ...new AdministrationUsersQueryDto(query) } }))
-      .then(
-        ({
-          data,
-        }: {
-          data: Paginated<UserAdministration>
-        }): PaginatedDto<UserAdministrationDto, UserAdministration> =>
-          new PaginatedDto(data, UserAdministrationDto),
-      )
+      .then(({ data }) => new UserAdministrationSummaryPageDto(data))
   }
 
   async function getUser(token: string, id: string): Promise<UserAdministrationDto> {
@@ -165,12 +180,15 @@ export function useAdministrationUserRoutes(): AdministrationUserRoutes {
 }
 
 export function useAdministrationAuditRoutes(): AdministrationAuditRoutes {
-  const search = (token: string, query: AdministrationAuditQuery = {}): Promise<AuditPage> =>
+  const search = (
+    token: string,
+    query: AdministrationAuditQuery = {},
+  ): Promise<AuditSummaryPageDto> =>
     instance
       .get<
-        Paginated<AuditRecord>
+        Paginated<AuditSummaryRecord>
       >('administration/audits', requestConfig({ token, params: { ...new AdministrationAuditQueryDto(query) } }))
-      .then(({ data }) => new AuditPageDto(data))
+      .then(({ data }) => new AuditSummaryPageDto(data))
   const detail = (token: string, id: string): Promise<AuditDto> =>
     instance
       .get<AuditRecord>(`administration/audits/${encodeURIComponent(id)}`, requestConfig({ token }))

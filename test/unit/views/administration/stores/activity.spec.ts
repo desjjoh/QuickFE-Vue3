@@ -3,7 +3,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { flushPromises } from '@vue/test-utils'
 import { deferred } from '@test/support/async'
 import { buildAudit } from '@test/support/fixtures'
-import { AuditPageDto } from '@/library/models/audit'
+import { AuditSummaryPageDto } from '@/library/models/audit'
 import {
   useAdministrationActivityStore,
   normalizeAdministrationActivityQuery,
@@ -25,7 +25,7 @@ vi.mock('@/shared/api/useLocalhostAPI', () => ({
 }))
 vi.mock('@/shared/stores/auth', () => ({ useAuthStore: () => mocks.auth }))
 const page = () =>
-  new AuditPageDto({
+  new AuditSummaryPageDto({
     data: [buildAudit()],
     meta: {
       page: 2,
@@ -53,7 +53,7 @@ describe('administration activity state and contracts', () => {
     async (phase) => {
       const store = useAdministrationActivityStore()
       const token = deferred<string>()
-      const result = deferred<AuditPageDto>()
+      const result = deferred<AuditSummaryPageDto>()
       if (phase === 'credentials') mocks.auth.getValidAccessToken.mockReturnValueOnce(token.promise)
       else mocks.search.mockReturnValueOnce(result.promise)
       const pending = store.loadActivity()
@@ -91,8 +91,8 @@ describe('administration activity state and contracts', () => {
   })
   it('retains newer loading state after stale success and reports unknown failures safely', async () => {
     const store = useAdministrationActivityStore()
-    const old = deferred<AuditPageDto>()
-    const newer = deferred<AuditPageDto>()
+    const old = deferred<AuditSummaryPageDto>()
+    const newer = deferred<AuditSummaryPageDto>()
     mocks.search.mockReturnValueOnce(old.promise).mockReturnValueOnce(newer.promise)
     const first = store.loadActivity()
     await flushPromises()
@@ -130,7 +130,7 @@ describe('administration activity state and contracts', () => {
     await store.loadActivity()
     expect(store.error).toBe('offline')
     expect(store.pagination.page).toBe(1)
-    const old = deferred<AuditPageDto>()
+    const old = deferred<AuditSummaryPageDto>()
     mocks.search.mockReturnValueOnce(old.promise)
     const pending = store.loadActivity()
     await flushPromises()
@@ -142,7 +142,7 @@ describe('administration activity state and contracts', () => {
   })
   it('does not retain results after page cleanup', async () => {
     const store = useAdministrationActivityStore()
-    const result = deferred<AuditPageDto>()
+    const result = deferred<AuditSummaryPageDto>()
     mocks.search.mockReturnValue(result.promise)
     const pending = store.loadActivity()
     await flushPromises()
@@ -189,5 +189,6 @@ describe('activity filter request boundaries', () => {
       { page: 1, take: 10 },
     )
     expect(toAdministrationAuditQuery(query)).toEqual({ page: 1, take: 10 })
+    expect(toAdministrationAuditQuery({ page: 1, take: 10 })).toEqual({ page: 1, take: 10 })
   })
 })

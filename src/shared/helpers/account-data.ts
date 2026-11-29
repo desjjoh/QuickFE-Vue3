@@ -11,11 +11,14 @@ import { useToastStore } from '@/shared/stores/toasts'
 export function clearAccountData(): void {
   useRouteDataStore().invalidate()
   const profile = useProfileStore()
+  const adminUsers = useAdministrationUsersStore()
 
   profile.clearActivity('feedActivity')
   profile.clearActivity('tableActivity')
+  profile.clearActivityDetail()
   useSettingsStore().reset()
-  useAdministrationUsersStore().clear()
+  adminUsers.clear()
+  adminUsers.clearDetail()
   useAdministrationActivityStore().clear()
   useModalStore().completeClose()
   useOffcanvas().completeClose()

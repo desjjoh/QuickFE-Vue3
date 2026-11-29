@@ -1,7 +1,11 @@
 <template>
   <div class="centered-layout">
-    <stacked-layout :class="{ surface__layout: surface }">
+    <stacked-layout :class="{ surface__layout: surface }" :hide-footer="hideFooter">
       <slot></slot>
+
+      <template v-if="$slots.footer" #footer>
+        <slot name="footer"></slot>
+      </template>
     </stacked-layout>
   </div>
 </template>
@@ -9,7 +13,7 @@
 <script setup lang="ts">
 import StackedLayout from './StackedLayout.vue'
 
-defineProps<{ surface?: boolean }>()
+defineProps<{ surface?: boolean; hideFooter?: boolean }>()
 </script>
 
 <style scoped lang="scss">

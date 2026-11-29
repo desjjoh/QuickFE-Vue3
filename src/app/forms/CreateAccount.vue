@@ -247,7 +247,7 @@ import type { AxiosError } from 'axios'
 import { Form } from 'vee-validate'
 import { computed, ref, useId, type ComputedRef, type Ref } from 'vue'
 
-import FormSection from '@/shared/layouts/FormSection.vue'
+import FormSection from '@/shared/layouts/forms/FormSection.vue'
 
 import { useViewport } from '@/shared/hooks/useViewport'
 import { useFormUtil } from '@/shared/hooks/useForm'
@@ -259,8 +259,8 @@ import AppLink from '@/library/components/links/AppLink.vue'
 import InlineText from '@/library/components/text/InlineText.vue'
 import FormLabel from '@/library/components/text/FormLabel.vue'
 
-import FormLayout from '@/shared/layouts/FormLayout.vue'
-import FormField from '@/shared/layouts/FormField.vue'
+import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
+import FormField from '@/shared/layouts/forms/FormField.vue'
 
 import FlexBox from '@/library/components/flex/FlexBox.vue'
 import GridBox from '@/library/components/grid/GridBox.vue'

@@ -111,9 +111,9 @@
 import { computed, reactive, ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import FormLayout from '@/shared/layouts/FormLayout.vue'
-import FormSection from '@/shared/layouts/FormSection.vue'
-import FormField from '@/shared/layouts/FormField.vue'
+import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
+import FormSection from '@/shared/layouts/forms/FormSection.vue'
+import FormField from '@/shared/layouts/forms/FormField.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
 import FormLabel from '@/library/components/text/FormLabel.vue'
 import SelectInput from '@/library/components/inputs/SelectInput.vue'

@@ -23,12 +23,18 @@ import CardBody from '@/library/components/card/CardBody.vue'
 import CardListBody from '@/library/components/card/CardListBody.vue'
 import CardListSection from '@/library/components/card/CardListSection.vue'
 import CardListItem from '@/library/components/card/CardListItem.vue'
-import FormLayout from '@/shared/layouts/FormLayout.vue'
-import FormField from '@/shared/layouts/FormField.vue'
-import FormSection from '@/shared/layouts/FormSection.vue'
+import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
+import FormField from '@/shared/layouts/forms/FormField.vue'
+import FormSection from '@/shared/layouts/forms/FormSection.vue'
 import TabLayout from '@/library/components/tabs/TabLayout.vue'
 import TabButton from '@/library/components/tabs/TabButton.vue'
 import TabHeader from '@/library/components/tabs/TabHeader.vue'
+import LinkButton from '@/library/components/buttons/LinkButton.vue'
+import BaseLink from '@/library/components/links/BaseLink.vue'
+import AppLink from '@/library/components/links/AppLink.vue'
+import CenteredLayout from '@/shared/layouts/pages/CenteredLayout.vue'
+import HomeView from '@/views/home/HomeView.vue'
+import StatCard from '@/library/components/card/StatCard.vue'
 import ErrorBoundary from '@/library/components/error/ErrorBoundary.vue'
 
 const Icon = markRaw(defineComponent({ render: () => h('svg') }))
@@ -82,6 +88,91 @@ describe('shared presentation and action contracts', () => {
     expect(external.attributes('target')).toBe('_blank')
     expect(external.attributes('rel')).toBe('noopener noreferrer')
     expect(external.attributes('href')).toBe('https://example.test')
+  })
+  it('sizes native link buttons and preserves disabled button semantics', async () => {
+    const button = mountLibrary(LinkButton, { slots: { default: 'Open' } })
+
+    expect(button.classes()).toContain('underline-always')
+    expect(button.attributes('type')).toBe('button')
+    expect(button.attributes('disabled')).toBeUndefined()
+    await button.setProps({ size: 'sm', disabled: true })
+    expect(button.classes()).toContain('size-sm')
+    expect(button.attributes('disabled')).toBeDefined()
+  })
+
+  it('applies link sizing and opens external destinations securely', async () => {
+    const router = await createTestRouter([{ path: '/', component: { render: () => null } }])
+    const routeLink = mountLibrary(AppLink, {
+      props: { href: '/' },
+      global: { plugins: [router] },
+    })
+    const baseLink = mountLibrary(BaseLink, { props: { href: 'https://example.test' } })
+
+    for (const link of [routeLink, baseLink]) {
+      expect(link.attributes('target')).toBeUndefined()
+      expect(link.attributes('rel')).toBeUndefined()
+      expect(link.classes()).toContain('underline-always')
+      await link.setProps({ size: 'sm', external: true })
+      expect(link.classes()).toContain('size-sm')
+      expect(link.attributes('target')).toBe('_blank')
+      expect(link.attributes('rel')).toBe('noopener noreferrer')
+    }
+    expect(routeLink.attributes('href')).toBe('/')
+    expect(baseLink.attributes('href')).toBe('https://example.test')
+  })
+
+  it('renders the default footer on the public home page at both viewport sizes', async () => {
+    setTestViewport(1600)
+    const router = await createTestRouter(
+      [{ name: 'settings', path: '/settings', component: { render: () => null } }],
+      '/settings',
+    )
+    const home = mountLibrary(HomeView, { global: { plugins: [router] } })
+
+    expect(home.findAll('h1')).toHaveLength(1)
+    expect(home.get('a[href="https://vuejs.org"]').attributes('target')).toBe('_blank')
+    expect(home.get('footer nav').findAll('a')).toHaveLength(5)
+    expect(home.get('footer').text()).toContain(String(new Date().getFullYear()))
+    expect(home.get('footer img').attributes('src')).toBe('/assets/logo.svg')
+    expect(home.get<HTMLElement>('footer nav > .flex-box').element.style.flexDirection).toBe('row')
+
+    setTestViewport(390)
+    await nextTick()
+    expect(home.findAll('h1')).toHaveLength(1)
+    expect(home.get<HTMLElement>('footer nav > .flex-box').element.style.flexDirection).toBe(
+      'column-reverse',
+    )
+    expect(home.get('footer nav').findAll('a')).toHaveLength(5)
+  })
+
+  it('renders the supplied page footer and can hide it independently of the content', async () => {
+    const layout = mountLibrary(CenteredLayout, {
+      props: { surface: true },
+      slots: { default: 'Main content', footer: 'Custom footer' },
+    })
+
+    expect(layout.find('.surface__layout').exists()).toBe(true)
+    expect(layout.get('footer').text()).toBe('Custom footer')
+    await layout.setProps({ hideFooter: true })
+    expect(layout.find('footer').exists()).toBe(false)
+    expect(layout.text()).toBe('Main content')
+  })
+
+  it('renders only supplied metric comparisons and gives trends their semantic tone', async () => {
+    const card = mountLibrary(StatCard, { props: { title: 'Account activity', value: '3' } })
+
+    expect(card.get('h3').text()).toBe('3')
+    expect(card.find('.stat-card__footer').exists()).toBe(false)
+    await card.setProps({ footerText: 'vs. last 30 days' })
+    expect(card.get('.stat-card__footer--neutral').text()).toBe('vs. last 30 days')
+    expect(card.find('svg').exists()).toBe(false)
+    await card.setProps({ change: '+3', trend: 'up' })
+    expect(card.get('.stat-card__footer--success').text()).toContain('+3')
+    expect(card.get('svg').attributes('aria-hidden')).toBe('true')
+    await card.setProps({ change: '-3', trend: 'down' })
+    expect(card.get('.stat-card__footer--danger').text()).toContain('-3')
+    await card.setProps({ change: '0', trend: 'neutral', trendTone: 'warning' })
+    expect(card.get('.stat-card__footer--warning').text()).toContain('0')
   })
   it('retains badge/status text while hiding decorative icons from assistive technology', () => {
     const badge = mountLibrary(BaseBadge, {

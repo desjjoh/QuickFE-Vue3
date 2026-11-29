@@ -1,5 +1,5 @@
 <template>
-  <StackedLayout scroll-to-top>
+  <StackedLayout scroll-to-top hide-footer>
     <PlaygroundContent>
       <!-- ALERT DIALOGS -->
       <PlaygroundSection :title="$t('playground.header.sections.alertDialog')">
@@ -229,7 +229,7 @@
 </template>
 
 <script setup lang="ts">
-import StackedLayout from '@/shared/layouts/StackedLayout.vue'
+import StackedLayout from '@/shared/layouts/pages/StackedLayout.vue'
 
 import PlaygroundSection from './layouts/PlaygroundSection.vue'
 import PlaygroundContent from './layouts/PlaygroundContent.vue'

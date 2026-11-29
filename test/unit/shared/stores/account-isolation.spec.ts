@@ -11,10 +11,13 @@ import { useLibraryStore } from '@/shared/stores/library'
 import { useModalStore } from '@/shared/stores/modal'
 import { useOffcanvas } from '@/shared/stores/offcanvas'
 import { useToastStore } from '@/shared/stores/toasts'
-import { AuditDto } from '@/library/models/audit'
-import { UserAdministrationDto } from '@/library/models/administration'
+import { AccountActivitySummaryDto, AuditDto, AuditSummaryDto } from '@/library/models/audit'
+import {
+  SessionDto,
+  UserAdministrationDto,
+  UserAdministrationSummaryDto,
+} from '@/library/models/user'
 import { JwtResponseDto } from '@/library/models/token'
-import { SessionDto } from '@/library/models/user'
 import { CountryDto } from '@/library/models/reference'
 import { auditFixture, userFixture } from '@test/support/api-fixtures'
 import { deferred } from '@test/support/async'
@@ -42,10 +45,10 @@ function jwt(id = 'account-A') {
   })
 }
 function seed(id: string) {
-  const audit = new AuditDto({ ...auditFixture, id: `audit-${id}`, subjectId: id })
+  const audit = { ...auditFixture, id: `audit-${id}`, subjectId: id }
   const profile = useProfileStore()
-  profile.feedActivity = [audit]
-  profile.tableActivity = [audit]
+  profile.feedActivity = [new AccountActivitySummaryDto(audit)]
+  profile.tableActivity = [new AccountActivitySummaryDto(audit)]
   useSettingsStore().$sessions = [
     new SessionDto({
       ...auditFixture,
@@ -62,11 +65,13 @@ function seed(id: string) {
     }),
   ]
   useSettingsStore().$sessionsInitialized = true
-  useAdministrationUsersStore().users = [
-    new UserAdministrationDto({ ...userFixture, id, version: 1 }),
-  ]
-  useAdministrationActivityStore().activity = [audit]
-  useAdministrationActivityStore().detail = audit
+  const adminUser = { ...userFixture, id, version: 1 }
+  const adminUsers = useAdministrationUsersStore()
+
+  adminUsers.users = [new UserAdministrationSummaryDto(adminUser)]
+  adminUsers.userDetail.detail = new UserAdministrationDto(adminUser)
+  useAdministrationActivityStore().activity = [new AuditSummaryDto(audit)]
+  useAdministrationActivityStore().detail = new AuditDto(audit)
   useModalStore().open({ key: 'private', props: { account: id } })
   useOffcanvas().open({ key: 'private', props: { account: id } })
   useToastStore().addToast({ message: `private-${id}` })
@@ -77,6 +82,7 @@ function expectEmpty() {
   expect(useSettingsStore().sessions).toEqual([])
   expect(useSettingsStore().areSessionsInitialized).toBe(false)
   expect(useAdministrationUsersStore().users).toEqual([])
+  expect(useAdministrationUsersStore().userDetail.detail).toBeNull()
   expect(useAdministrationActivityStore().activity).toEqual([])
   expect(useAdministrationActivityStore().detail).toBeNull()
   expect(useModalStore().isOpen).toBe(false)
@@ -116,7 +122,7 @@ describe('account-scoped data isolation', () => {
     seed('account-A')
     const key = useAuthStore().$sessionKey
     useAuthStore().authenticate(jwt(), { broadcast: false })
-    expect(useProfileStore().feedActivity[0]?.subjectId).toBe('account-A')
+    expect(useProfileStore().feedActivity[0]?.id).toBe('audit-account-A')
     expect(useAuthStore().$sessionKey).toBe(key)
     useAuthStore().authenticate(jwt('account-B'), { broadcast: false })
     expectEmpty()
