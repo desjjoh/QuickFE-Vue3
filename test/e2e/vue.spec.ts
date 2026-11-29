@@ -120,10 +120,8 @@ async function verifyStickyPrimaryColumn(page: Page, selectable: boolean, testWi
   expect(mobile.edgeLeft).toBeCloseTo(mobile.viewportLeft, 0)
   await expect(page.locator('.table-pagination__pages')).toHaveCSS('justify-content', 'center')
   await page.setViewportSize({ width: 900, height: 1000 })
-  await expect(page.getByRole('button', { name: 'Export', exact: true }).locator('..')).toHaveCSS(
-    'justify-content',
-    /^(flex-end|flow-end)$/,
-  )
+  const filter = page.getByRole('button', { name: /^Filter(?: activity| audit log)?$/ })
+  await expect(filter.locator('..')).toHaveCSS('justify-content', /^(flex-end|flow-end)$/)
   await page.setViewportSize({ width: 1600, height: 1000 })
 }
 
@@ -338,7 +336,7 @@ test('keeps the profile feed and table isolated and leaves settings for account 
   await expect.poll(() => activityQuery.get('event')).toBeNull()
   expect(activityQuery.get('occurredFrom')).toBeNull()
   expect(activityQuery.get('occurredTo')).toBeNull()
-  await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeDisabled()
+  await expect(filter).toBeEnabled()
 
   await page.goto('/settings/sessions')
   await expect(page.getByRole('tab', { name: 'Activity', exact: true })).toHaveCount(0)
@@ -353,6 +351,7 @@ test('navigates administration sections and their nested tabs', async ({
   const timestamp = new Date().toISOString()
   const admin = {
     ...userFixture,
+    id: 'administrator001',
     roles: [
       {
         id: 'admin-role',
@@ -539,7 +538,7 @@ test('navigates administration sections and their nested tabs', async ({
     'true',
   )
   await expect(page.getByText('No audit events found.', { exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Filter audit log', exact: true })).toBeVisible()
   expect(refreshCount).toBe(1)
   expect(requests).toEqual([
     '/api/v1/administration/metrics/users',

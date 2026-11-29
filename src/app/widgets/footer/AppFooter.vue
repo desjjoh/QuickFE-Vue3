@@ -8,7 +8,7 @@
       align-items="center"
     >
       <FlexBox :gap="2" wrap="wrap" justify-content="center" align-items="center">
-        <img src="/assets/logo.svg" alt="" width="20" height="20" />
+        <img :src="logoUrl" alt="" width="20" height="20" />
         <BlockText size="sm">{{ $t('app.footer.copyright', { year }) }}</BlockText>
       </FlexBox>
 
@@ -37,5 +37,6 @@ import AppLink from '@/library/components/links/AppLink.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
 
 const { isMobile } = useViewport()
+const logoUrl = '/assets/logo.svg'
 const year = new Date().getFullYear()
 </script>

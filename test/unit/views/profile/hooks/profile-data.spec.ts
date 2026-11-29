@@ -8,6 +8,7 @@ import { AccountActivityDetailDto, AccountActivitySummaryDto } from '@/library/m
 import { useLibraryStore } from '@/shared/stores/library'
 import { useProfileStore } from '@/views/profile/stores/profile'
 import { useFormatter } from '@/shared/hooks/useFormatter'
+import { usePersonalDetails } from '@/shared/hooks/usePersonalDetails'
 import { useProfileData } from '@/views/profile/hooks/useProfileData'
 import {
   useProfileActivity,
@@ -15,6 +16,27 @@ import {
 } from '@/views/profile/hooks/useProfileActivity'
 
 describe('profile formatting and reactive projections', () => {
+  it('clears personal details when no profile is available', () => {
+    const profile = ref(new UserDto(buildUser()).profile)
+    const source = ref<typeof profile.value | null>(null)
+    let details!: ReturnType<typeof usePersonalDetails>
+    const wrapper = mountLibrary(
+      defineComponent({
+        setup() {
+          details = usePersonalDetails(source)
+          return () => null
+        },
+      }),
+    )
+
+    expect(details.value).toEqual([])
+    source.value = profile.value
+    expect(details.value.map(({ key }) => key)).toContain('preferred_name')
+    source.value = null
+    expect(details.value).toEqual([])
+    wrapper.unmount()
+  })
+
   it('handles absent contact details and refreshes formatting when country references arrive', () => {
     let formatter!: ReturnType<typeof useFormatter>
     let library!: ReturnType<typeof useLibraryStore>

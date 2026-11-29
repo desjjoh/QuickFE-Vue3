@@ -1,12 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { instance } from '@/shared/api/useLocalhostAPI'
-import { userFixture } from '@test/support/api-fixtures'
-import { mountLibrary } from '@test/support/mount'
+import { userFixture, userManagementSummaryFixture } from '@test/support/api-fixtures'
+import { mountHook, mountLibrary } from '@test/support/mount'
 import { UserAdministrationSummaryDto } from '@/library/models/user'
 import ModalHost from '@/library/components/modal/ModalHost.vue'
 import { useModalStore } from '@/shared/stores/modal'
 import UserDetailModal from '@/views/administration/pages/users/components/UserDetailModal.vue'
+import { useUserDetail } from '@/views/administration/hooks/useUserDetail'
 import { useAdministrationUsersStore } from '@/views/administration/stores/users'
 import { deferred } from '@test/support/async'
 import { flushPromises } from '@vue/test-utils'
@@ -153,6 +154,66 @@ describe('administration store contract integration', () => {
       response.resolve()
       wrapper.unmount()
     }
+  })
+
+  it('exposes an error only to the owning detail modal and clears it on close', async () => {
+    const { result, wrapper } = mountHook(() => {
+      useModalStore().open({ view: UserDetailModal })
+      return useUserDetail()
+    })
+    const modal = useModalStore()
+    const store = useAdministrationUsersStore()
+
+    try {
+      expect(result.record.value).toBeUndefined()
+      expect(result.error.value).toBeUndefined()
+      auth.getValidAccessToken.mockRejectedValueOnce(new Error('offline'))
+      await result.load(userFixture.id)
+      expect(result.error.value).toBe('failed')
+      expect(result.record.value).toBeNull()
+      result.close()
+      expect(modal.isOpen).toBe(false)
+      expect(result.error.value).toBeUndefined()
+      expect(store.userDetail.detailOwner).toBeNull()
+    } finally {
+      wrapper.unmount()
+      modal.completeClose()
+    }
+  })
+
+  it('loads grouped metrics, records failures, and clears them on successful recovery', async () => {
+    const store = useAdministrationUsersStore()
+    instance.defaults.adapter = async (config) => {
+      request(config)
+      return {
+        data: userManagementSummaryFixture,
+        status: 200,
+        statusText: 'OK',
+        headers: {},
+        config,
+      }
+    }
+
+    await store.loadMetrics()
+    expect(request.mock.calls[0]?.[0].url).toBe('administration/metrics/users')
+    expect(store.metrics?.users).toEqual(userManagementSummaryFixture.users)
+
+    auth.getValidAccessToken.mockRejectedValueOnce(new Error('offline'))
+    await store.loadMetrics()
+    expect(store.metrics).toBeNull()
+    expect(store.metricsRead.error).toBe('offline')
+    auth.getValidAccessToken.mockRejectedValueOnce('offline')
+    await store.loadMetrics()
+    expect(store.metricsRead.error).toBe('Unable to load the user summary.')
+
+    await store.loadMetrics()
+    expect(store.metrics?.activity).toEqual(userManagementSummaryFixture.activity)
+    expect(store.metricsRead.error).toBeNull()
+    auth.canActivate.mockReturnValue(false)
+    request.mockClear()
+    await store.loadMetrics()
+    expect(store.metrics).toBeNull()
+    expect(request).not.toHaveBeenCalled()
   })
 
   it('exposes load failures for route preparation and clears them on recovery', async () => {
