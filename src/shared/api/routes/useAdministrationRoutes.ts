@@ -15,11 +15,13 @@ import {
   type AdministrationUserUpdate,
 } from '@/library/models/user'
 import {
+  AuditAdministrationMetricsDto,
   AuditDto,
   AuditPageDto,
   AuditSummaryPageDto,
   AdministrationAuditQueryDto,
   AdministrationUserActivityQueryDto,
+  type AuditAdministrationMetrics,
   type AuditPage,
   type AuditRecord,
   type AuditSummaryRecord,
@@ -80,6 +82,7 @@ export interface AdministrationAuditRoutes {
 
 export interface AdministrationMetricsRoutes {
   users: (token: string) => Promise<UserAdministrationMetricsDto>
+  audits: (token: string) => Promise<AuditAdministrationMetricsDto>
 }
 
 export interface AdministrationRoutes {
@@ -106,7 +109,13 @@ export function useAdministrationMetricsRoutes(): AdministrationMetricsRoutes {
       .then(parseResponse(UserAdministrationMetricsDto))
   }
 
-  return { users }
+  async function audits(token: string): Promise<AuditAdministrationMetricsDto> {
+    return instance
+      .get<AuditAdministrationMetrics>('administration/metrics/audits', requestConfig({ token }))
+      .then(parseResponse(AuditAdministrationMetricsDto))
+  }
+
+  return { users, audits }
 }
 
 export function useAdministrationUserRoutes(): AdministrationUserRoutes {

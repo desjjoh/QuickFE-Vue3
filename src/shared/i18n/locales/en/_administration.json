@@ -10,6 +10,12 @@
   "overview": {
     "activity": {
       "title": "Audit log",
+      "heatmap": {
+        "title": "Activity calendar",
+        "summary": "Event in the last year | Events in the last year",
+        "lastDays": "Last {days} days",
+        "eventCount": "{count} event | {count} events"
+      },
       "tabs": {
         "allEvents": "All events"
       },
@@ -148,9 +154,9 @@
         "activeSessions": "Active sessions",
         "accountActivity": "Account activity",
         "mfaAdoption": "MFA adoption",
-        "acrossUsers": "Across {count} users",
+        "acrossUsers": "Across {count} user | Across {count} users",
         "vsLast30Days": "vs. last 30 days",
-        "protectedAccounts": "{count} protected accounts",
+        "protectedAccounts": "{count} protected account | {count} protected accounts",
         "mostRepresentedCountry": "Most represented country",
         "primaryAgeGroup": "Primary age group",
         "inLast30Days": "in the last 30 days",

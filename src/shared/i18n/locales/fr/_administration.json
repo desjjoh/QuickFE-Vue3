@@ -10,6 +10,12 @@
   "overview": {
     "activity": {
       "title": "Journal d’audit",
+      "heatmap": {
+        "title": "Calendrier d’activité",
+        "summary": "Événement sur l’année écoulée | Événement sur l’année écoulée | Événements sur l’année écoulée",
+        "lastDays": "{days} derniers jours",
+        "eventCount": "{count} événement | {count} événement | {count} événements"
+      },
       "tabs": {
         "allEvents": "Tous les événements"
       },
@@ -148,9 +154,9 @@
         "activeSessions": "Sessions actives",
         "accountActivity": "Activité des comptes",
         "mfaAdoption": "Adoption de l’AMF",
-        "acrossUsers": "Pour {count} utilisateurs",
+        "acrossUsers": "Pour {count} utilisateur | Pour {count} utilisateur | Pour {count} utilisateurs",
         "vsLast30Days": "vs les 30 derniers jours",
-        "protectedAccounts": "{count} comptes protégés",
+        "protectedAccounts": "{count} compte protégé | {count} compte protégé | {count} comptes protégés",
         "mostRepresentedCountry": "Pays le plus représenté",
         "primaryAgeGroup": "Tranche d’âge principale",
         "inLast30Days": "au cours des 30 derniers jours",

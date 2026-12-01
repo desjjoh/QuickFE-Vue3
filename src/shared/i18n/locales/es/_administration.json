@@ -10,6 +10,12 @@
   "overview": {
     "activity": {
       "title": "Registro de auditoría",
+      "heatmap": {
+        "title": "Calendario de actividad",
+        "summary": "Evento en el último año | Eventos en el último año",
+        "lastDays": "Últimos {days} días",
+        "eventCount": "{count} evento | {count} eventos"
+      },
       "tabs": {
         "allEvents": "Todos los eventos"
       },
@@ -148,9 +154,9 @@
         "activeSessions": "Sesiones activas",
         "accountActivity": "Actividad de las cuentas",
         "mfaAdoption": "Adopción de MFA",
-        "acrossUsers": "Entre {count} usuarios",
+        "acrossUsers": "Para {count} usuario | Entre {count} usuarios",
         "vsLast30Days": "vs. los últimos 30 días",
-        "protectedAccounts": "{count} cuentas protegidas",
+        "protectedAccounts": "{count} cuenta protegida | {count} cuentas protegidas",
         "mostRepresentedCountry": "País más representado",
         "primaryAgeGroup": "Grupo de edad principal",
         "inLast30Days": "en los últimos 30 días",

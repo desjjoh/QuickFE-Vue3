@@ -5,7 +5,7 @@ test.use({ viewport: { width: 1600, height: 1000 } })
 
 for (const [path, endpoint, users] of [
   ['/profile/activity', 'account/activity', false],
-  ['/administration/overview/activity', 'administration/audits', false],
+  ['/administration/audit-log/events', 'administration/audits', false],
   ['/administration/identity/users', 'administration/users', true],
 ] as const) {
   const marker = (id: 'account-A' | 'account-B') => {

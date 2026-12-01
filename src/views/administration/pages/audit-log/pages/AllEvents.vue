@@ -1,22 +1,12 @@
 <template>
   <GridBox :gap="4">
-    <FlexBox direction="column" :gap="4">
-      <BlockText element="h2">{{ $t('administration.overview.activity.title') }}</BlockText>
-      <TabLayout>
-        <template #tabs>
-          <Tab to="administration-activity">
-            {{ $t('administration.overview.activity.tabs.allEvents') }}
-          </Tab>
-        </template>
-      </TabLayout>
-      <FlexBox direction="column" :gap="1">
-        <BlockText element="h3">
-          {{ $t('administration.overview.activity.sectionTitle') }}
-        </BlockText>
-        <BlockText>
-          {{ $t('administration.overview.activity.description') }}
-        </BlockText>
-      </FlexBox>
+    <FlexBox direction="column" :gap="1">
+      <BlockText element="h3">
+        {{ $t('administration.overview.activity.sectionTitle') }}
+      </BlockText>
+      <BlockText>
+        {{ $t('administration.overview.activity.description') }}
+      </BlockText>
     </FlexBox>
 
     <BaseCard>
@@ -119,8 +109,6 @@ import DataTablePagination from '@/library/components/table/DataTablePagination.
 import FlexBox from '@/library/components/flex/FlexBox.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
 import InlineText from '@/library/components/text/InlineText.vue'
-import Tab from '@/library/components/tabs/TabRouter.vue'
-import TabLayout from '@/library/components/tabs/TabLayout.vue'
 import { useAuditPresentation } from '@/shared/hooks/useAuditPresentation'
 import { usePaginatedQuery } from '@/shared/hooks/usePaginatedQuery'
 import {
@@ -144,7 +132,6 @@ const { openActivityFilters } = useActivityFilters()
 
 const store = useAdministrationActivityStore()
 const route = useRoute()
-
 const { updateQuery, query, toggleSort } = usePaginatedQuery(
   { page: 1, take: ADMINISTRATION_ACTIVITY_DEFAULT_TAKE },
   () => {

@@ -17,7 +17,7 @@
 
             <td>
               <div class="cell">
-                <BlockQuote cite="https://example.com/source" :variant="variant">
+                <BlockQuote :cite="quoteSource" :variant="variant">
                   {{ $t('playground.copy.typographyQuote') }}
                 </BlockQuote>
               </div>
@@ -76,6 +76,7 @@ import GridBox from '@/library/components/grid/GridBox.vue'
 
 import type { Variant } from '@/library/components/text/text'
 
+const quoteSource = 'https://example.com/source'
 const variants: Variant[] = ['primary', 'neutral', 'success', 'warning', 'danger', 'info']
 </script>
 

@@ -295,6 +295,35 @@ export class AuditSummaryPageDto extends PaginatedDto<AuditSummaryDto, AuditSumm
   }
 }
 
+export interface AuditAdministrationMetrics {
+  startDate: string
+  endDate: string
+  counts: Readonly<Record<string, number>>
+  totals: {
+    lastYear: number
+    last7Days: number
+    last30Days: number
+  }
+}
+
+export class AuditAdministrationMetricsDto implements AuditAdministrationMetrics {
+  public readonly startDate: string
+  public readonly endDate: string
+  public readonly counts: AuditAdministrationMetrics['counts']
+  public readonly totals: Readonly<AuditAdministrationMetrics['totals']>
+
+  public constructor(payload: AuditAdministrationMetrics) {
+    this.startDate = payload.startDate
+    this.endDate = payload.endDate
+    this.counts = { ...payload.counts }
+    this.totals = {
+      lastYear: payload.totals.lastYear,
+      last7Days: payload.totals.last7Days,
+      last30Days: payload.totals.last30Days,
+    }
+  }
+}
+
 export type AuditPage = AuditPageDto
 
 export type AccountActivityDetailRecord = Pick<

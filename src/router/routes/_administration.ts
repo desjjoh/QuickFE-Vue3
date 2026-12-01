@@ -34,22 +34,28 @@ const route: RouteRecordRaw = {
     {
       path: 'overview',
       name: 'administration-overview',
-      redirect: { name: 'administration-dashboard' },
-      component: () => import('@/views/administration/pages/AdministrationPageLayout.vue'),
+      component: () => import('@/views/administration/pages/overview/OverviewDashboard.vue'),
+    },
+    {
+      path: 'audit-log',
+      name: 'administration-audit-log',
+      redirect: { name: 'administration-activity' },
+      component: () => import('@/views/administration/pages/audit-log/AdministrationAuditLog.vue'),
+      meta: {
+        requiredPermissions: [AuditPermissions.SEARCH_AUDIT],
+        pageTitle: 'administration.navigation.items.auditLog',
+        dataLoader: {
+          load: () => useAdministrationActivityStore().loadMetrics(),
+          clear: () => useAdministrationActivityStore().clearMetrics(),
+          error: () => useAdministrationActivityStore().metricsRead.error,
+        },
+      },
       children: [
         {
-          path: 'dashboard',
-          name: 'administration-dashboard',
-          component: () => import('@/views/administration/pages/overview/OverviewDashboard.vue'),
-          meta: { pageTitle: 'administration.navigation.items.overview' },
-        },
-        {
-          path: 'activity',
+          path: 'events',
           name: 'administration-activity',
-          component: () => import('@/views/administration/pages/audit-log/AuditLog.vue'),
+          component: () => import('@/views/administration/pages/audit-log/pages/AllEvents.vue'),
           meta: {
-            requiredPermissions: [AuditPermissions.SEARCH_AUDIT],
-            pageTitle: 'administration.navigation.items.auditLog',
             dataLoader: {
               load: async (to) => {
                 const query = normalizeAdministrationActivityQuery(to.query, {
@@ -67,6 +73,10 @@ const route: RouteRecordRaw = {
           },
         },
       ],
+    },
+    {
+      path: 'overview/activity',
+      redirect: { name: 'administration-activity' },
     },
     {
       path: 'identity',

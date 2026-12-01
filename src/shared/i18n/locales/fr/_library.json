@@ -1,4 +1,10 @@
 {
+  "heatmap": {
+    "label": "Événements par jour",
+    "day": "Aucun événement le {date} | {count} événement le {date} | {count} événements le {date}",
+    "less": "Moins",
+    "more": "Plus"
+  },
   "table": {
     "selectAll": "Sélectionner toutes les lignes",
     "selectRow": "Sélectionner la ligne {row}",

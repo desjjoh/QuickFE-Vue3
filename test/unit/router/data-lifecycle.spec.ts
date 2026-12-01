@@ -7,7 +7,9 @@ import { useRouteDataStore } from '@/shared/stores/route-data'
 import type { RouteDataLoader } from '@/router/route-data'
 import { deferred } from '@test/support/async'
 import administrationRoute from '@/router/routes/_administration'
+import { useAdministrationActivityStore } from '@/views/administration/stores/activity'
 import { useAdministrationUsersStore } from '@/views/administration/stores/users'
+import { AuditAdministrationMetricsDto } from '@/library/models/audit'
 import { UserAdministrationMetricsDto } from '@/library/models/user'
 import { instance } from '@/shared/api/useLocalhostAPI'
 import { userManagementSummaryFixture } from '@test/support/api-fixtures'
@@ -22,6 +24,10 @@ const auth = reactive({
 })
 vi.mock('@/shared/stores/auth', () => ({ useAuthStore: () => auth }))
 vi.mock('@/views/administration/AdministrationView.vue', () => ({ default: {} }))
+vi.mock('@/views/administration/pages/audit-log/AdministrationAuditLog.vue', () => ({
+  default: {},
+}))
+vi.mock('@/views/administration/pages/audit-log/pages/AllEvents.vue', () => ({ default: {} }))
 vi.mock('@/views/administration/pages/users/AdministrationUsers.vue', () => ({ default: {} }))
 vi.mock('@/views/administration/pages/users/pages/UserManagement.vue', () => ({ default: {} }))
 
@@ -303,6 +309,35 @@ describe('router-owned data lifecycle', () => {
       release.resolve()
       instance.defaults.adapter = original
     }
+  })
+
+  it('owns Audit log metrics separately from the event table', async () => {
+    const { data } = setup()
+    router.addRoute({ ...administrationRoute, path: '/administration' })
+    const store = useAdministrationActivityStore()
+    const loadMetrics = vi.spyOn(store, 'loadMetrics')
+    const loadActivity = vi.spyOn(store, 'loadActivity').mockImplementation(async () => {
+      expect(store.metrics).toBeInstanceOf(AuditAdministrationMetricsDto)
+    })
+
+    await router.push('/administration/audit-log/events')
+    expect(loadMetrics).toHaveBeenCalledOnce()
+    expect(loadActivity).toHaveBeenCalledOnce()
+    expect(data.isPrepared(router.currentRoute.value)).toBe(true)
+    const metrics = store.metrics
+
+    store.clear()
+    await router.push('/administration/audit-log/events?page=2&sort=occurredAt')
+    expect(loadMetrics).toHaveBeenCalledOnce()
+    expect(store.metrics).toBe(metrics)
+
+    await router.push('/outside')
+    expect(store.metrics).toBeNull()
+
+    await router.push('/administration/audit-log/events')
+    expect(loadMetrics).toHaveBeenCalledTimes(2)
+    expect(loadActivity).toHaveBeenCalledTimes(2)
+    expect(store.metrics).not.toBe(metrics)
   })
 
   it('retries a failed parent loader on the next child entry instead of retaining failed data', async () => {

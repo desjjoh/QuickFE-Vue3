@@ -532,7 +532,7 @@ test('navigates administration sections and their nested tabs', async ({
   await nav.getByRole('link', { name: 'Overview', exact: true }).click()
   await expect(page).toHaveURL(/\/administration\/overview\/dashboard$/)
   await nav.getByRole('link', { name: 'Audit log', exact: true }).click()
-  await expect(page).toHaveURL(/\/administration\/overview\/activity$/)
+  await expect(page).toHaveURL(/\/administration\/audit-log\/events$/)
   await expect(page.getByRole('tab', { name: 'All events', exact: true })).toHaveAttribute(
     'aria-selected',
     'true',
@@ -600,7 +600,8 @@ test.describe('administration audit details', () => {
     page,
     checkAccessibility,
   }) => {
-    await page.goto('/administration/overview/activity')
+    await page.goto('/administration/audit-log')
+    await expect(page).toHaveURL(/\/administration\/audit-log\/events$/)
     const nav = page.getByRole('navigation', { name: 'Administration navigation' })
     await expect(nav.getByRole('link')).toHaveText(['Overview', 'Audit log'])
     await expect(nav.getByRole('link', { name: 'Audit log' })).toHaveAttribute(
@@ -681,6 +682,9 @@ test.describe('administration audit details', () => {
     })
     await page.goto(
       '/administration/overview/activity?page=3&take=25&sort=event&order=DESC&event=identity.sign_in.succeeded',
+    )
+    await expect(page).toHaveURL(
+      /\/administration\/audit-log\/events\?page=3&take=25&sort=event&order=DESC&event=identity\.sign_in\.succeeded$/,
     )
     await expect(page.locator('tbody').getByText('Signed in', { exact: true })).toBeVisible()
     await checkAccessibility('activity-table', '.data-table')
@@ -837,7 +841,7 @@ test.describe('administration audit details', () => {
     await page.route('**/api/v1/administration/audits/audit-example', (route) =>
       route.fulfill({ status: 404, json: { message: 'not found' } }),
     )
-    await page.goto('/administration/overview/activity')
+    await page.goto('/administration/audit-log/events')
     await page.getByRole('button', { name: 'View event details', exact: true }).click()
     await expect(page.getByRole('dialog').getByRole('alert')).toContainText(
       'This audit record is no longer available.',
@@ -879,7 +883,7 @@ test.describe('administration audit details', () => {
         },
       }),
     )
-    await page.goto('/administration/overview/activity')
+    await page.goto('/administration/audit-log/events')
     await expect(page.locator('tbody').getByText('Signed in', { exact: true })).toBeVisible()
     await expect(
       page.getByRole('button', { name: 'View event details', exact: true }),

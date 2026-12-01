@@ -7,7 +7,7 @@ for (const [path, endpoint, sessions] of [
   ['/profile/account', 'account/activity', false],
   ['/profile/activity?page=2', 'account/activity', false],
   ['/settings/sessions', 'account/sessions', true],
-  ['/administration/overview/activity', 'administration/audits', false],
+  ['/administration/audit-log/events', 'administration/audits', false],
   ['/administration/identity/users', 'administration/users', false],
 ] as const) {
   test(`prepares ${path} after sign-in before releasing its guard`, async ({ page }) => {

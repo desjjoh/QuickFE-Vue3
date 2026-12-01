@@ -7,6 +7,7 @@ import { useAuthRoutes } from '@/shared/api/routes/useAuthRoutes'
 import { useSecurityRoutes } from '@/shared/api/routes/useSecurityRoutes'
 import { usePublicRoutes } from '@/shared/api/routes/usePublicRoutes'
 import { CountryDto, GenderDto, TimezoneDto } from '@/library/models/reference'
+import { AuditAdministrationMetricsDto } from '@/library/models/audit'
 import { SessionDto, UserAdministrationDto, UserDto } from '@/library/models/user'
 import { auditFixture, libraryStartupFixture, userFixture } from '@test/support/api-fixtures'
 
@@ -46,6 +47,24 @@ describe('public library adapter', () => {
 })
 
 describe('administration adapters', () => {
+  it('loads Audit log metrics without date or pagination parameters', async () => {
+    responseData = {
+      startDate: '2025-11-30',
+      endDate: '2026-11-30',
+      counts: { '2026-11-30': 2 },
+      totals: { lastYear: 2, last7Days: 2, last30Days: 2 },
+    }
+
+    const metrics = await useAdministrationRoutes().metrics.audits('access')
+
+    expect(metrics).toBeInstanceOf(AuditAdministrationMetricsDto)
+    expect(metrics).toEqual(responseData)
+    expect(requests).toHaveLength(1)
+    expect(requests[0]).toMatchObject({ method: 'get', url: 'administration/metrics/audits' })
+    expect(requests[0]?.params).toBeUndefined()
+    expect(requests[0]?.headers.get('Authorization')).toBe('Bearer access')
+  })
+
   it('hydrates a users page from a summary-only response', async () => {
     const summary = {
       id: userFixture.id,

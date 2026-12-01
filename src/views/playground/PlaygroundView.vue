@@ -43,6 +43,13 @@
         </template>
       </PlaygroundSection>
 
+      <!-- CALENDAR HEATMAP -->
+      <PlaygroundSection :title="$t('playground.header.sections.calendarHeatmap')">
+        <template #body>
+          <CalendarHeatmapPlayground />
+        </template>
+      </PlaygroundSection>
+
       <!-- CALLOUTS -->
       <PlaygroundSection :title="$t('playground.header.sections.callout')">
         <template #body>
@@ -240,6 +247,7 @@ import LinkPlayground from './widgets/LinkPlayground.vue'
 import BadgePlayground from './widgets/BadgePlayground.vue'
 import BlockquotePlayground from './widgets/BlockquotePlayground.vue'
 import AvatarPlayground from './widgets/AvatarPlayground.vue'
+import CalendarHeatmapPlayground from './widgets/CalendarHeatmapPlayground.vue'
 import CalloutPlayground from './widgets/CalloutPlayground.vue'
 import IconButtonPlayground from './widgets/IconButtonPlayground.vue'
 import CardPlayground from './widgets/CardPlayground.vue'
