@@ -68,7 +68,7 @@
       justify-content="space-between"
       wrap="wrap"
     >
-      <InlineText size="sm" tone="secondary">
+      <InlineText size="sm">
         {{ t('library.heatmap.activeDays', { count: n(activeDays) }, activeDays) }}
       </InlineText>
 
@@ -79,7 +79,7 @@
         align-items="center"
         class="heatmap__legend"
       >
-        <InlineText size="sm" tone="primary" weight="semibold">
+        <InlineText size="sm">
           {{ t('library.heatmap.less') }}
         </InlineText>
         <span
@@ -89,7 +89,7 @@
           :data-level="level"
           aria-hidden="true"
         ></span>
-        <InlineText size="sm" tone="primary" weight="semibold">
+        <InlineText size="sm">
           {{ t('library.heatmap.more') }}
         </InlineText>
       </FlexBox>
@@ -171,7 +171,7 @@ const calendar = computed(() => {
   // Clamp a leap-day anniversary to the last day of February.
   if (anniversary.getUTCMonth() !== endMonth) anniversary.setUTCDate(0)
 
-  const start = anniversary.getTime() + dayMilliseconds
+  const start = anniversary.getTime()
 
   const firstWeekday = new Date(start).getUTCDay()
   const days = Array.from({ length: (end - start) / dayMilliseconds + 1 }, (_, index) => {
@@ -330,14 +330,15 @@ async function openDayTooltip(index: number, open: () => void): Promise<void> {
 
 .heatmap__tile {
   display: block;
+
   inline-size: var(--heatmap-tile-size);
   block-size: var(--heatmap-tile-size);
   border-radius: border-radius(xs);
-  background-color: color(theme, neutral, theme-alpha, 4);
+  background-color: color(theme, neutral, theme, 3);
 
-  @each $level, $step in (1: 4, 2: 7, 3: 10, 4: 12) {
+  @each $level, $step in (1: 5, 2: 7, 3: 9, 4: 11) {
     &[data-level='#{$level}'] {
-      background-color: color(theme, primary, theme-alpha, $step);
+      background-color: color(theme, primary, theme, $step);
     }
   }
 }

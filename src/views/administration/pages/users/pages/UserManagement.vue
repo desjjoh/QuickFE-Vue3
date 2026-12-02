@@ -104,7 +104,7 @@
                     :disabled="!canReadUsers"
                     @click="openUserDetail(row.id)"
                   />
-                  <!-- <IconButton :icon="Pencil" tone="warning" variant="surface" /> -->
+                  <IconButton :icon="Pencil" tone="warning" variant="surface" />
                   <IconButton
                     :icon="Trash2"
                     :label="$t('administration.identity.users.actions.deleteUser')"
@@ -136,6 +136,7 @@ import { useI18n } from 'vue-i18n'
 import {
   Eye,
   ListFilter,
+  Pencil,
   // Pencil,
   Trash2,
 } from '@lucide/vue'
