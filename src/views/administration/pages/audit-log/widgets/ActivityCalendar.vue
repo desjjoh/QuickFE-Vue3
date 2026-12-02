@@ -48,6 +48,7 @@
           :start-date="metrics.startDate"
           :end-date="metrics.endDate"
           :counts="metrics.counts"
+          :thresholds="[1, 5, 10, 15]"
         />
       </CardBody>
     </BaseCard>

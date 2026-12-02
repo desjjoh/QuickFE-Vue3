@@ -1,5 +1,5 @@
 <template>
-  <FlexBox direction="column" :gap="3" class="heatmap">
+  <FlexBox direction="column" :gap="2" class="heatmap">
     <div class="heatmap__body" v-if="calendar.days.length">
       <div class="heatmap__weekdays" aria-hidden="true">
         <InlineText
@@ -61,14 +61,16 @@
     </div>
 
     <FlexBox
-      v-if="calendar.days.length && (showLegend || $slots.footer)"
+      v-if="calendar.days.length"
       :gap-x="4"
       :gap-y="2"
       align-items="center"
-      :justify-content="$slots.footer ? 'space-between' : 'flex-end'"
+      justify-content="space-between"
       wrap="wrap"
     >
-      <slot name="footer" />
+      <InlineText size="sm" tone="secondary">
+        {{ t('library.heatmap.activeDays', { count: n(activeDays) }, activeDays) }}
+      </InlineText>
 
       <FlexBox
         v-if="showLegend"
@@ -110,6 +112,8 @@ const props = withDefaults(
     startDate: string
     endDate: string
     counts: Readonly<Record<string, number>>
+    /** Minimum counts for levels 1 to 4, in ascending order. */
+    thresholds?: readonly [number, number, number, number]
     showLegend?: boolean
   }>(),
   { showLegend: true },
@@ -120,6 +124,7 @@ const daysPerWeek = 7
 const levels = [0, 1, 2, 3, 4]
 
 const { t, n, locale } = useI18n()
+
 const englishOrdinals = new Intl.PluralRules('en-GB', { type: 'ordinal' })
 const englishOrdinalSuffix: Partial<Record<Intl.LDMLPluralRule, string>> = {
   one: 'st',
@@ -162,6 +167,7 @@ const calendar = computed(() => {
   const endMonth = anniversary.getUTCMonth()
 
   anniversary.setUTCFullYear(anniversary.getUTCFullYear() - 1)
+
   // Clamp a leap-day anniversary to the last day of February.
   if (anniversary.getUTCMonth() !== endMonth) anniversary.setUTCDate(0)
 
@@ -183,18 +189,31 @@ const calendar = computed(() => {
       row: (cell % daysPerWeek) + 2,
     }
   })
-  const positiveCounts = days
-    .map((day) => day.count)
-    .filter((count) => count > 0)
-    .sort((a, b) => a - b)
+
+  const thresholds = props.thresholds
+  const positiveCounts = thresholds
+    ? []
+    : days
+        .map((day) => day.count)
+        .filter((count) => count > 0)
+        .sort((a, b) => a - b)
+
   const quartiles = [0.25, 0.5, 0.75].map(
     (fraction) => positiveCounts[Math.ceil(positiveCounts.length * fraction) - 1] ?? 0,
   )
 
+  function levelForCount(count: number): number {
+    if (!(count > 0)) return 0
+
+    if (thresholds) return thresholds.filter((minimum) => count >= minimum).length
+
+    return 1 + quartiles.filter((cutoff) => count > cutoff).length
+  }
+
   return {
     days: days.map((day) => ({
       ...day,
-      level: day.count > 0 ? 1 + quartiles.filter((cutoff) => day.count > cutoff).length : 0,
+      level: levelForCount(day.count),
       label: t(
         'library.heatmap.day',
         {
@@ -213,6 +232,8 @@ const calendar = computed(() => {
     weeks: Math.ceil((firstWeekday + days.length) / daysPerWeek),
   }
 })
+
+const activeDays = computed(() => calendar.value.days.filter((day) => day.count > 0).length)
 
 watch(
   [scrollArea, () => props.startDate, () => props.endDate],
@@ -312,9 +333,9 @@ async function openDayTooltip(index: number, open: () => void): Promise<void> {
   inline-size: var(--heatmap-tile-size);
   block-size: var(--heatmap-tile-size);
   border-radius: border-radius(xs);
-  background-color: color(theme, neutral, theme-alpha, 3);
+  background-color: color(theme, neutral, theme-alpha, 4);
 
-  @each $level, $step in (1: 5, 2: 7, 3: 9, 4: 11) {
+  @each $level, $step in (1: 4, 2: 7, 3: 10, 4: 12) {
     &[data-level='#{$level}'] {
       background-color: color(theme, primary, theme-alpha, $step);
     }

@@ -1,3 +1,5 @@
+import type { ActivityTimelineTone } from '@/library/components/timeline/ActivityTimeline.vue'
+
 // Audit event keys supported by QuickAPI-NestJS. Labels use useAuditPresentation.
 export const AUDIT_EVENTS = [
   'identity.registration.verification_succeeded',
@@ -27,3 +29,32 @@ export const AUDIT_EVENTS = [
   'identity.admin.user_updated',
   'identity.admin.user_deleted',
 ] as const
+
+export const AUDIT_EVENT_TONES = {
+  'identity.registration.verification_succeeded': 'success',
+  'identity.sign_in.succeeded': 'primary',
+  'identity.sign_out.completed': 'warning',
+  'identity.password_reset.requested': 'neutral',
+  'identity.password_reset.completed': 'primary',
+  'identity.password.changed': 'warning',
+  'identity.email_change.completed': 'primary',
+  'identity.mfa.enabled': 'success',
+  'identity.mfa.disabled': 'danger',
+  'identity.session.revoked': 'danger',
+  'identity.session.all_revoked': 'danger',
+  'identity.account.deleted': 'danger',
+  'identity.profile.personal_information_changed': 'warning',
+  'identity.profile.country_changed': 'warning',
+  'identity.profile.timezone_changed': 'warning',
+  'identity.profile.avatar_assigned': 'primary',
+  'identity.profile.avatar_replaced': 'warning',
+  'identity.profile.avatar_removed': 'danger',
+  'identity.profile.phone_created': 'primary',
+  'identity.profile.phone_updated': 'warning',
+  'identity.profile.phone_removed': 'danger',
+  'identity.profile.address_created': 'primary',
+  'identity.profile.address_updated': 'warning',
+  'identity.profile.address_removed': 'danger',
+  'identity.admin.user_updated': 'warning',
+  'identity.admin.user_deleted': 'danger',
+} satisfies Record<(typeof AUDIT_EVENTS)[number], ActivityTimelineTone>

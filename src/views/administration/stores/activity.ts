@@ -1,12 +1,12 @@
 import { defineStore } from 'pinia'
 
 import { AuditPermissions } from '@/config/permissions'
-import {
+import type {
   AuditAdministrationMetricsDto,
-  type AuditDto,
-  type AuditActorType,
-  type AuditSort,
-  type AuditSummaryDto,
+  AuditDto,
+  AuditActorType,
+  AuditSort,
+  AuditSummaryDto,
 } from '@/library/models/audit'
 import type { PaginationMeta } from '@/library/models/pagination'
 import type { AdministrationAuditQuery } from '@/shared/api/routes/useAdministrationRoutes'
@@ -19,7 +19,6 @@ import {
 } from '@/shared/hooks/usePaginatedQuery'
 import type { LocationQuery } from 'vue-router'
 import { clearDetailRead, loadDetailRead, type DetailReadError } from '@/shared/helpers/detail-read'
-import { mockAuditMetrics } from '../pages/audit-log/data/heatmap'
 
 export type AuditDetailError = DetailReadError
 
@@ -121,8 +120,7 @@ export const useAdministrationActivityStore = defineStore('administration-activi
     loadMetrics(): Promise<void> {
       return loadAuthorizedRead(this.metricsRead, {
         permissions: [AuditPermissions.SEARCH_AUDIT],
-        // Switch to administration.metrics.audits(token) when NestJS exposes the endpoint.
-        load: () => Promise.resolve(new AuditAdministrationMetricsDto(mockAuditMetrics)),
+        load: (token) => useLocalHostAPI().administration.metrics.audits(token),
         clear: () => this.clearMetrics(),
         onSuccess: (metrics) => {
           this.metrics = metrics

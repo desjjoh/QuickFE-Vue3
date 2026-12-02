@@ -5,13 +5,16 @@
     </template>
 
     <template #examples>
-      <PlaygroundShowcase>
-        <BaseCard class="heatmap-playground__preview">
-          <CardBody>
-            <Heatmap :start-date="startDate" :end-date="endDate" :counts="counts" />
-          </CardBody>
-        </BaseCard>
-      </PlaygroundShowcase>
+      <BaseCard class="heatmap-playground__preview">
+        <CardBody>
+          <Heatmap
+            :start-date="startDate"
+            :end-date="endDate"
+            :counts="counts"
+            :thresholds="[1, 5, 10, 15]"
+          />
+        </CardBody>
+      </BaseCard>
     </template>
   </TabLayout>
 </template>
@@ -23,5 +26,11 @@ import Heatmap from '@/library/components/charts/heatmap.vue'
 import Tab from '@/library/components/tabs/TabButton.vue'
 import TabLayout from '@/library/components/tabs/TabLayout.vue'
 import { startDate, endDate, counts } from '../data/heatmap'
-import PlaygroundShowcase from '../layouts/PlaygroundShowcase.vue'
 </script>
+
+<style scoped lang="scss">
+.heatmap-playground__preview {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+</style>

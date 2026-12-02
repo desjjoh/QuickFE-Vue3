@@ -2,6 +2,7 @@
   "heatmap": {
     "label": "Eventos por día",
     "day": "Ningún evento el {date} | {count} evento el {date} | {count} eventos el {date}",
+    "activeDays": "Ningún día con actividad | {count} día con actividad | {count} días con actividad",
     "less": "Menos",
     "more": "Más"
   },

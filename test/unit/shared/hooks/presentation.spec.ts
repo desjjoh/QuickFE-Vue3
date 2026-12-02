@@ -76,8 +76,13 @@ describe('reactive presentation and fallbacks', () => {
     expect(presentation.activityDescription(located)).toBe('Toronto, Ontario')
     for (const [event, tone] of [
       ['identity.session.revoked', 'danger'],
-      ['identity.avatar.assigned', 'success'],
-      ['identity.profile.changed', 'warning'],
+      ['identity.avatar.assigned', 'neutral'],
+      ['identity.profile.avatar_assigned', 'primary'],
+      ['identity.profile.phone_created', 'primary'],
+      ['identity.profile.address_created', 'primary'],
+      ['identity.mfa.enabled', 'success'],
+      ['identity.registration.verification_succeeded', 'success'],
+      ['identity.profile.personal_information_changed', 'warning'],
       ['identity.sign_in.succeeded', 'primary'],
       ['future.event', 'neutral'],
     ])
