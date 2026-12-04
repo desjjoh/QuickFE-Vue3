@@ -214,7 +214,7 @@ describe('administration adapters', () => {
 })
 
 describe('profile and session adapters', () => {
-  it.each(['full record', 'summary'] as const)(
+  it.each(['full record', 'summary', 'summary without a region code'] as const)(
     'maps account activity pagination from a %s response',
     async (payload) => {
       const summary = {
@@ -225,7 +225,7 @@ describe('profile and session adapters', () => {
         ipAddress: '192.0.2.10',
         browser: 'Firefox',
         os: 'Windows',
-        ipLocation: { city: 'Toronto', regionName: 'Ontario' },
+        ipLocation: { city: 'Toronto', regionCode: 'ON', regionName: 'Ontario' },
       }
       const meta = {
         page: 2,
@@ -237,20 +237,31 @@ describe('profile and session adapters', () => {
       }
       responseData = {
         data: [
-          payload === 'summary'
-            ? summary
-            : {
+          payload === 'full record'
+            ? {
                 ...auditFixture,
                 ...summary,
                 ipLocation: { ...auditFixture.ipLocation, ...summary.ipLocation },
-              },
+              }
+            : payload === 'summary'
+              ? summary
+              : { ...summary, ipLocation: { city: 'Toronto', regionName: 'Ontario' } },
         ],
         meta,
       }
 
       const page = await useAccountRoutes().activity('access', 'csrf', { page: 2, take: 10 })
 
-      expect(page.data).toEqual([{ ...summary, occurredAt: new Date(summary.occurredAt) }])
+      expect(page.data).toEqual([
+        {
+          ...summary,
+          occurredAt: new Date(summary.occurredAt),
+          ipLocation: {
+            city: 'Toronto',
+            regionCode: payload === 'summary without a region code' ? null : 'ON',
+          },
+        },
+      ])
       expect(page.meta).toEqual(meta)
       expect(requests[0]).toMatchObject({
         method: 'get',

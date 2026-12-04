@@ -11,8 +11,9 @@
     "activity": {
       "title": "Journal d’audit",
       "heatmap": {
-        "title": "Calendrier d’activité",
+        "title": "Résumé de l’activité",
         "summary": "Événement sur l’année écoulée | Événement sur l’année écoulée | Événements sur l’année écoulée",
+        "recentSummary": "Activité récente",
         "lastDays": "{days} derniers jours",
         "eventCount": "{count} événement | {count} événement | {count} événements"
       },

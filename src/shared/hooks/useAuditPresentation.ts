@@ -48,10 +48,10 @@ export function useAuditPresentation(options: AuditPresentationOptions = {}) {
 
   function locationDescription(
     city: string | null,
-    region: string | null,
+    regionCode: string | null,
     country: string | null = null,
   ): string {
-    return [city, region, country].filter(Boolean).join(', ') || t(unavailableKey)
+    return [city, regionCode, country].filter(Boolean).join(', ') || t(unavailableKey)
   }
 
   function activityDescription(activity: AccountActivitySummaryDto): string {
@@ -60,7 +60,7 @@ export function useAuditPresentation(options: AuditPresentationOptions = {}) {
         deviceDescription(activity.browser, activity.os),
         locationDescription(
           activity.ipLocation?.city ?? null,
-          activity.ipLocation?.regionName ?? null,
+          activity.ipLocation?.regionCode ?? null,
         ),
       ]
         .filter(Boolean)

@@ -237,7 +237,8 @@ export type AccountActivitySummaryRecord = Pick<
   AuditRecord,
   'id' | 'domain' | 'event' | 'occurredAt' | 'ipAddress' | 'browser' | 'os'
 > & {
-  ipLocation: Pick<AuditIpLocationRecord, 'city' | 'regionName'>
+  ipLocation: Pick<AuditIpLocationRecord, 'city'> &
+    Partial<Pick<AuditIpLocationRecord, 'regionCode'>>
 }
 
 export type AuditSummaryRecord = AccountActivitySummaryRecord &
@@ -253,7 +254,7 @@ export class AccountActivitySummaryDto {
   public readonly ipAddress: string | null
   public readonly browser: string | null
   public readonly os: string | null
-  public readonly ipLocation: AccountActivitySummaryRecord['ipLocation']
+  public readonly ipLocation: Pick<AuditIpLocationRecord, 'city' | 'regionCode'>
 
   public constructor(payload: AccountActivitySummaryRecord) {
     this.id = payload.id
@@ -263,7 +264,10 @@ export class AccountActivitySummaryDto {
     this.ipAddress = payload.ipAddress
     this.browser = payload.browser
     this.os = payload.os
-    this.ipLocation = { city: payload.ipLocation.city, regionName: payload.ipLocation.regionName }
+    this.ipLocation = {
+      city: payload.ipLocation.city,
+      regionCode: payload.ipLocation.regionCode ?? null,
+    }
   }
 }
 

@@ -129,7 +129,7 @@ describe('profile formatting and reactive projections', () => {
       'Firefox on Windows',
     )
     expect(data.sessionData.value.find((item) => item.key === 'last_location')?.value).toBe(
-      'Toronto, Ontario',
+      'Toronto, ON',
     )
     expect(data.overviewData.value.find((item) => item.key === 'preferred_name')?.value).toBe(
       'Preferred',
@@ -174,7 +174,7 @@ describe('profile formatting and reactive projections', () => {
     )
     expect(details.originFields.value).toEqual([
       { key: 'table.ipAddress', value: '192.0.2.10' },
-      { key: 'detail.location', value: 'Toronto, Ontario, Canada' },
+      { key: 'detail.location', value: 'Toronto, ON, Canada' },
       { key: 'detail.browser', value: 'Firefox 132.0' },
       { key: 'detail.device', value: 'Desktop' },
       { key: 'detail.os', value: 'Windows 10.0' },

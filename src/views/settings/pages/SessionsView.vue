@@ -129,11 +129,11 @@ function formatSessionDevice(session: SessionDto): string {
 }
 
 function hasLocation(session: SessionDto): boolean {
-  return !!session.city || !!session.regionName
+  return !!session.city || !!session.regionCode
 }
 
 function formatSessionLocation(session: SessionDto): string {
-  return [session.city, session.regionName].filter(Boolean).join(', ')
+  return [session.city, session.regionCode].filter(Boolean).join(', ')
 }
 
 function formatLastActive(value: Date): string {

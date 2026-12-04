@@ -60,7 +60,7 @@ describe('reactive presentation and fallbacks', () => {
     expect(presentation.eventLabel('future.event')).toBe('future.event')
     expect(presentation.domainTone('identity')).toBe('primary')
     expect(presentation.domainTone('other')).toBe('neutral')
-    expect(presentation.locationDescription('Toronto', 'Ontario')).toBe('Toronto, Ontario')
+    expect(presentation.locationDescription('Toronto', 'ON')).toBe('Toronto, ON')
     expect(presentation.locationDescription(null, null)).toBeTruthy()
     expect(presentation.deviceDescription('Firefox', 'Windows')).toContain('Firefox')
     expect(presentation.deviceDescription(null, 'Windows')).toBe('Windows')
@@ -71,9 +71,11 @@ describe('reactive presentation and fallbacks', () => {
     ).toBeTruthy()
     const location = buildAudit().ipLocation!
     const located = new AuditDto(
-      buildAudit({ ipLocation: { ...location, city: 'Toronto', regionName: 'Ontario' } }),
+      buildAudit({
+        ipLocation: { ...location, city: 'Toronto', regionCode: 'ON', regionName: 'Ontario' },
+      }),
     )
-    expect(presentation.activityDescription(located)).toBe('Toronto, Ontario')
+    expect(presentation.activityDescription(located)).toBe('Toronto, ON')
     for (const [event, tone] of [
       ['identity.session.revoked', 'danger'],
       ['identity.avatar.assigned', 'neutral'],

@@ -11,8 +11,9 @@
     "activity": {
       "title": "Audit log",
       "heatmap": {
-        "title": "Activity calendar",
+        "title": "Activity summary",
         "summary": "Event in the last year | Events in the last year",
+        "recentSummary": "Recent activity",
         "lastDays": "Last {days} days",
         "eventCount": "{count} event | {count} events"
       },

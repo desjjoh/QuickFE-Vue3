@@ -11,8 +11,9 @@
     "activity": {
       "title": "Registro de auditoría",
       "heatmap": {
-        "title": "Calendario de actividad",
+        "title": "Resumen de actividad",
         "summary": "Evento en el último año | Eventos en el último año",
+        "recentSummary": "Actividad reciente",
         "lastDays": "Últimos {days} días",
         "eventCount": "{count} evento | {count} eventos"
       },
