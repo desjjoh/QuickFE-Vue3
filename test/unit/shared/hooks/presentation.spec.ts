@@ -90,6 +90,23 @@ describe('reactive presentation and fallbacks', () => {
     ])
       expect(presentation.activityTone(event!)).toBe(tone)
   })
+  it('uses the event domain when the device and configured location fallback are empty', () => {
+    const activity = new AuditDto(buildAudit({ browser: null, os: null }))
+    const wrapper = mountLibrary(
+      defineComponent({
+        setup() {
+          const { mergeLocaleMessage } = useI18n()
+          mergeLocaleMessage('en', { emptyLocation: '' })
+          const { activityDescription } = useAuditPresentation({ unavailableKey: 'emptyLocation' })
+
+          return () => activityDescription(activity)
+        },
+      }),
+    )
+
+    expect(wrapper.text()).toBe(activity.domain)
+    wrapper.unmount()
+  })
   it('updates serialized JSON when the item or options change without mutating input', () => {
     const item = ref<unknown>({ value: '<script>long text</script>' })
     const options = ref({ maxStringLength: 4 })

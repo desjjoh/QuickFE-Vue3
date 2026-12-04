@@ -320,24 +320,46 @@ describe('router-owned data lifecycle', () => {
       expect(store.metrics).toBeInstanceOf(AuditAdministrationMetricsDto)
     })
 
-    await router.push('/administration/audit-log/events')
-    expect(loadMetrics).toHaveBeenCalledOnce()
-    expect(loadActivity).toHaveBeenCalledOnce()
-    expect(data.isPrepared(router.currentRoute.value)).toBe(true)
-    const metrics = store.metrics
+    const original = instance.defaults.adapter
+    const metricsRequest = vi.fn(async (config) => ({
+      data: {
+        startDate: '2025-12-02',
+        endDate: '2026-12-02',
+        counts: { '2026-12-02': 2 },
+        totals: { lastYear: 2, last7Days: 2, last30Days: 2 },
+      },
+      status: 200,
+      statusText: 'OK',
+      headers: {},
+      config,
+    }))
+    instance.defaults.adapter = metricsRequest
 
-    store.clear()
-    await router.push('/administration/audit-log/events?page=2&sort=occurredAt')
-    expect(loadMetrics).toHaveBeenCalledOnce()
-    expect(store.metrics).toBe(metrics)
+    try {
+      await router.push('/administration/audit-log/events')
+      expect(loadMetrics).toHaveBeenCalledOnce()
+      expect(metricsRequest).toHaveBeenCalledWith(
+        expect.objectContaining({ method: 'get', url: 'administration/metrics/audits' }),
+      )
+      expect(loadActivity).toHaveBeenCalledOnce()
+      expect(data.isPrepared(router.currentRoute.value)).toBe(true)
+      const metrics = store.metrics
 
-    await router.push('/outside')
-    expect(store.metrics).toBeNull()
+      store.clear()
+      await router.push('/administration/audit-log/events?page=2&sort=occurredAt')
+      expect(metricsRequest).toHaveBeenCalledOnce()
+      expect(store.metrics).toBe(metrics)
 
-    await router.push('/administration/audit-log/events')
-    expect(loadMetrics).toHaveBeenCalledTimes(2)
-    expect(loadActivity).toHaveBeenCalledTimes(2)
-    expect(store.metrics).not.toBe(metrics)
+      await router.push('/outside')
+      expect(store.metrics).toBeNull()
+
+      await router.push('/administration/audit-log/events')
+      expect(metricsRequest).toHaveBeenCalledTimes(2)
+      expect(loadActivity).toHaveBeenCalledTimes(2)
+      expect(store.metrics).not.toBe(metrics)
+    } finally {
+      instance.defaults.adapter = original
+    }
   })
 
   it('retries a failed parent loader on the next child entry instead of retaining failed data', async () => {
