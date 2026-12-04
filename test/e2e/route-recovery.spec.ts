@@ -1,5 +1,9 @@
 import { test, expect } from './fixtures'
-import { userFixture, userManagementSummaryFixture } from '@test/support/api-fixtures'
+import {
+  userFixture,
+  auditMetricsFixture,
+  userManagementSummaryFixture,
+} from '@test/support/api-fixtures'
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
@@ -63,6 +67,9 @@ for (const [path, endpoint, sessions] of [
     })
     await page.route('**/api/v1/administration/metrics/users', (route) =>
       route.fulfill({ json: userManagementSummaryFixture }),
+    )
+    await page.route('**/api/v1/administration/metrics/audits', (route) =>
+      route.fulfill({ json: auditMetricsFixture }),
     )
     await page.goto(path)
     await expect(

@@ -56,7 +56,7 @@ export const userFixture: User = {
   status: { ...base, key: 'active', label: 'Active', description: null },
 }
 
-import type { AuditRecord } from '@/library/models/audit'
+import type { AuditAdministrationMetrics, AuditRecord } from '@/library/models/audit'
 
 export const libraryStartupFixture = {
   countries: [userFixture.profile.region.country],
@@ -69,6 +69,13 @@ export const userManagementSummaryFixture = {
   sessions: { active: 214, usersWithActiveSessions: 187 },
   activity: { last30Days: 4291, prior30Days: 3818 },
   mfa: { enabledUsers: 1007, eligibleUsers: 1284 },
+}
+
+export const auditMetricsFixture: AuditAdministrationMetrics = {
+  startDate: '2025-10-12',
+  endDate: '2026-10-12',
+  counts: { '2026-10-12': 1 },
+  totals: { lastYear: 1, last7Days: 1, last30Days: 1 },
 }
 
 export const auditFixture: AuditRecord = {

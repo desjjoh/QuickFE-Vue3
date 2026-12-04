@@ -52,7 +52,7 @@
                   {{ eventLabel(row.event) }}
                 </BlockText>
                 <BlockText size="sm" no-wrap>
-                  {{ row.actorUser?.name ?? row.actorId ?? row.actorType }}
+                  {{ row.id }}
                 </BlockText>
               </FlexBox>
             </template>

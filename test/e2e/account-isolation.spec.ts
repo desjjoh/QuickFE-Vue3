@@ -1,5 +1,10 @@
 import { test, expect } from './fixtures'
-import { userFixture, auditFixture, userManagementSummaryFixture } from '@test/support/api-fixtures'
+import {
+  userFixture,
+  auditFixture,
+  auditMetricsFixture,
+  userManagementSummaryFixture,
+} from '@test/support/api-fixtures'
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
@@ -64,6 +69,7 @@ for (const [path, endpoint, users] of [
         ? { ...account(id), version: 1, identity: { email: marker(id) } }
         : {
             ...auditFixture,
+            id: marker(id),
             actorId: marker(id),
             subjectId: marker(id),
             ...(endpoint === 'account/activity' ? { ipAddress: marker(id) } : {}),
@@ -84,6 +90,9 @@ for (const [path, endpoint, users] of [
     })
     await page.route('**/api/v1/administration/metrics/users', (route) =>
       route.fulfill({ json: userManagementSummaryFixture }),
+    )
+    await page.route('**/api/v1/administration/metrics/audits', (route) =>
+      route.fulfill({ json: auditMetricsFixture }),
     )
     await page.goto(path)
     await expect(page.locator('tbody')).toContainText(marker('account-A'))
