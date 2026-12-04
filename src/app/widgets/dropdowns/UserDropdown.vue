@@ -17,21 +17,26 @@
       <MenuViewport>
         <MenuRouter :to="{ name: 'profile' }">
           <InlineText>{{ $t('app.routes.profile') }}</InlineText>
-          <UserStar />
+          <UserStar :stroke-width="2.5" />
         </MenuRouter>
 
         <MenuSeperator />
 
         <MenuRouter :to="{ name: 'settings' }">
           <InlineText>{{ $t('app.routes.settings') }}</InlineText>
-          <Settings />
+          <Settings :stroke-width="2.5" />
+        </MenuRouter>
+
+        <MenuRouter v-if="canAccessAdministration" :to="{ name: 'administration' }">
+          <InlineText>{{ $t('app.routes.administration') }}</InlineText>
+          <Shield :stroke-width="2.5" />
         </MenuRouter>
 
         <MenuSeperator />
 
         <MenuButton tone="warning" @click="handleSignOut">
           <InlineText>{{ $t('auth.signOut.actions.submit') }}</InlineText>
-          <LogOut />
+          <LogOut :stroke-width="2.5" />
         </MenuButton>
       </MenuViewport>
     </template>
@@ -39,10 +44,13 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { LogOut, Settings, UserStar } from '@lucide/vue'
+import { LogOut, Settings, Shield, UserStar } from '@lucide/vue'
 
 import { useAppActions } from '@/app/hooks/useAppActions'
+import { ADMINISTRATION_PERMISSIONS, ADMINISTRATION_ROLES } from '@/config/permissions'
+import { useAuthStore } from '@/shared/stores/auth'
 
 import DropdownMenu from '@/library/components/dropdowns/BaseDropdown.vue'
 import MenuViewport from '@/library/components/dropdowns/MenuViewport.vue'
@@ -57,6 +65,12 @@ import type { UserDto } from '@/library/models/user'
 
 const { t } = useI18n()
 const { signOut } = useAppActions(t)
+const authStore = useAuthStore()
+const canAccessAdministration = computed(
+  () =>
+    authStore.hasRequiredRole(ADMINISTRATION_ROLES) &&
+    authStore.canActivate(ADMINISTRATION_PERMISSIONS),
+)
 
 type MaybePromise<T> = T | Promise<T>
 type props = {

@@ -7,6 +7,7 @@ import { useAuthRoutes } from '@/shared/api/routes/useAuthRoutes'
 import { useSecurityRoutes } from '@/shared/api/routes/useSecurityRoutes'
 import { usePublicRoutes } from '@/shared/api/routes/usePublicRoutes'
 import { CountryDto, GenderDto, TimezoneDto } from '@/library/models/reference'
+import { AuditAdministrationMetricsDto } from '@/library/models/audit'
 import { SessionDto, UserAdministrationDto, UserDto } from '@/library/models/user'
 import { auditFixture, libraryStartupFixture, userFixture } from '@test/support/api-fixtures'
 
@@ -46,6 +47,24 @@ describe('public library adapter', () => {
 })
 
 describe('administration adapters', () => {
+  it('loads Audit log metrics without date or pagination parameters', async () => {
+    responseData = {
+      startDate: '2025-11-30',
+      endDate: '2026-11-30',
+      counts: { '2026-11-30': 2 },
+      totals: { lastYear: 2, last7Days: 2, last30Days: 2 },
+    }
+
+    const metrics = await useAdministrationRoutes().metrics.audits('access')
+
+    expect(metrics).toBeInstanceOf(AuditAdministrationMetricsDto)
+    expect(metrics).toEqual(responseData)
+    expect(requests).toHaveLength(1)
+    expect(requests[0]).toMatchObject({ method: 'get', url: 'administration/metrics/audits' })
+    expect(requests[0]?.params).toBeUndefined()
+    expect(requests[0]?.headers.get('Authorization')).toBe('Bearer access')
+  })
+
   it('hydrates a users page from a summary-only response', async () => {
     const summary = {
       id: userFixture.id,
@@ -195,7 +214,7 @@ describe('administration adapters', () => {
 })
 
 describe('profile and session adapters', () => {
-  it.each(['full record', 'summary'] as const)(
+  it.each(['full record', 'summary', 'summary without a region code'] as const)(
     'maps account activity pagination from a %s response',
     async (payload) => {
       const summary = {
@@ -206,7 +225,7 @@ describe('profile and session adapters', () => {
         ipAddress: '192.0.2.10',
         browser: 'Firefox',
         os: 'Windows',
-        ipLocation: { city: 'Toronto', regionName: 'Ontario' },
+        ipLocation: { city: 'Toronto', regionCode: 'ON', regionName: 'Ontario' },
       }
       const meta = {
         page: 2,
@@ -218,20 +237,31 @@ describe('profile and session adapters', () => {
       }
       responseData = {
         data: [
-          payload === 'summary'
-            ? summary
-            : {
+          payload === 'full record'
+            ? {
                 ...auditFixture,
                 ...summary,
                 ipLocation: { ...auditFixture.ipLocation, ...summary.ipLocation },
-              },
+              }
+            : payload === 'summary'
+              ? summary
+              : { ...summary, ipLocation: { city: 'Toronto', regionName: 'Ontario' } },
         ],
         meta,
       }
 
       const page = await useAccountRoutes().activity('access', 'csrf', { page: 2, take: 10 })
 
-      expect(page.data).toEqual([{ ...summary, occurredAt: new Date(summary.occurredAt) }])
+      expect(page.data).toEqual([
+        {
+          ...summary,
+          occurredAt: new Date(summary.occurredAt),
+          ipLocation: {
+            city: 'Toronto',
+            regionCode: payload === 'summary without a region code' ? null : 'ON',
+          },
+        },
+      ])
       expect(page.meta).toEqual(meta)
       expect(requests[0]).toMatchObject({
         method: 'get',

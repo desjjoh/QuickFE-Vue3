@@ -67,7 +67,7 @@ export function useProfileData(user: Ref<UserDto>): ProfileData {
       {
         key: 'last_location',
         label: t('profile.data.session.lastLocation'),
-        value: formatSessionLocation(session?.city ?? null, session?.regionName ?? null),
+        value: formatSessionLocation(session?.city ?? null, session?.regionCode ?? null),
         emptyLabel: t('profile.data.security.notAvailable'),
       },
       {

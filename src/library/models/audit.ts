@@ -237,7 +237,8 @@ export type AccountActivitySummaryRecord = Pick<
   AuditRecord,
   'id' | 'domain' | 'event' | 'occurredAt' | 'ipAddress' | 'browser' | 'os'
 > & {
-  ipLocation: Pick<AuditIpLocationRecord, 'city' | 'regionName'>
+  ipLocation: Pick<AuditIpLocationRecord, 'city'> &
+    Partial<Pick<AuditIpLocationRecord, 'regionCode'>>
 }
 
 export type AuditSummaryRecord = AccountActivitySummaryRecord &
@@ -253,7 +254,7 @@ export class AccountActivitySummaryDto {
   public readonly ipAddress: string | null
   public readonly browser: string | null
   public readonly os: string | null
-  public readonly ipLocation: AccountActivitySummaryRecord['ipLocation']
+  public readonly ipLocation: Pick<AuditIpLocationRecord, 'city' | 'regionCode'>
 
   public constructor(payload: AccountActivitySummaryRecord) {
     this.id = payload.id
@@ -263,7 +264,10 @@ export class AccountActivitySummaryDto {
     this.ipAddress = payload.ipAddress
     this.browser = payload.browser
     this.os = payload.os
-    this.ipLocation = { city: payload.ipLocation.city, regionName: payload.ipLocation.regionName }
+    this.ipLocation = {
+      city: payload.ipLocation.city,
+      regionCode: payload.ipLocation.regionCode ?? null,
+    }
   }
 }
 
@@ -292,6 +296,35 @@ export class AccountActivitySummaryPageDto extends PaginatedDto<
 export class AuditSummaryPageDto extends PaginatedDto<AuditSummaryDto, AuditSummaryRecord> {
   public constructor(payload: Paginated<AuditSummaryRecord>) {
     super(payload, AuditSummaryDto)
+  }
+}
+
+export interface AuditAdministrationMetrics {
+  startDate: string
+  endDate: string
+  counts: Readonly<Record<string, number>>
+  totals: {
+    lastYear: number
+    last7Days: number
+    last30Days: number
+  }
+}
+
+export class AuditAdministrationMetricsDto implements AuditAdministrationMetrics {
+  public readonly startDate: string
+  public readonly endDate: string
+  public readonly counts: AuditAdministrationMetrics['counts']
+  public readonly totals: Readonly<AuditAdministrationMetrics['totals']>
+
+  public constructor(payload: AuditAdministrationMetrics) {
+    this.startDate = payload.startDate
+    this.endDate = payload.endDate
+    this.counts = { ...payload.counts }
+    this.totals = {
+      lastYear: payload.totals.lastYear,
+      last7Days: payload.totals.last7Days,
+      last30Days: payload.totals.last30Days,
+    }
   }
 }
 

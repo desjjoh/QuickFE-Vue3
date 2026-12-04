@@ -10,9 +10,12 @@ export type iRoute = {
 
 export const mainNavigation: iRoute[] = [
   {
-    label: 'app.routes.administration',
-    to: { name: 'administration' },
-    roles: ADMINISTRATION_ROLES,
+    label: 'app.routes.docs',
+    to: { name: 'settings' },
+  },
+  {
+    label: 'app.routes.examples',
+    to: { name: 'settings' },
   },
 ]
 
@@ -46,16 +49,8 @@ export const moreNavigation: iRoute[] = [
     to: { name: 'settings' },
   },
   {
-    label: 'app.routes.playground',
-    to: { name: 'playground' },
-  },
-  {
     label: 'app.routes.privacy',
     to: { name: 'settings' },
-  },
-  {
-    label: 'app.routes.template',
-    to: { name: 'template' },
   },
   {
     label: 'app.routes.terms',
@@ -71,5 +66,10 @@ export const userNavigation: iRoute[] = [
   {
     label: 'app.routes.settings',
     to: { name: 'settings' },
+  },
+  {
+    label: 'app.routes.administration',
+    to: { name: 'administration' },
+    roles: ADMINISTRATION_ROLES,
   },
 ]

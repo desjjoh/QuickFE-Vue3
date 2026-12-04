@@ -60,7 +60,7 @@ describe('reactive presentation and fallbacks', () => {
     expect(presentation.eventLabel('future.event')).toBe('future.event')
     expect(presentation.domainTone('identity')).toBe('primary')
     expect(presentation.domainTone('other')).toBe('neutral')
-    expect(presentation.locationDescription('Toronto', 'Ontario')).toBe('Toronto, Ontario')
+    expect(presentation.locationDescription('Toronto', 'ON')).toBe('Toronto, ON')
     expect(presentation.locationDescription(null, null)).toBeTruthy()
     expect(presentation.deviceDescription('Firefox', 'Windows')).toContain('Firefox')
     expect(presentation.deviceDescription(null, 'Windows')).toBe('Windows')
@@ -71,17 +71,41 @@ describe('reactive presentation and fallbacks', () => {
     ).toBeTruthy()
     const location = buildAudit().ipLocation!
     const located = new AuditDto(
-      buildAudit({ ipLocation: { ...location, city: 'Toronto', regionName: 'Ontario' } }),
+      buildAudit({
+        ipLocation: { ...location, city: 'Toronto', regionCode: 'ON', regionName: 'Ontario' },
+      }),
     )
-    expect(presentation.activityDescription(located)).toBe('Toronto, Ontario')
+    expect(presentation.activityDescription(located)).toBe('Toronto, ON')
     for (const [event, tone] of [
       ['identity.session.revoked', 'danger'],
-      ['identity.avatar.assigned', 'success'],
-      ['identity.profile.changed', 'warning'],
+      ['identity.avatar.assigned', 'neutral'],
+      ['identity.profile.avatar_assigned', 'primary'],
+      ['identity.profile.phone_created', 'primary'],
+      ['identity.profile.address_created', 'primary'],
+      ['identity.mfa.enabled', 'success'],
+      ['identity.registration.verification_succeeded', 'success'],
+      ['identity.profile.personal_information_changed', 'warning'],
       ['identity.sign_in.succeeded', 'primary'],
       ['future.event', 'neutral'],
     ])
       expect(presentation.activityTone(event!)).toBe(tone)
+  })
+  it('uses the event domain when the device and configured location fallback are empty', () => {
+    const activity = new AuditDto(buildAudit({ browser: null, os: null }))
+    const wrapper = mountLibrary(
+      defineComponent({
+        setup() {
+          const { mergeLocaleMessage } = useI18n()
+          mergeLocaleMessage('en', { emptyLocation: '' })
+          const { activityDescription } = useAuditPresentation({ unavailableKey: 'emptyLocation' })
+
+          return () => activityDescription(activity)
+        },
+      }),
+    )
+
+    expect(wrapper.text()).toBe(activity.domain)
+    wrapper.unmount()
   })
   it('updates serialized JSON when the item or options change without mutating input', () => {
     const item = ref<unknown>({ value: '<script>long text</script>' })

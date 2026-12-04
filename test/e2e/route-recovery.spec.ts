@@ -1,5 +1,9 @@
 import { test, expect } from './fixtures'
-import { userFixture, userManagementSummaryFixture } from '@test/support/api-fixtures'
+import {
+  userFixture,
+  auditMetricsFixture,
+  userManagementSummaryFixture,
+} from '@test/support/api-fixtures'
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
@@ -7,7 +11,7 @@ for (const [path, endpoint, sessions] of [
   ['/profile/account', 'account/activity', false],
   ['/profile/activity?page=2', 'account/activity', false],
   ['/settings/sessions', 'account/sessions', true],
-  ['/administration/overview/activity', 'administration/audits', false],
+  ['/administration/audit-log/events', 'administration/audits', false],
   ['/administration/identity/users', 'administration/users', false],
 ] as const) {
   test(`prepares ${path} after sign-in before releasing its guard`, async ({ page }) => {
@@ -63,6 +67,9 @@ for (const [path, endpoint, sessions] of [
     })
     await page.route('**/api/v1/administration/metrics/users', (route) =>
       route.fulfill({ json: userManagementSummaryFixture }),
+    )
+    await page.route('**/api/v1/administration/metrics/audits', (route) =>
+      route.fulfill({ json: auditMetricsFixture }),
     )
     await page.goto(path)
     await expect(

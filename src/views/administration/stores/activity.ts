@@ -1,7 +1,13 @@
 import { defineStore } from 'pinia'
 
 import { AuditPermissions } from '@/config/permissions'
-import type { AuditDto, AuditActorType, AuditSort, AuditSummaryDto } from '@/library/models/audit'
+import type {
+  AuditAdministrationMetricsDto,
+  AuditDto,
+  AuditActorType,
+  AuditSort,
+  AuditSummaryDto,
+} from '@/library/models/audit'
 import type { PaginationMeta } from '@/library/models/pagination'
 import type { AdministrationAuditQuery } from '@/shared/api/routes/useAdministrationRoutes'
 import { useLocalHostAPI } from '@/shared/api/useLocalhostAPI'
@@ -88,6 +94,12 @@ const defaultPagination = (): PaginationMeta => ({
 
 export const useAdministrationActivityStore = defineStore('administration-activity', {
   state: () => ({
+    metrics: null as AuditAdministrationMetricsDto | null,
+    metricsRead: {
+      requestId: crypto.randomUUID(),
+      loading: false,
+      error: null as string | null,
+    },
     activity: [] as AuditSummaryDto[],
     pagination: defaultPagination(),
     loading: false,
@@ -99,6 +111,27 @@ export const useAdministrationActivityStore = defineStore('administration-activi
     detailRequestId: crypto.randomUUID(),
   }),
   actions: {
+    clearMetrics(): void {
+      this.metricsRead.requestId = crypto.randomUUID()
+      this.metricsRead.loading = false
+      this.metricsRead.error = null
+      this.metrics = null
+    },
+    loadMetrics(): Promise<void> {
+      return loadAuthorizedRead(this.metricsRead, {
+        permissions: [AuditPermissions.SEARCH_AUDIT],
+        load: (token) => useLocalHostAPI().administration.metrics.audits(token),
+        clear: () => this.clearMetrics(),
+        onSuccess: (metrics) => {
+          this.metrics = metrics
+        },
+        onError: (cause) => {
+          this.clearMetrics()
+          this.metricsRead.error =
+            cause instanceof Error ? cause.message : 'Unable to load platform activity.'
+        },
+      })
+    },
     clearDetail(owner?: string): void {
       clearDetailRead(this, owner)
     },

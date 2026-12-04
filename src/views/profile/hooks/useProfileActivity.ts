@@ -35,13 +35,13 @@ export function useProfileActivityDetails(record: () => AccountActivityDetailDto
 
     if (!item) return []
 
-    const { city, regionName, regionCode, countryName } = item.ipLocation
+    const { city, regionCode, countryName } = item.ipLocation
 
     return [
       { key: 'table.ipAddress', value: item.ipAddress },
       {
         key: 'detail.location',
-        value: [city, regionName || regionCode, countryName].filter(Boolean).join(', '),
+        value: [city, regionCode, countryName].filter(Boolean).join(', '),
       },
       {
         key: 'detail.browser',

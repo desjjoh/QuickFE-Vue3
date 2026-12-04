@@ -48,6 +48,7 @@ describe('session store API integration and race handling', () => {
         os: 'Windows',
         ipAddress: '192.0.2.10',
         city: 'Toronto',
+        regionCode: 'ON',
         regionName: 'Ontario',
         updatedAt: new Date(),
       } as SessionDto,
@@ -64,7 +65,7 @@ describe('session store API integration and race handling', () => {
     await pending
     expect(mocks.list).toHaveBeenCalledWith('access', 'csrf')
     expect(wrapper.text()).toContain('Firefox on Windows')
-    expect(wrapper.text()).toContain('Toronto, Ontario')
+    expect(wrapper.text()).toContain('Toronto, ON')
     wrapper.unmount()
   })
 

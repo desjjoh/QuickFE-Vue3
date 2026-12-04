@@ -169,7 +169,7 @@ const sections = computed(() => {
         field('ipAddress', item.ipAddress),
         field(
           'location',
-          [item.ipLocation.city, item.ipLocation.regionName, item.ipLocation.countryName]
+          [item.ipLocation.city, item.ipLocation.regionCode, item.ipLocation.countryName]
             .filter(Boolean)
             .join(', ') || null,
         ),

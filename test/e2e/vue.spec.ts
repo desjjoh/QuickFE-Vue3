@@ -1,6 +1,11 @@
 import type { Page } from '@playwright/test'
 import { test, expect } from './fixtures'
-import { userFixture, auditFixture, userManagementSummaryFixture } from '@test/support/api-fixtures'
+import {
+  userFixture,
+  auditFixture,
+  auditMetricsFixture,
+  userManagementSummaryFixture,
+} from '@test/support/api-fixtures'
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
@@ -391,6 +396,8 @@ test('navigates administration sections and their nested tabs', async ({
     requests.push(path)
     if (path === '/api/v1/administration/metrics/users')
       return route.fulfill({ json: userManagementSummaryFixture })
+    if (path === '/api/v1/administration/metrics/audits')
+      return route.fulfill({ json: auditMetricsFixture })
 
     const showUser = route.request().url().includes('/administration/users') && !deleted
 
@@ -447,7 +454,7 @@ test('navigates administration sections and their nested tabs', async ({
     return route.fulfill({ status: 204 })
   })
   await page.goto('/administration')
-  await expect(page).toHaveURL(/\/administration\/overview\/dashboard$/)
+  await expect(page).toHaveURL(/\/administration\/overview$/)
   const nav = page.getByRole('navigation', { name: 'Administration navigation' })
   await expect(nav.getByRole('link')).toHaveText(['Overview', 'Users', 'Audit log'])
   await expect(nav.getByRole('link', { name: 'Overview' })).toHaveAttribute('aria-current', 'page')
@@ -530,9 +537,9 @@ test('navigates administration sections and their nested tabs', async ({
     },
   ])
   await nav.getByRole('link', { name: 'Overview', exact: true }).click()
-  await expect(page).toHaveURL(/\/administration\/overview\/dashboard$/)
+  await expect(page).toHaveURL(/\/administration\/overview$/)
   await nav.getByRole('link', { name: 'Audit log', exact: true }).click()
-  await expect(page).toHaveURL(/\/administration\/overview\/activity$/)
+  await expect(page).toHaveURL(/\/administration\/audit-log\/events$/)
   await expect(page.getByRole('tab', { name: 'All events', exact: true })).toHaveAttribute(
     'aria-selected',
     'true',
@@ -544,6 +551,7 @@ test('navigates administration sections and their nested tabs', async ({
     '/api/v1/administration/metrics/users',
     '/api/v1/administration/users',
     '/api/v1/administration/users',
+    '/api/v1/administration/metrics/audits',
     '/api/v1/administration/audits',
   ])
 })
@@ -594,13 +602,17 @@ test.describe('administration audit details', () => {
         },
       }),
     )
+    await page.route('**/api/v1/administration/metrics/audits', (route) =>
+      route.fulfill({ json: auditMetricsFixture }),
+    )
   })
 
   test('filter selects and dates work by keyboard without escaping the offcanvas', async ({
     page,
     checkAccessibility,
   }) => {
-    await page.goto('/administration/overview/activity')
+    await page.goto('/administration/audit-log')
+    await expect(page).toHaveURL(/\/administration\/audit-log\/events$/)
     const nav = page.getByRole('navigation', { name: 'Administration navigation' })
     await expect(nav.getByRole('link')).toHaveText(['Overview', 'Audit log'])
     await expect(nav.getByRole('link', { name: 'Audit log' })).toHaveAttribute(
@@ -681,6 +693,9 @@ test.describe('administration audit details', () => {
     })
     await page.goto(
       '/administration/overview/activity?page=3&take=25&sort=event&order=DESC&event=identity.sign_in.succeeded',
+    )
+    await expect(page).toHaveURL(
+      /\/administration\/audit-log\/events\?page=3&take=25&sort=event&order=DESC&event=identity\.sign_in\.succeeded$/,
     )
     await expect(page.locator('tbody').getByText('Signed in', { exact: true })).toBeVisible()
     await checkAccessibility('activity-table', '.data-table')
@@ -798,7 +813,7 @@ test.describe('administration audit details', () => {
         ? route.fulfill({ status: 500, json: { message: 'temporary failure' } })
         : route.fulfill({ json: auditFixture })
     })
-    await page.goto('/administration/overview/dashboard')
+    await page.goto('/administration/overview')
     await page
       .getByRole('navigation', { name: 'Administration navigation' })
       .getByRole('link', { name: 'Audit log' })
@@ -825,7 +840,7 @@ test.describe('administration audit details', () => {
     await dialog.getByRole('tab', { name: 'Metadata', exact: true }).click()
     await expect(dialog.getByText('No data recorded.', { exact: true })).toBeVisible()
     await page.goBack()
-    await expect(page).toHaveURL(/\/administration\/overview\/dashboard$/)
+    await expect(page).toHaveURL(/\/administration\/overview$/)
     await expect(dialog).toHaveCount(0)
     expect(calls).toBe(2)
   })
@@ -837,7 +852,7 @@ test.describe('administration audit details', () => {
     await page.route('**/api/v1/administration/audits/audit-example', (route) =>
       route.fulfill({ status: 404, json: { message: 'not found' } }),
     )
-    await page.goto('/administration/overview/activity')
+    await page.goto('/administration/audit-log/events')
     await page.getByRole('button', { name: 'View event details', exact: true }).click()
     await expect(page.getByRole('dialog').getByRole('alert')).toContainText(
       'This audit record is no longer available.',
@@ -879,7 +894,7 @@ test.describe('administration audit details', () => {
         },
       }),
     )
-    await page.goto('/administration/overview/activity')
+    await page.goto('/administration/audit-log/events')
     await expect(page.locator('tbody').getByText('Signed in', { exact: true })).toBeVisible()
     await expect(
       page.getByRole('button', { name: 'View event details', exact: true }),

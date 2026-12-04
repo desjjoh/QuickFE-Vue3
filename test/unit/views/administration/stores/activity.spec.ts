@@ -3,7 +3,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { flushPromises } from '@vue/test-utils'
 import { deferred } from '@test/support/async'
 import { buildAudit } from '@test/support/fixtures'
-import { AuditSummaryPageDto } from '@/library/models/audit'
+import { AuditAdministrationMetricsDto, AuditSummaryPageDto } from '@/library/models/audit'
 import {
   useAdministrationActivityStore,
   normalizeAdministrationActivityQuery,
@@ -12,6 +12,7 @@ import {
 
 const mocks = vi.hoisted(() => ({
   search: vi.fn(),
+  metrics: vi.fn(),
   auth: {
     $sessionKey: 'session-one',
     isAuthenticated: true,
@@ -21,7 +22,9 @@ const mocks = vi.hoisted(() => ({
   },
 }))
 vi.mock('@/shared/api/useLocalhostAPI', () => ({
-  useLocalHostAPI: () => ({ administration: { audits: { search: mocks.search } } }),
+  useLocalHostAPI: () => ({
+    administration: { audits: { search: mocks.search }, metrics: { audits: mocks.metrics } },
+  }),
 }))
 vi.mock('@/shared/stores/auth', () => ({ useAuthStore: () => mocks.auth }))
 const page = () =>
@@ -48,6 +51,40 @@ beforeEach(() => {
 })
 
 describe('administration activity state and contracts', () => {
+  it('clears stale metrics on failure and accepts a successful retry', async () => {
+    const store = useAdministrationActivityStore()
+    const metrics = new AuditAdministrationMetricsDto({
+      startDate: '2025-12-02',
+      endDate: '2026-12-02',
+      counts: { '2026-12-02': 1 },
+      totals: { lastYear: 1, last7Days: 1, last30Days: 1 },
+    })
+    mocks.metrics
+      .mockResolvedValueOnce(metrics)
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockRejectedValueOnce(null)
+      .mockResolvedValueOnce(metrics)
+
+    await store.loadMetrics()
+    expect(store.metrics).toEqual(metrics)
+
+    await store.loadMetrics()
+    expect(store.metrics).toBeNull()
+    expect(store.metricsRead.error).toBe('offline')
+
+    await store.loadMetrics()
+    expect(store.metricsRead.error).toBe('Unable to load platform activity.')
+
+    await store.loadMetrics()
+    expect(store.metrics).toEqual(metrics)
+    expect(store.metricsRead.error).toBeNull()
+
+    mocks.auth.canActivate.mockReturnValue(false)
+    await store.loadMetrics()
+    expect(store.metrics).toBeNull()
+    expect(mocks.metrics).toHaveBeenCalledTimes(4)
+  })
+
   it.each(['credentials', 'success', 'error'] as const)(
     'discards unauthorized activity at %s',
     async (phase) => {

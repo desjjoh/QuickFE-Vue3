@@ -16,9 +16,11 @@
             :title="$t('administration.identity.users.stats.activeSessions')"
             :value="$n(metrics.sessions.active)"
             :footer-text="
-              $t('administration.identity.users.stats.acrossUsers', {
-                count: $n(metrics.sessions.usersWithActiveSessions),
-              })
+              $t(
+                'administration.identity.users.stats.acrossUsers',
+                { count: $n(metrics.sessions.usersWithActiveSessions) },
+                metrics.sessions.usersWithActiveSessions,
+              )
             "
           />
           <StatCard
@@ -37,9 +39,11 @@
                 : $n(mfaAdoption, { style: 'percent', maximumFractionDigits: 1 })
             "
             :footer-text="
-              $t('administration.identity.users.stats.protectedAccounts', {
-                count: $n(metrics.mfa.enabledUsers),
-              })
+              $t(
+                'administration.identity.users.stats.protectedAccounts',
+                { count: $n(metrics.mfa.enabledUsers) },
+                metrics.mfa.enabledUsers,
+              )
             "
           />
         </MediaGrid>

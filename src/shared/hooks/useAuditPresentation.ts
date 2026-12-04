@@ -1,5 +1,6 @@
 import { useI18n } from 'vue-i18n'
 
+import { AUDIT_EVENT_TONES } from '@/config/audit-events'
 import type { ActivityTimelineTone } from '@/library/components/timeline/ActivityTimeline.vue'
 import type { AccountActivitySummaryDto } from '@/library/models/audit'
 import type { Tone } from '@/library/components/badges/badges'
@@ -30,12 +31,9 @@ export function useAuditPresentation(options: AuditPresentationOptions = {}) {
   }
 
   function activityTone(event: string): ActivityTimelineTone {
-    if (/(deleted|removed|revoked|disabled)$/.test(event)) return 'danger'
-    if (/(created|assigned|enabled|verification_succeeded)$/.test(event)) return 'success'
-    if (/(changed|updated|replaced)$|(^|\.)sign_out(\.|$)/.test(event)) return 'warning'
-    if (/(^|\.)sign_in(\.|$)|(^|\.)completed(\.|$)/.test(event)) return 'primary'
-
-    return 'neutral'
+    return Object.prototype.hasOwnProperty.call(AUDIT_EVENT_TONES, event)
+      ? AUDIT_EVENT_TONES[event as keyof typeof AUDIT_EVENT_TONES]
+      : 'neutral'
   }
 
   function domainTone(domain: string): Tone {
@@ -50,10 +48,10 @@ export function useAuditPresentation(options: AuditPresentationOptions = {}) {
 
   function locationDescription(
     city: string | null,
-    region: string | null,
+    regionCode: string | null,
     country: string | null = null,
   ): string {
-    return [city, region, country].filter(Boolean).join(', ') || t(unavailableKey)
+    return [city, regionCode, country].filter(Boolean).join(', ') || t(unavailableKey)
   }
 
   function activityDescription(activity: AccountActivitySummaryDto): string {
@@ -62,7 +60,7 @@ export function useAuditPresentation(options: AuditPresentationOptions = {}) {
         deviceDescription(activity.browser, activity.os),
         locationDescription(
           activity.ipLocation?.city ?? null,
-          activity.ipLocation?.regionName ?? null,
+          activity.ipLocation?.regionCode ?? null,
         ),
       ]
         .filter(Boolean)

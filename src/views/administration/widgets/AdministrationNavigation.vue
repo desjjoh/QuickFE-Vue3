@@ -232,14 +232,4 @@ const { isDesktop, isMobile, isTablet } = useViewport()
     border: 0;
   }
 }
-
-.administration-navigation.is-desktop {
-  .administration-navigation__link {
-    gap: 0;
-  }
-
-  svg {
-    display: none;
-  }
-}
 </style>

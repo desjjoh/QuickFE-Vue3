@@ -1,4 +1,4 @@
-import { LayoutDashboard, ListChecks, Users } from '@lucide/vue'
+import { LayoutDashboard, Notebook, Users } from '@lucide/vue'
 import type { Component } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 import {
@@ -26,7 +26,7 @@ export const administrationNavigation: AdministrationNavigationSection[] = [
       {
         icon: LayoutDashboard,
         label: 'administration.navigation.items.overview',
-        to: { name: 'administration-dashboard' },
+        to: { name: 'administration-overview' },
       },
       {
         icon: Users,
@@ -35,7 +35,7 @@ export const administrationNavigation: AdministrationNavigationSection[] = [
         permissions: [UserAdministrationPermissions.READ_USERS],
       },
       {
-        icon: ListChecks,
+        icon: Notebook,
         label: 'administration.navigation.items.auditLog',
         to: { name: 'administration-activity' },
         permissions: [AuditPermissions.SEARCH_AUDIT],

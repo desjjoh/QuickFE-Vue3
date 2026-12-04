@@ -39,7 +39,7 @@
 
         <BlockText tone="secondary" text-align="center">
           {{ $t('home.version', { version: versionLabel }) }}
-          <span aria-hidden="true">&nbsp;- </span>
+          <span aria-hidden="true">· </span>
           <template v-for="(technology, index) in technologies" :key="technology.label">
             <span v-if="index > 0" aria-hidden="true">&nbsp;· </span>
             <BaseLink :href="technology.href" external>

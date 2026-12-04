@@ -51,14 +51,17 @@
                 <FlexBox direction="column" class="activity__icon" :class="activityTone(row.event)">
                   <BlockText element="h6" no-wrap>{{ eventLabel(row.event) }}</BlockText>
                   <BlockText size="sm" tone="secondary" no-wrap>
-                    {{ activityDescription(row) }}
+                    {{ row.id }}
                   </BlockText>
                 </FlexBox>
               </FlexBox>
             </template>
 
             <template #origin="{ row }">
-              <InlineText size="sm">{{ row.ipAddress }}</InlineText>
+              <FlexBox direction="column">
+                <InlineText size="sm" tone="primary">{{ row.ipAddress }}</InlineText>
+                <InlineText size="sm">{{ activityDescription(row) }}</InlineText>
+              </FlexBox>
             </template>
 
             <template #occurredAt="{ row }">
