@@ -548,22 +548,6 @@ export class UserAdministrationActionDto implements UserAdministrationAction {
   }
 }
 
-export interface AdministrationUserUpdate extends UserAdministrationAction {
-  status_id?: string
-  role_ids?: string[]
-}
-
-export class UpdateUserAdministrationDto extends UserAdministrationActionDto {
-  public readonly status_id?: string
-  public readonly role_ids?: string[]
-
-  public constructor(payload: AdministrationUserUpdate) {
-    super(payload)
-    this.status_id = payload.status_id
-    this.role_ids = payload.role_ids ? [...payload.role_ids] : undefined
-  }
-}
-
 export type AdministrationUserSort =
   | 'user.createdAt'
   | 'profile.name.last'

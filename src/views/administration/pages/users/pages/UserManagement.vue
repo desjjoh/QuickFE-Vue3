@@ -104,15 +104,33 @@
                     :disabled="!canReadUsers"
                     @click="openUserDetail(row.id)"
                   />
-                  <IconButton :icon="Pencil" tone="warning" variant="surface" />
-                  <IconButton
-                    :icon="Trash2"
-                    :label="$t('administration.identity.users.actions.deleteUser')"
-                    tone="danger"
-                    variant="surface"
-                    :disabled="!canDeleteUsers"
-                    @click="deleteUser(row)"
-                  />
+
+                  <DropdownMenu>
+                    <template #trigger="{ toggle, triggerAttrs }">
+                      <IconButton
+                        :icon="EllipsisVertical"
+                        tone="neutral"
+                        variant="ghost"
+                        v-bind="triggerAttrs"
+                        @click="toggle"
+                      />
+                    </template>
+
+                    <template #default>
+                      <MenuViewport>
+                        <MenuButton
+                          tone="danger"
+                          :disabled="!canDeleteUsers"
+                          @click="deleteUser(row)"
+                        >
+                          <InlineText>
+                            {{ $t('administration.identity.users.actions.deleteUser') }}
+                          </InlineText>
+                          <Trash2 :stroke-width="2.5" />
+                        </MenuButton>
+                      </MenuViewport>
+                    </template>
+                  </DropdownMenu>
                 </FlexBox>
               </template>
             </DataTable>
@@ -133,16 +151,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import {
-  Eye,
-  ListFilter,
-  Pencil,
-  // Pencil,
-  Trash2,
-} from '@lucide/vue'
+import { EllipsisVertical, Eye, ListFilter, Trash2 } from '@lucide/vue'
 
 import { useViewport } from '@/shared/hooks/useViewport'
 
+import DropdownMenu from '@/library/components/dropdowns/BaseDropdown.vue'
+import MenuViewport from '@/library/components/dropdowns/MenuViewport.vue'
+import MenuButton from '@/library/components/dropdowns/MenuButton.vue'
 import GridBox from '@/library/components/grid/GridBox.vue'
 import GridCell from '@/library/components/grid/GridCell.vue'
 import FlexBox from '@/library/components/flex/FlexBox.vue'

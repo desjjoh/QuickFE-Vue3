@@ -2,7 +2,7 @@
   "title": "A foundation for modern application development.",
   "description": "QuickFE Vue3 gives you a working Vue application to build on. Create consistent screens with reusable components, switch between light and dark themes, support multiple languages from the start and add features with built-in routing and state management as your application grows.",
   "actions": {
-    "documentation": "Read the docs",
+    "documentation": "Read the documentation",
     "source": "View on GitHub"
   },
   "version": "Currently {version}",

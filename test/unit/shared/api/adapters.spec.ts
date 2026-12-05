@@ -101,25 +101,13 @@ describe('administration adapters', () => {
     })
   })
 
-  it('sends version and controlled reason with the supplied key and hydrates the returned revision', async () => {
-    const result = await useAdministrationRoutes().users.updateUser(
-      'access',
-      userFixture.id,
-      { expected_version: 7, reason_code: 'access_review', role_ids: [] },
-      { idempotencyKey: 'user-edit-7' },
-    )
+  it('hydrates the user detail and its administration revision', async () => {
+    const result = await useAdministrationRoutes().users.getUser('access', userFixture.id)
     expect(requests[0]).toMatchObject({
-      method: 'patch',
+      method: 'get',
       url: `administration/users/${userFixture.id}`,
     })
-    expect(JSON.parse(requests[0]!.data)).toEqual({
-      expected_version: 7,
-      reason_code: 'access_review',
-      role_ids: [],
-    })
-    expect(requests[0]!.headers.get('Idempotency-Key')).toBe('user-edit-7')
     expect(requests[0]!.headers.get('Authorization')).toBe('Bearer access')
-    expect(requests[0]!.headers.get('Content-Type')).toBe('application/json')
     expect(result).toBeInstanceOf(UserAdministrationDto)
     expect(result.version).toBe(8)
   })
@@ -141,12 +129,12 @@ describe('administration adapters', () => {
   it('generates distinct keys for separate calls and allows the caller to reuse one explicitly', async () => {
     const users = useAdministrationRoutes().users
     const payload = { expected_version: 7, reason_code: 'access_review' as const }
-    await users.updateUser('access', userFixture.id, payload)
-    await users.updateUser('access', userFixture.id, payload)
+    await users.deleteUser('access', userFixture.id, payload)
+    await users.deleteUser('access', userFixture.id, payload)
     const key = requests[0]!.headers.get('Idempotency-Key') as string
     expect(key).toMatch(/^[0-9a-f-]{36}$/)
     expect(requests[1]!.headers.get('Idempotency-Key')).not.toBe(key)
-    await users.updateUser('access', userFixture.id, payload, { idempotencyKey: key })
+    await users.deleteUser('access', userFixture.id, payload, { idempotencyKey: key })
     expect(requests[2]!.headers.get('Idempotency-Key')).toBe(key)
     expect(requests[2]!.data).toBe(requests[0]!.data)
   })
@@ -164,7 +152,7 @@ describe('administration adapters', () => {
         config: {} as InternalAxiosRequestConfig,
       }
       await expect(
-        useAdministrationRoutes().users.updateUser('access', userFixture.id, {
+        useAdministrationRoutes().users.deleteUser('access', userFixture.id, {
           expected_version: 7,
           reason_code: 'access_review',
         }),

@@ -167,8 +167,8 @@
       "actions": {
         "export": "Export",
         "bulk": "Bulk actions",
-        "viewDetails": "View user details",
-        "deleteUser": "Delete user"
+        "viewDetails": "View profile",
+        "deleteUser": "Remove"
       },
       "detail": {
         "title": "User details",

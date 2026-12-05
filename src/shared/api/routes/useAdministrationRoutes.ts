@@ -5,14 +5,12 @@ import {
   UserAdministrationMetricsDto,
   type UserAdministrationMetrics,
   AdministrationUsersQueryDto,
-  UpdateUserAdministrationDto,
   UserAdministrationActionDto,
   UserAdministrationSummaryPageDto,
   type UserAdministration,
   type UserAdministrationSummary,
   type UserAdministrationAction,
   type AdministrationUsersQuery,
-  type AdministrationUserUpdate,
 } from '@/library/models/user'
 import {
   AuditAdministrationMetricsDto,
@@ -34,11 +32,7 @@ export type {
   AdministrationReasonCode,
   AdministrationSortOrder,
 } from '@/library/models/administration'
-export type {
-  AdministrationUsersQuery,
-  AdministrationUserUpdate,
-  AdministrationUserSort,
-} from '@/library/models/user'
+export type { AdministrationUsersQuery, AdministrationUserSort } from '@/library/models/user'
 import type {
   AdministrationAuditQuery,
   AdministrationUserActivityQuery,
@@ -62,12 +56,6 @@ export interface AdministrationUserRoutes {
     payload: UserAdministrationAction,
     options?: IdempotencyOptions,
   ) => Promise<void>
-  updateUser: (
-    token: string,
-    id: string,
-    payload: AdministrationUserUpdate,
-    options?: IdempotencyOptions,
-  ) => Promise<UserAdministrationDto>
   activity: (
     token: string,
     id: string,
@@ -152,21 +140,6 @@ export function useAdministrationUserRoutes(): AdministrationUserRoutes {
     )
   }
 
-  async function updateUser(
-    token: string,
-    id: string,
-    payload: AdministrationUserUpdate,
-    options: IdempotencyOptions = {},
-  ): Promise<UserAdministrationDto> {
-    return instance
-      .patch<UserAdministration>(
-        `administration/users/${encodeURIComponent(id)}`,
-        new UpdateUserAdministrationDto(payload),
-        idempotentRequestConfig({ token, ...options }),
-      )
-      .then(parseResponse(UserAdministrationDto))
-  }
-
   async function activity(
     token: string,
     id: string,
@@ -183,7 +156,6 @@ export function useAdministrationUserRoutes(): AdministrationUserRoutes {
     getUsers,
     getUser,
     deleteUser,
-    updateUser,
     activity,
   }
 }

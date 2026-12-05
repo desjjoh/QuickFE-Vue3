@@ -13,7 +13,6 @@ import {
 import {
   UserAdministrationDto,
   UserAdministrationMetricsDto,
-  UpdateUserAdministrationDto,
   UserAdministrationActionDto,
   AdministrationUsersQueryDto,
   SessionDto,
@@ -250,12 +249,9 @@ describe('backend response contracts', () => {
 })
 
 describe('backend request contracts', () => {
-  it('serializes expected version, controlled reason, and an intentional empty role replacement', () => {
-    const payload = { expected_version: 7, reason_code: 'access_review' as const, role_ids: [] }
-    const dto = new UpdateUserAdministrationDto(payload)
-    expect(dto.role_ids).not.toBe(payload.role_ids)
-    expect(JSON.parse(JSON.stringify(dto))).toEqual(payload)
-    expect(new UserAdministrationActionDto(payload).expected_version).toBe(7)
+  it('serializes the expected version and controlled reason for deletion', () => {
+    const payload = { expected_version: 7, reason_code: 'access_review' as const }
+    expect(new UserAdministrationActionDto(payload)).toEqual(payload)
   })
 
   it('matches backend query defaults while retaining explicit filters and ordering', () => {

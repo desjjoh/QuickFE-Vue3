@@ -482,8 +482,13 @@ test('navigates administration sections and their nested tabs', async ({
   await selectAll.press('Space')
   await expect(rowSelection).not.toBeChecked()
   await verifyStickyPrimaryColumn(page, true)
-  const viewUser = page.getByRole('button', { name: 'View user details', exact: true })
+  const userActions = page
+    .locator('tbody')
+    .getByRole('button')
+    .and(page.locator('[aria-haspopup="menu"]'))
+  const viewUser = page.getByRole('menuitem', { name: 'View profile', exact: true })
   const userDialog = page.getByRole('dialog', { name: 'User details', exact: true })
+  await userActions.press('Enter')
   await viewUser.press('Enter')
   try {
     const loadingDialog = page.getByRole('dialog')
@@ -513,10 +518,11 @@ test('navigates administration sections and their nested tabs', async ({
   await expect(userDialog.getByText('Enabled', { exact: true })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(userDialog).toBeHidden()
-  await expect(viewUser).toBeFocused()
-  const deleteUser = page.getByRole('button', { name: 'Delete user', exact: true })
+  await expect(userActions).toBeFocused()
+  const deleteUser = page.getByRole('menuitem', { name: 'Remove', exact: true })
   const confirmation = page.getByRole('dialog', { name: 'Permanently delete', exact: true })
 
+  await userActions.click()
   await deleteUser.click()
   await expect(confirmation.getByPlaceholder('permanently delete')).toBeVisible()
   await expect(confirmation.getByRole('combobox')).toHaveCount(0)
@@ -524,11 +530,12 @@ test('navigates administration sections and their nested tabs', async ({
   await expect(confirmation).toBeHidden()
   expect(deletions).toEqual([])
 
+  await userActions.click()
   await deleteUser.click()
   await confirmation.getByPlaceholder('permanently delete').fill('permanently delete')
   await confirmation.getByRole('button', { name: 'Delete', exact: true }).click()
   await expect(confirmation).toBeHidden()
-  await expect(deleteUser).toHaveCount(0)
+  await expect(userActions).toHaveCount(0)
   expect(deletions).toEqual([
     {
       method: 'POST',

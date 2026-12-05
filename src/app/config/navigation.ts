@@ -14,7 +14,7 @@ export const mainNavigation: iRoute[] = [
     to: { name: 'settings' },
   },
   {
-    label: 'app.routes.examples',
+    label: 'app.routes.blog',
     to: { name: 'settings' },
   },
 ]
@@ -25,23 +25,7 @@ export const moreNavigation: iRoute[] = [
     to: { name: 'settings' },
   },
   {
-    label: 'app.routes.blog',
-    to: { name: 'settings' },
-  },
-  {
     label: 'app.routes.contactUs',
-    to: { name: 'settings' },
-  },
-  {
-    label: 'app.routes.developers',
-    to: { name: 'settings' },
-  },
-  {
-    label: 'app.routes.events',
-    to: { name: 'settings' },
-  },
-  {
-    label: 'app.routes.jobs',
     to: { name: 'settings' },
   },
   {
@@ -49,8 +33,16 @@ export const moreNavigation: iRoute[] = [
     to: { name: 'settings' },
   },
   {
+    label: 'app.routes.playground',
+    to: { name: 'playground' },
+  },
+  {
     label: 'app.routes.privacy',
     to: { name: 'settings' },
+  },
+  {
+    label: 'app.routes.template',
+    to: { name: 'template' },
   },
   {
     label: 'app.routes.terms',
