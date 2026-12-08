@@ -105,6 +105,8 @@
     "title": "Activity history",
     "description": "Review recent actions, changes, and security events across your account.",
     "table": {
+      "title": "Account events",
+      "description": "See the origin, date and time of each event.",
       "event": "Event",
       "ipAddress": "IP address",
       "domain": "Domain",

@@ -96,6 +96,10 @@ $avatar-radius: (
   font-size: calc(var(--avatar-size) * 0.4);
   font-weight: font-weight(semibold);
 
+  &:has(> img) {
+    box-shadow: box-shadow(1);
+  }
+
   &:deep(svg) {
     display: block;
 

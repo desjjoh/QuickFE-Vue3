@@ -105,6 +105,8 @@
     "title": "Historial de actividad",
     "description": "Revisa las acciones, los cambios y los eventos de seguridad recientes de tu cuenta.",
     "table": {
+      "title": "Eventos de la cuenta",
+      "description": "Consulta el origen, la fecha y la hora de cada evento.",
       "event": "Evento",
       "ipAddress": "Dirección IP",
       "domain": "Dominio",

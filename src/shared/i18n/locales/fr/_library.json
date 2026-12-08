@@ -11,11 +11,18 @@
     "point": "{date}, {value}"
   },
   "table": {
+    "moreActions": "Plus d’actions",
     "selectAll": "Sélectionner toutes les lignes",
     "selectRow": "Sélectionner la ligne {row}",
     "selected": "{count} sélectionné(s)",
     "empty": "Aucun résultat trouvé.",
     "loading": "Chargement…",
+    "filters": {
+      "add": "Ajouter un filtre",
+      "remove": "Retirer le filtre {filter}",
+      "empty": "Aucun filtre appliqué",
+      "clear": "Effacer les filtres"
+    },
     "pagination": {
       "label": "Pagination du tableau",
       "summary": "Affichage de {start} à {end} sur {count} éléments",

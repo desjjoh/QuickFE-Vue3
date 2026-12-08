@@ -414,8 +414,9 @@ thead .data-table__primary-column {
 }
 
 .data-table__selection-cell {
-  width: space(10);
-  text-align: center;
+  width: 0;
+  padding-inline-end: space(2);
+  text-align: start;
 }
 
 .data-table__empty {

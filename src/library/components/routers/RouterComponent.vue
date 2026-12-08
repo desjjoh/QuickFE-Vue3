@@ -111,6 +111,8 @@ defineExpose({
 
 <style lang="scss" scoped>
 .router-view-fade__target {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   height: 100%;
   min-width: 0;
 }

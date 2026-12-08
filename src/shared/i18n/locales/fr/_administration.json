@@ -27,6 +27,8 @@
       "sectionTitle": "Historique des événements",
       "description": "Consultez les événements liés aux comptes et à la sécurité sur l’ensemble de la plateforme.",
       "table": {
+        "title": "Événements enregistrés",
+        "description": "Filtrez par événement, domaine, auteur ou date.",
         "event": "Événement",
         "actor": "Auteur",
         "actorType": "Type d’auteur",
@@ -45,7 +47,7 @@
         "dateFrom": "Date de début",
         "dateTo": "Date de fin",
         "apply": "Appliquer les filtres",
-        "clear": "Effacer les filtres",
+        "clear": "@:library.table.filters.clear",
         "description": "Choisissez les filtres, puis appliquez-les au tableau d’activité.",
         "actorId": "Identifiant de l’auteur",
         "anyDomain": "Tous les domaines",
@@ -153,6 +155,10 @@
     },
     "users": {
       "title": "Annuaire des utilisateurs",
+      "filters": {
+        "label": "Filtres de l’annuaire des utilisateurs",
+        "search": "Recherche"
+      },
       "description": "Recherchez des comptes et consultez leurs rôles, leur statut et leur historique de connexion.",
       "stats": {
         "summary": "Synthèse des comptes",
@@ -195,6 +201,8 @@
         }
       },
       "table": {
+        "title": "Liste des comptes",
+        "description": "Recherchez dans la liste ou triez les comptes par nom ou par date de création.",
         "user": "Utilisateur",
         "email": "E-mail",
         "role": "Rôle",

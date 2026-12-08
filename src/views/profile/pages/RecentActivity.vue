@@ -7,35 +7,24 @@
 
     <BaseCard>
       <CardListBody>
+        <DataTableCardHeader
+          :title="$t('profile.activityHistory.table.title')"
+          :description="$t('profile.activityHistory.table.description')"
+          search-disabled
+        />
+
         <CardListSection v-if="profileStore.errors.tableActivity" role="alert">
           <BlockText>{{ profileStore.errors.tableActivity }}</BlockText>
         </CardListSection>
 
-        <CardListSection>
-          <FlexBox :direction="rowDirection" :align-items="rowAlignItems" :gap="4">
-            <FlexBox grow>
-              <SearchField
-                disabled
-                name="search"
-                :value="query.search"
-                @search="(search: string | undefined) => updateQuery({ search }, true)"
-              />
-            </FlexBox>
-
-            <FlexBox
-              :direction="rowDirection"
-              :justify-content="isTabletUp ? 'flex-end' : 'flex-start'"
-              :gap="4"
-            >
-              <IconButton
-                variant="surface"
-                :icon="ListFilter"
-                :label="$t('profile.activityHistory.actions.filter')"
-                @click="openActivityFilters"
-              />
-            </FlexBox>
-          </FlexBox>
-        </CardListSection>
+        <DataTableFilterBar
+          :label="$t('profile.activityHistory.filters.title')"
+          :filters="appliedFilters"
+          :updating="updatingFilters"
+          @add="openActivityFilters"
+          @remove="removeActivityFilter"
+          @clear="clearActivityFilters"
+        />
 
         <CardListSection no-padding>
           <DataTable
@@ -102,6 +91,7 @@ import BaseCard from '@/library/components/card/BaseCard.vue'
 import CardListBody from '@/library/components/card/CardListBody.vue'
 import CardListSection from '@/library/components/card/CardListSection.vue'
 import DataTable, { type DataTableHeaders } from '@/library/components/table/DataTable.vue'
+import DataTableCardHeader from '@/library/components/table/DataTableCardHeader.vue'
 import DataTablePagination from '@/library/components/table/DataTablePagination.vue'
 import FlexBox from '@/library/components/flex/FlexBox.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
@@ -109,13 +99,12 @@ import InlineText from '@/library/components/text/InlineText.vue'
 import { useAuditPresentation } from '@/shared/hooks/useAuditPresentation'
 import { usePaginatedQuery } from '@/shared/hooks/usePaginatedQuery'
 import { useProfileStore, PROFILE_ACTIVITY_DEFAULT_TAKE } from '../stores/profile'
-import { useViewport } from '@/shared/hooks/useViewport'
-import { Eye, ListFilter } from '@lucide/vue'
+import { Eye } from '@lucide/vue'
 import IconButton from '@/library/components/buttons/IconButton.vue'
-import SearchField from '@/library/components/inputs/SearchField.vue'
 import GridBox from '@/library/components/grid/GridBox.vue'
 import { useModalStore } from '@/shared/stores/modal'
 import ActivityDetailModal from '../components/ActivityDetailModal.vue'
+import DataTableFilterBar from '@/library/components/table/DataTableFilterBar.vue'
 import { profileActivityQuery } from '../helpers/activity-query'
 import { useProfileActivityFilters } from '../hooks/useProfileActivityFilters'
 
@@ -123,7 +112,13 @@ const { t } = useI18n()
 const profileStore = useProfileStore()
 const route = useRoute()
 const modal = useModalStore()
-const { openActivityFilters } = useProfileActivityFilters()
+const {
+  appliedFilters,
+  updatingFilters,
+  openActivityFilters,
+  removeActivityFilter,
+  clearActivityFilters,
+} = useProfileActivityFilters()
 let detailKey: string | undefined
 
 function openActivityDetail(activityId: string): void {
@@ -146,7 +141,6 @@ const { updateQuery, query, toggleSort } = usePaginatedQuery(
 )
 
 const { activityDescription, activityTone, eventLabel, formatDateTime } = useAuditPresentation()
-const { isTabletUp, isDesktop } = useViewport()
 
 const headers = computed<DataTableHeaders>(() => ({
   event: { label: t('profile.activityHistory.table.event'), sort: 'event' },
@@ -154,14 +148,6 @@ const headers = computed<DataTableHeaders>(() => ({
   occurredAt: { label: t('profile.activityHistory.table.occurredAt'), sort: 'occurredAt' },
   actions: {},
 }))
-
-const rowDirection = computed<'row' | 'column'>(() => {
-  return isTabletUp.value ? 'row' : 'column'
-})
-
-const rowAlignItems = computed<'stretch' | 'center'>(() => {
-  return isDesktop.value ? 'center' : 'stretch'
-})
 </script>
 
 <style lang="scss" scoped>
@@ -175,7 +161,7 @@ $activity-timeline-tones: (
 );
 
 .activity__icon {
-  --activity-timeline-color: #{color(theme, primary, theme, 9)};
+  --activity-timeline-color: #{color(theme, primary, theme, 10)};
 
   border-left: 2px solid var(--activity-timeline-color);
   padding-inline-start: space(3);
@@ -183,7 +169,7 @@ $activity-timeline-tones: (
 
 @each $tone, $palette in $activity-timeline-tones {
   .activity__icon.#{$tone} {
-    --activity-timeline-color: #{color(theme, #{$palette}, theme, 9)};
+    --activity-timeline-color: #{color(theme, #{$palette}, theme, 10)};
   }
 }
 </style>

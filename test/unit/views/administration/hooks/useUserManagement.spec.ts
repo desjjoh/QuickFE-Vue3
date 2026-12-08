@@ -9,6 +9,7 @@ import { UserAdministrationSummaryDto } from '@/library/models/user'
 import { useModalStore } from '@/shared/stores/modal'
 import { useUserManagement } from '@/views/administration/hooks/useUserManagement'
 import UserDetailModal from '@/views/administration/pages/users/components/UserDetailModal.vue'
+import UserManagement from '@/views/administration/pages/users/pages/UserManagement.vue'
 
 const mocks = vi.hoisted(() => ({
   getUsers: vi.fn(),
@@ -111,6 +112,42 @@ async function setup() {
 }
 
 describe('user management actions', () => {
+  it('shows the applied search and clears it through either filter bar action', async () => {
+    const router = await createTestRouter(
+      [{ path: '/users', name: 'administration-user-management', component: UserManagement }],
+      '/users?page=2&take=25&sort=fullname&order=DESC&search=John',
+    )
+    const wrapper = mountLibrary(UserManagement, {
+      global: { plugins: [router], stubs: { DataTable: true } },
+    })
+    wrappers.add(wrapper)
+    const filters = wrapper.get('[role="group"][aria-label="User directory filters"]')
+    const search = wrapper.get<HTMLInputElement>('input[role="searchbox"]')
+
+    expect(search.element.value).toBe('John')
+    expect(filters.get('button[aria-label="Add filter"]').attributes('disabled')).toBeDefined()
+    await filters.get('button[aria-label="Remove filter Search · John"]').trigger('click')
+    await flushPromises()
+
+    const preferences = { take: '25', sort: 'fullname', order: 'DESC' }
+
+    expect(router.currentRoute.value.query).toEqual(preferences)
+    expect(mocks.getUsers).toHaveBeenLastCalledWith('access', { ...preferences, take: 25, page: 1 })
+    expect(search.element.value).toBe('')
+    expect(filters.text()).toContain('No filters applied')
+
+    await router.replace({ query: { ...preferences, search: 'Jane' } })
+    await flushPromises()
+    await filters
+      .findAll('button')
+      .find((button) => button.text() === 'Clear filters')!
+      .trigger('click')
+    await flushPromises()
+
+    expect(router.currentRoute.value.query).toEqual(preferences)
+    expect(search.element.value).toBe('')
+  })
+
   it('blocks detail and deletion without their permissions or an authenticated session', async () => {
     const { management, modal } = await setup()
     mocks.auth.canActivate.mockReturnValue(false)

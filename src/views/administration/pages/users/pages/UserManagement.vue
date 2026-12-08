@@ -10,30 +10,22 @@
     <GridCell :span="GridColumns">
       <BaseCard>
         <CardListBody>
-          <CardListSection>
-            <FlexBox :direction="rowDirection" :align-items="rowAlignItems" :gap="4">
-              <FlexBox grow>
-                <SearchField
-                  name="search"
-                  :value="query.search"
-                  @search="(search: string | undefined) => updateQuery({ search }, true)"
-                />
-              </FlexBox>
+          <DataTableCardHeader
+            ref="tableHeader"
+            :title="t('administration.identity.users.table.title')"
+            :description="t('administration.identity.users.table.description')"
+            :search-value="query.search"
+            @search="(search) => updateQuery({ search }, true)"
+          />
 
-              <FlexBox
-                :direction="rowSubDirection"
-                :justify-content="isTabletUp ? 'flex-end' : 'flex-start'"
-                :gap="4"
-              >
-                <IconButton
-                  disabled
-                  variant="surface"
-                  :icon="ListFilter"
-                  :label="t('accessibility.filter')"
-                />
-              </FlexBox>
-            </FlexBox>
-          </CardListSection>
+          <DataTableFilterBar
+            :label="t('administration.identity.users.filters.label')"
+            :filters="appliedFilters"
+            :updating="usersStore.loading"
+            add-disabled
+            @remove="tableHeader?.clearSearch()"
+            @clear="tableHeader?.clearSearch()"
+          />
 
           <CardListSection no-padding>
             <DataTable
@@ -152,9 +144,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { EllipsisVertical, Ban, Eye, ListFilter, Trash2 } from '@lucide/vue'
+import { EllipsisVertical, Ban, Eye, Trash2 } from '@lucide/vue'
 
 import { useViewport } from '@/shared/hooks/useViewport'
 
@@ -168,9 +160,12 @@ import BlockText from '@/library/components/text/BlockText.vue'
 import BaseCard from '@/library/components/card/BaseCard.vue'
 import CardListBody from '@/library/components/card/CardListBody.vue'
 import CardListSection from '@/library/components/card/CardListSection.vue'
-import SearchField from '@/library/components/inputs/SearchField.vue'
 import BaseButton from '@/library/components/buttons/BaseButton.vue'
 import DataTable, { type DataTableHeaders } from '@/library/components/table/DataTable.vue'
+import DataTableCardHeader from '@/library/components/table/DataTableCardHeader.vue'
+import DataTableFilterBar, {
+  type DataTableFilter,
+} from '@/library/components/table/DataTableFilterBar.vue'
 import AvatarItem from '@/library/components/avatars/AvatarItem.vue'
 import BaseBadge from '@/library/components/badges/BaseBadge.vue'
 import InlineText from '@/library/components/text/InlineText.vue'
@@ -193,8 +188,16 @@ const {
   openUserDetail,
   deleteUser,
 } = useUserManagement()
-const { isTabletUp, isDesktop, isTablet } = useViewport()
+const { isDesktop, isTablet } = useViewport()
 const { t } = useI18n()
+const tableHeader = useTemplateRef('tableHeader')
+const appliedFilters = computed<DataTableFilter<'search'>[]>(() => {
+  const search = query.value.search
+
+  return search
+    ? [{ key: 'search', field: t('administration.identity.users.filters.search'), value: search }]
+    : []
+})
 const { formatDateTime } = useAuditPresentation({
   dateFallbackKey: 'administration.identity.users.never',
 })
@@ -212,17 +215,5 @@ const GridColumns = computed<number>(() => {
   if (isTablet.value) return 2
 
   return 1
-})
-
-const rowDirection = computed<'row' | 'column'>(() => {
-  return isDesktop.value ? 'row' : 'column'
-})
-
-const rowAlignItems = computed<'stretch' | 'center'>(() => {
-  return isDesktop.value ? 'center' : 'stretch'
-})
-
-const rowSubDirection = computed<'row' | 'column'>(() => {
-  return isTabletUp.value ? 'row' : 'column'
 })
 </script>

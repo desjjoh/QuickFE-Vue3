@@ -264,6 +264,48 @@ describe('overlay ownership and failure handling', () => {
     expect(mocks.offcanvas.close).toHaveBeenCalledOnce()
   })
 
+  it('removes individual Audit log filters and clears the rest while retaining table preferences', async () => {
+    const router = await createTestRouter(
+      [{ path: '/activity', name: 'administration-activity', component: { render: () => null } }],
+      '/activity?page=3&take=25&sort=event&order=DESC&domain=identity&event=identity.sign_in.succeeded&actorType=user&actorId=actor-example&search=legacy&occurredFrom=2026-10-01&occurredTo=2026-10-13&view=table',
+    )
+    let actions!: ReturnType<typeof useActivityFilters>
+    const wrapper = mountLibrary(
+      defineComponent({
+        setup() {
+          actions = useActivityFilters()
+          return () => null
+        },
+      }),
+      { global: { plugins: [router] } },
+    )
+    const tableQuery = { take: '25', sort: 'event', order: 'DESC', view: 'table' }
+
+    expect(actions.appliedFilters.value).toEqual([
+      { key: 'domain', field: 'Domain', value: 'Identity' },
+      { key: 'event', field: 'Event', value: 'Signed in' },
+      { key: 'actorType', field: 'Actor type', value: 'User' },
+      { key: 'actorId', field: 'Actor ID', value: 'actor-example' },
+      { key: 'occurredFrom', field: 'From date', value: '1 Oct 2026' },
+      { key: 'occurredTo', field: 'To date', value: '13 Oct 2026' },
+    ])
+
+    await actions.removeActivityFilter('actorId')
+    expect(router.currentRoute.value.query).toEqual({
+      ...tableQuery,
+      domain: 'identity',
+      event: 'identity.sign_in.succeeded',
+      actorType: 'user',
+      occurredFrom: '2026-10-01',
+      occurredTo: '2026-10-13',
+    })
+
+    await actions.clearActivityFilters()
+    expect(router.currentRoute.value.query).toEqual(tableQuery)
+    expect(actions.appliedFilters.value).toEqual([])
+    wrapper.unmount()
+  })
+
   it('applies and clears Profile activity filters while retaining sort and page size', async () => {
     const router = await createTestRouter(
       [{ path: '/activity', name: 'profile-activity', component: { render: () => null } }],
@@ -336,6 +378,40 @@ describe('overlay ownership and failure handling', () => {
     next.result.openActivityFilters()
     next.wrapper.unmount()
     expect(mocks.offcanvas.close).toHaveBeenCalledOnce()
+  })
+
+  it('removes individual Profile activity filters and clears the rest without changing sort or page size', async () => {
+    const router = await createTestRouter(
+      [{ path: '/activity', name: 'profile-activity', component: { render: () => null } }],
+      '/activity?page=3&take=25&sort=event&order=DESC&event=identity.sign_in.succeeded&occurredFrom=2026-10-01&occurredTo=2026-10-13&view=table',
+    )
+    const { result, wrapper } = mountProfileFilters(router)
+
+    expect(result.appliedFilters.value).toEqual([
+      { key: 'event', field: 'Event', value: 'Signed in' },
+      { key: 'occurredFrom', field: 'From date', value: '1 Oct 2026' },
+      { key: 'occurredTo', field: 'To date', value: '13 Oct 2026' },
+    ])
+
+    await result.removeActivityFilter('occurredFrom')
+    expect(router.currentRoute.value.query).toEqual({
+      take: '25',
+      sort: 'event',
+      order: 'DESC',
+      event: 'identity.sign_in.succeeded',
+      occurredTo: '2026-10-13',
+      view: 'table',
+    })
+
+    await result.clearActivityFilters()
+    expect(router.currentRoute.value.query).toEqual({
+      take: '25',
+      sort: 'event',
+      order: 'DESC',
+      view: 'table',
+    })
+    expect(result.appliedFilters.value).toEqual([])
+    wrapper.unmount()
   })
 })
 

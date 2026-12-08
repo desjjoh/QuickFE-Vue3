@@ -27,6 +27,8 @@
       "sectionTitle": "Event history",
       "description": "Review account and security events across the platform.",
       "table": {
+        "title": "Recorded events",
+        "description": "Filter by event, domain, actor or date.",
         "event": "Event",
         "actor": "Actor",
         "actorType": "Actor type",
@@ -45,7 +47,7 @@
         "dateFrom": "From date",
         "dateTo": "To date",
         "apply": "Apply filters",
-        "clear": "Clear filters",
+        "clear": "@:library.table.filters.clear",
         "description": "Choose filters, then apply them to the activity table.",
         "actorId": "Actor ID",
         "anyDomain": "All domains",
@@ -153,6 +155,10 @@
     },
     "users": {
       "title": "User directory",
+      "filters": {
+        "label": "User directory filters",
+        "search": "Search"
+      },
       "description": "Find accounts and review roles, status and sign-in history.",
       "stats": {
         "summary": "Account summary",
@@ -195,6 +201,8 @@
         }
       },
       "table": {
+        "title": "Account list",
+        "description": "Search the list or sort by name or creation date.",
         "user": "User",
         "email": "Email",
         "role": "Role",

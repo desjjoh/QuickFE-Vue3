@@ -27,6 +27,8 @@
       "sectionTitle": "Historial de eventos",
       "description": "Consulta los eventos de cuentas y de seguridad de toda la plataforma.",
       "table": {
+        "title": "Eventos registrados",
+        "description": "Filtra por evento, dominio, actor o fecha.",
         "event": "Evento",
         "actor": "Autor",
         "actorType": "Tipo de autor",
@@ -45,7 +47,7 @@
         "dateFrom": "Fecha de inicio",
         "dateTo": "Fecha de fin",
         "apply": "Aplicar filtros",
-        "clear": "Borrar filtros",
+        "clear": "@:library.table.filters.clear",
         "description": "Elige los filtros y aplícalos a la tabla de actividad.",
         "actorId": "ID del actor",
         "anyDomain": "Todos los dominios",
@@ -153,6 +155,10 @@
     },
     "users": {
       "title": "Directorio de usuarios",
+      "filters": {
+        "label": "Filtros del directorio de usuarios",
+        "search": "Búsqueda"
+      },
       "description": "Busca cuentas y consulta sus roles, su estado y su historial de inicio de sesión.",
       "stats": {
         "summary": "Resumen de cuentas",
@@ -195,6 +201,8 @@
         }
       },
       "table": {
+        "title": "Lista de cuentas",
+        "description": "Busca en la lista u ordénala por nombre o fecha de creación.",
         "user": "Usuario",
         "email": "Correo electrónico",
         "role": "Rol",

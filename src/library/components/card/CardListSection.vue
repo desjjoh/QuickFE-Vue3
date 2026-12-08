@@ -1,5 +1,8 @@
 <template>
-  <li class="card-list-item" :class="{ 'padding-none': noPadding }">
+  <li
+    class="card-list-item"
+    :class="{ 'padding-none': noPadding, 'alt-background': altBackground }"
+  >
     <slot></slot>
   </li>
 </template>
@@ -8,6 +11,7 @@
 withDefaults(
   defineProps<{
     noPadding?: boolean
+    altBackground?: boolean
   }>(),
   {
     noPadding: false,
@@ -33,6 +37,10 @@ withDefaults(
 
 .card-list-item.padding-none {
   padding: 0;
+}
+
+.card-list-item.alt-background {
+  background-color: color(bg, surface);
 }
 
 .card-list-item.has-value,

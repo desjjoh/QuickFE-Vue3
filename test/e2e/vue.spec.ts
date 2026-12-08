@@ -125,8 +125,11 @@ async function verifyStickyPrimaryColumn(page: Page, selectable: boolean, testWi
   expect(mobile.edgeLeft).toBeCloseTo(mobile.viewportLeft, 0)
   await expect(page.locator('.table-pagination__pages')).toHaveCSS('justify-content', 'center')
   await page.setViewportSize({ width: 900, height: 1000 })
-  const filter = page.getByRole('button', { name: /^Filter(?: activity| audit log)?$/ })
-  await expect(filter.locator('..')).toHaveCSS('justify-content', /^(flex-end|flow-end)$/)
+  const filterBar = page.getByRole('group', {
+    name: selectable ? 'User directory filters' : 'Audit log filters',
+    exact: true,
+  })
+  await expect(filterBar).toHaveCSS('flex-direction', 'row')
   await page.setViewportSize({ width: 1600, height: 1000 })
 }
 
@@ -313,7 +316,12 @@ test('keeps the profile feed and table isolated and leaves settings for account 
   await expect.poll(() => takes).toEqual([5, 10, 5, 10])
   await expect(page.locator('tbody').getByText('Signed in', { exact: true })).toBeVisible()
 
-  const filter = page.getByRole('button', { name: 'Filter activity', exact: true })
+  const activityFilterBar = page.getByRole('group', { name: 'Activity filters', exact: true })
+  const filter = activityFilterBar.getByRole('button', { name: 'Add filter', exact: true })
+  const clearActivityFilters = activityFilterBar.getByRole('button', { name: 'Clear filters' })
+  const emptyActivityFilters = activityFilterBar.getByText('No filters applied', { exact: true })
+  await expect(emptyActivityFilters).toBeVisible()
+  await expect(clearActivityFilters).toBeDisabled()
   await filter.press('Enter')
   const filters = page.getByRole('dialog', { name: 'Activity filters' })
   await expect(filters.getByLabel('Actor type', { exact: true })).toHaveCount(0)
@@ -332,6 +340,11 @@ test('keeps the profile feed and table isolated and leaves settings for account 
   await expect.poll(() => activityQuery.get('event')).toBe('identity.sign_in.succeeded')
   expect(activityQuery.get('occurredFrom')).toBe(from)
   expect(activityQuery.get('occurredTo')).toBe(to)
+  await expect(
+    activityFilterBar.getByRole('button', { name: 'Remove filter Event · Signed in' }),
+  ).toBeVisible()
+  await expect(clearActivityFilters).toBeEnabled()
+  await expect(emptyActivityFilters).toHaveCount(0)
   await page.reload()
   await filter.click()
   await expect(filters.getByLabel('Event', { exact: true })).toHaveValue('Signed in')
@@ -342,6 +355,8 @@ test('keeps the profile feed and table isolated and leaves settings for account 
   expect(activityQuery.get('occurredFrom')).toBeNull()
   expect(activityQuery.get('occurredTo')).toBeNull()
   await expect(filter).toBeEnabled()
+  await expect(clearActivityFilters).toBeDisabled()
+  await expect(emptyActivityFilters).toBeVisible()
 
   await page.goto('/settings/sessions')
   await expect(page.getByRole('tab', { name: 'Activity', exact: true })).toHaveCount(0)
@@ -476,7 +491,9 @@ test('navigates administration sections and their nested tabs', async ({
   await expect(page).toHaveURL(/\/administration\/accounts\/users$/)
   await expect(page.getByRole('heading', { name: 'Account management', exact: true })).toBeVisible()
   await expect(page.getByRole('tab', { name: 'All users', exact: true })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'User directory', exact: true })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'User directory', exact: true, level: 3 }),
+  ).toBeVisible()
   await expect(
     page.locator('tbody .badge').getByText('Administrator', { exact: true }),
   ).toBeVisible()
@@ -563,7 +580,11 @@ test('navigates administration sections and their nested tabs', async ({
     'true',
   )
   await expect(page.getByText('No audit events found.', { exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Filter audit log', exact: true })).toBeVisible()
+  const auditFilterBar = page.getByRole('group', { name: 'Audit log filters', exact: true })
+  await expect(
+    auditFilterBar.getByRole('button', { name: 'Add filter', exact: true }),
+  ).toBeVisible()
+  await expect(auditFilterBar.getByText('No filters applied', { exact: true })).toBeVisible()
   expect(refreshCount).toBe(1)
   expect(requests).toEqual([
     '/api/v1/administration/metrics/users',
@@ -640,7 +661,8 @@ test.describe('administration audit details', () => {
     await expect(page.getByRole('columnheader', { name: 'Subject ID', exact: true })).toHaveCount(0)
     await expect(page.getByRole('columnheader', { name: 'Domain', exact: true })).toHaveCount(0)
     await expect(page.locator('tbody').getByText('Signed in', { exact: true })).toBeVisible()
-    const trigger = page.getByRole('button', { name: 'Filter audit log', exact: true })
+    const filterBar = page.getByRole('group', { name: 'Audit log filters', exact: true })
+    const trigger = filterBar.getByRole('button', { name: 'Add filter', exact: true })
     await trigger.press('Enter')
     const dialog = page.getByRole('dialog')
     const domain = dialog.getByLabel('Domain', { exact: true })
@@ -710,7 +732,7 @@ test.describe('administration audit details', () => {
       })
     })
     await page.goto(
-      '/administration/overview/activity?page=3&take=25&sort=event&order=DESC&event=identity.sign_in.succeeded',
+      '/administration/audit-log/events?page=3&take=25&sort=event&order=DESC&event=identity.sign_in.succeeded',
     )
     await expect(page).toHaveURL(
       /\/administration\/audit-log\/events\?page=3&take=25&sort=event&order=DESC&event=identity\.sign_in\.succeeded$/,
@@ -718,7 +740,12 @@ test.describe('administration audit details', () => {
     await expect(page.locator('tbody').getByText('Signed in', { exact: true })).toBeVisible()
     await checkAccessibility('activity-table', '.data-table')
     await verifyStickyPrimaryColumn(page, false, '320px')
-    await page.getByRole('button', { name: 'Filter audit log', exact: true }).click()
+    const filterBar = page.getByRole('group', { name: 'Audit log filters', exact: true })
+    const addFilter = filterBar.getByRole('button', { name: 'Add filter', exact: true })
+    await expect(
+      filterBar.getByRole('button', { name: 'Remove filter Event · Signed in' }),
+    ).toBeVisible()
+    await addFilter.click()
     const panel = page.getByRole('dialog')
     await expect(panel.locator('.offcanvas__panel--right')).toBeVisible()
     await checkAccessibility('activity-filters', '[role="dialog"]')
@@ -728,7 +755,7 @@ test.describe('administration audit details', () => {
     await page.keyboard.press('Escape')
     await expect(panel).toHaveCount(0)
     expect(queries).toHaveLength(1)
-    await page.getByRole('button', { name: 'Filter audit log', exact: true }).click()
+    await addFilter.click()
     await expect(panel.getByLabel('Event', { exact: true })).toHaveValue('Signed in')
     await panel.getByLabel('Domain', { exact: true }).click()
     await page.getByRole('option', { name: 'Identity', exact: true }).click()
@@ -779,7 +806,7 @@ test.describe('administration audit details', () => {
     expect(new URL(page.url()).searchParams.has('page')).toBe(false)
     expect(queries.at(-1)?.get('event')).toBe('identity.sign_out.completed')
     await page.reload()
-    await page.getByRole('button', { name: 'Filter audit log', exact: true }).click()
+    await addFilter.click()
     await expect(panel.getByLabel('Domain', { exact: true })).toHaveValue('Identity')
     await expect(panel.getByLabel('From date', { exact: true })).toHaveValue('2026-10-01')
     await panel.getByRole('button', { name: 'Clear filters', exact: true }).click()

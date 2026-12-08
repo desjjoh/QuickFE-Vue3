@@ -93,7 +93,7 @@ const visibleRoutes = computed<iRoute[]>(() =>
       }
 
       &.is-active::after {
-        background-color: color(theme, primary, theme, 9);
+        background-color: color(theme, primary, theme, 10);
       }
     }
   }

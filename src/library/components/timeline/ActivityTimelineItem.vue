@@ -80,7 +80,7 @@ $activity-timeline-tones: (
 );
 
 .activity-timeline-item {
-  --activity-timeline-dot-color: #{color(theme, primary, theme-alpha, 9)};
+  --activity-timeline-dot-color: #{color(theme, primary, theme-alpha, 10)};
   --activity-timeline-dot-shadow: #{color(theme, primary, theme-alpha, 4)};
 
   position: relative;
@@ -153,7 +153,7 @@ $activity-timeline-tones: (
   width: var(--activity-timeline-icon-size);
   height: var(--activity-timeline-icon-size);
 
-  color: color(theme, neutral, theme, 9);
+  color: color(theme, neutral, theme, 10);
   background-color: var(--activity-timeline-dot-color);
   box-shadow: 0 0 1rem 0.3rem var(--activity-timeline-dot-shadow);
 

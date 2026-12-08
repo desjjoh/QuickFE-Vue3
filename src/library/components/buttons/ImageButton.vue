@@ -109,6 +109,10 @@ $image-button-sizes: (
   line-height: 1;
   font-size: calc(var(--image-button-size) * 0.4);
 
+  &:has(> .image-button__image) {
+    box-shadow: box-shadow(1);
+  }
+
   &:deep(svg) {
     display: block;
     width: 1.3em;

@@ -11,31 +11,20 @@
 
     <BaseCard>
       <CardListBody>
-        <CardListSection>
-          <FlexBox :direction="rowDirection" :align-items="rowAlignItems" :gap="4">
-            <FlexBox grow>
-              <SearchField
-                name="search"
-                disabled
-                :value="query.search"
-                @search="(search: string | undefined) => updateQuery({ search }, true)"
-              />
-            </FlexBox>
+        <DataTableCardHeader
+          :title="$t('administration.overview.activity.table.title')"
+          :description="$t('administration.overview.activity.table.description')"
+          search-disabled
+        />
 
-            <FlexBox
-              :direction="rowSubDirection"
-              :justify-content="isTabletUp ? 'flex-end' : 'flex-start'"
-              :gap="4"
-            >
-              <IconButton
-                variant="surface"
-                :icon="ListFilter"
-                :label="$t('administration.overview.activity.actions.filter')"
-                @click="openActivityFilters"
-              />
-            </FlexBox>
-          </FlexBox>
-        </CardListSection>
+        <DataTableFilterBar
+          :label="$t('administration.overview.activity.filters.label')"
+          :filters="appliedFilters"
+          :updating="updatingFilters"
+          @add="openActivityFilters"
+          @remove="removeActivityFilter"
+          @clear="clearActivityFilters"
+        />
 
         <CardListSection no-padding>
           <DataTable
@@ -99,12 +88,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Eye, ListFilter } from '@lucide/vue'
+import { Eye } from '@lucide/vue'
 
 import BaseCard from '@/library/components/card/BaseCard.vue'
 import CardListBody from '@/library/components/card/CardListBody.vue'
 import CardListSection from '@/library/components/card/CardListSection.vue'
 import DataTable, { type DataTableHeaders } from '@/library/components/table/DataTable.vue'
+import DataTableCardHeader from '@/library/components/table/DataTableCardHeader.vue'
+import DataTableFilterBar from '@/library/components/table/DataTableFilterBar.vue'
 import DataTablePagination from '@/library/components/table/DataTablePagination.vue'
 import FlexBox from '@/library/components/flex/FlexBox.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
@@ -118,17 +109,21 @@ import {
   toAdministrationAuditQuery,
 } from '@/views/administration/stores/activity'
 import { useRoute } from 'vue-router'
-import { useViewport } from '@/shared/hooks/useViewport'
 import { useAuditDetailActions } from '@/views/administration/hooks/useAuditDetailActions'
 import { useActivityFilters } from '@/views/administration/hooks/useActivityFilters'
 
 import IconButton from '@/library/components/buttons/IconButton.vue'
-import SearchField from '@/library/components/inputs/SearchField.vue'
 import GridBox from '@/library/components/grid/GridBox.vue'
 
 const { t } = useI18n()
 const { canReadDetail, openAuditDetail } = useAuditDetailActions()
-const { openActivityFilters } = useActivityFilters()
+const {
+  appliedFilters,
+  updatingFilters,
+  openActivityFilters,
+  removeActivityFilter,
+  clearActivityFilters,
+} = useActivityFilters()
 
 const store = useAdministrationActivityStore()
 const route = useRoute()
@@ -150,7 +145,6 @@ const { updateQuery, query, toggleSort } = usePaginatedQuery(
 )
 
 const { activityDescription, eventLabel, formatDateTime, activityTone } = useAuditPresentation()
-const { isTabletUp, isDesktop } = useViewport()
 
 const headers = computed<DataTableHeaders>(() => ({
   event: { label: t('administration.overview.activity.table.event'), sort: 'event' },
@@ -158,18 +152,6 @@ const headers = computed<DataTableHeaders>(() => ({
   occurredAt: { label: t('administration.overview.activity.table.occurredAt'), sort: 'occurredAt' },
   actions: {},
 }))
-
-const rowDirection = computed<'row' | 'column'>(() => {
-  return isDesktop.value ? 'row' : 'column'
-})
-
-const rowAlignItems = computed<'stretch' | 'center'>(() => {
-  return isDesktop.value ? 'center' : 'stretch'
-})
-
-const rowSubDirection = computed<'row' | 'column'>(() => {
-  return isTabletUp.value ? 'row' : 'column'
-})
 </script>
 
 <style lang="scss" scoped>

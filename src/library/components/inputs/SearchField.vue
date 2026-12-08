@@ -107,6 +107,8 @@ function clearSearch(): void {
 
   inputRef.value?.focus()
 }
+
+defineExpose({ clearSearch })
 </script>
 
 <style scoped lang="scss">
