@@ -12,7 +12,7 @@ for (const [path, endpoint, sessions] of [
   ['/profile/activity?page=2', 'account/activity', false],
   ['/settings/sessions', 'account/sessions', true],
   ['/administration/audit-log/events', 'administration/audits', false],
-  ['/administration/identity/users', 'administration/users', false],
+  ['/administration/accounts/users', 'administration/users', false],
 ] as const) {
   test(`prepares ${path} after sign-in before releasing its guard`, async ({ page }) => {
     const expires = Math.floor(Date.now() / 1000) + 3600

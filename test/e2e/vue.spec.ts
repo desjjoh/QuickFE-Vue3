@@ -456,14 +456,25 @@ test('navigates administration sections and their nested tabs', async ({
   await page.goto('/administration')
   await expect(page).toHaveURL(/\/administration\/overview$/)
   const nav = page.getByRole('navigation', { name: 'Administration navigation' })
-  await expect(nav.getByRole('link')).toHaveText(['Overview', 'Users', 'Audit log'])
-  await expect(nav.getByRole('link', { name: 'Overview' })).toHaveAttribute('aria-current', 'page')
+  await expect(nav.getByRole('link')).toHaveText(['Dashboard', 'Audit log', 'Accounts', 'Blog'])
+  await expect(nav.getByRole('region', { name: 'Overview' }).getByRole('link')).toHaveText([
+    'Dashboard',
+    'Audit log',
+  ])
+  await expect(nav.getByRole('region', { name: 'Administration' }).getByRole('link')).toHaveText([
+    'Accounts',
+  ])
+  const blogLink = nav.getByRole('region', { name: 'Content' }).getByRole('link', { name: 'Blog' })
+  await expect(nav.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('aria-current', 'page')
   await expect(page.getByRole('tab')).toHaveCount(0)
   expect(requests).toEqual([])
 
-  await nav.getByRole('link', { name: 'Users', exact: true }).click()
-  await expect(page).toHaveURL(/\/administration\/identity\/users$/)
-  await expect(page.getByRole('heading', { name: 'User management', exact: true })).toBeVisible()
+  await blogLink.click()
+  await expect(page).toHaveURL(/\/administration\/content\/blog$/)
+
+  await nav.getByRole('link', { name: 'Accounts', exact: true }).click()
+  await expect(page).toHaveURL(/\/administration\/accounts\/users$/)
+  await expect(page.getByRole('heading', { name: 'Account management', exact: true })).toBeVisible()
   await expect(page.getByRole('tab', { name: 'All users', exact: true })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'User directory', exact: true })).toBeVisible()
   await expect(
@@ -543,7 +554,7 @@ test('navigates administration sections and their nested tabs', async ({
       payload: { expected_version: 1, reason_code: 'policy_enforcement' },
     },
   ])
-  await nav.getByRole('link', { name: 'Overview', exact: true }).click()
+  await nav.getByRole('link', { name: 'Dashboard', exact: true }).click()
   await expect(page).toHaveURL(/\/administration\/overview$/)
   await nav.getByRole('link', { name: 'Audit log', exact: true }).click()
   await expect(page).toHaveURL(/\/administration\/audit-log\/events$/)
@@ -621,7 +632,7 @@ test.describe('administration audit details', () => {
     await page.goto('/administration/audit-log')
     await expect(page).toHaveURL(/\/administration\/audit-log\/events$/)
     const nav = page.getByRole('navigation', { name: 'Administration navigation' })
-    await expect(nav.getByRole('link')).toHaveText(['Overview', 'Audit log'])
+    await expect(nav.getByRole('link')).toHaveText(['Dashboard', 'Audit log', 'Blog'])
     await expect(nav.getByRole('link', { name: 'Audit log' })).toHaveAttribute(
       'aria-current',
       'page',

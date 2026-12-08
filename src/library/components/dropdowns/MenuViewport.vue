@@ -1,5 +1,11 @@
 <template>
-  <FlexBox class="dropdown__menu__viewport" direction="column" :padding="2" @mousedown.prevent>
+  <FlexBox
+    class="dropdown__menu__viewport"
+    direction="column"
+    :gap="1"
+    :padding="2"
+    @mousedown.prevent
+  >
     <slot></slot>
   </FlexBox>
 </template>
@@ -73,12 +79,12 @@ $dropdown-menu-tones: (
 
     // STATE
     &.is-active {
-      background-color: color(theme, primary, theme-alpha, 9);
-      color: color(theme, primary, solid-fg);
+      background-color: color(theme, primary, theme-alpha, 4);
+      color: color(theme, primary, theme, 12);
 
       &:focus,
       &:focus-visible {
-        background-color: color(theme, primary, theme-alpha, 10);
+        background-color: color(theme, primary, theme-alpha, 5);
       }
     }
 

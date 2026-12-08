@@ -1,7 +1,9 @@
 import { expect, test } from './fixtures'
 import { userFixture, userManagementSummaryFixture } from '@test/support/api-fixtures'
 
-test('renders User management metrics in four, two, and one columns', async ({ page }) => {
+test('renders the Account summary and distinguishes zero MFA adoption from no eligible accounts', async ({
+  page,
+}) => {
   const now = Math.floor(Date.now() / 1000)
   const exp = now + 3600
   await page.addInitScript(
@@ -62,66 +64,67 @@ test('renders User management metrics in four, two, and one columns', async ({ p
     })
   })
 
-  await page.goto('/administration/identity/users')
+  await page.goto('/administration/accounts/users')
   try {
     await expect.poll(() => summaryRequests).toBe(1)
     expect(directoryRequests).toBe(0)
   } finally {
     releaseSummary()
   }
-  const heading = page.getByRole('heading', { name: 'User management', exact: true })
+  const heading = page.getByRole('heading', { name: 'Account management', exact: true })
   await expect(heading).toBeVisible()
   expect(directoryRequests).toBe(1)
-  const metrics = page.locator('.media-grid').filter({
-    has: page.getByRole('heading', { name: 'Total users', exact: true }),
-  })
+  const metrics = page.locator('.account-metrics')
+  const card = metrics.locator('.account-summary')
+  const mfaProgress = card.getByRole('progressbar', { name: 'MFA adoption' })
 
-  await expect(metrics.locator('h5')).toHaveText([
-    'Total users',
-    'Active sessions',
-    'Account activity',
-    'MFA adoption',
-  ])
-  await expect(metrics.locator('h3')).toHaveText(['1,284', '214', '4,291', '78.4%'])
-  const users = metrics.locator('.stat-card').filter({
-    has: page.getByRole('heading', { name: 'Total users', exact: true }),
-  })
-  const activity = metrics.locator('.stat-card').filter({
-    has: page.getByRole('heading', { name: 'Account activity', exact: true }),
-  })
-  await expect(users.locator('.stat-card__footer--success')).toHaveText('+25 vs. last 30 days')
-  await expect(activity.locator('.stat-card__footer--success')).toHaveText('+473 vs. last 30 days')
-  for (const [width, columns] of [
-    [1600, 4],
-    [900, 2],
-    [390, 1],
+  await expect(card.getByRole('heading', { name: 'Account summary' })).toBeVisible()
+  await expect(card.getByText('Total registered accounts', { exact: true })).toBeVisible()
+  await expect(card.getByText('1,284', { exact: true })).toBeVisible()
+  await expect(card.getByText('Protected accounts', { exact: true })).toBeVisible()
+  await expect(card.getByText('78.4%', { exact: true })).toBeVisible()
+  await expect(mfaProgress).toHaveAttribute('aria-valuenow', '1007')
+  await expect(mfaProgress).toHaveAttribute('aria-valuemax', '1284')
+
+  const populationChart = metrics.getByRole('group', { name: 'Account population' })
+  await expect(populationChart.getByRole('img')).toHaveCount(12)
+  await expect(populationChart.getByRole('img', { name: 'January 2026, 0' })).toHaveCount(1)
+  await expect(populationChart.getByRole('img', { name: 'December 2026, 1,284' })).toHaveCount(1)
+
+  for (const [width, direction] of [
+    [1600, 'row'],
+    [900, 'row'],
+    [390, 'column'],
   ] as const) {
     await page.setViewportSize({ width, height: 1000 })
-    await expect
-      .poll(() =>
-        metrics.evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(' ').length),
-      )
-      .toBe(columns)
+    await expect(metrics).toHaveCSS('flex-direction', direction)
   }
 
   summary = {
-    ...userManagementSummaryFixture,
-    users: { ...userManagementSummaryFixture.users, netLast30Days: -1, netPrior30Days: 0 },
-    activity: { last30Days: 3, prior30Days: 0 },
+    users: {
+      total: 10,
+      population: userManagementSummaryFixture.users.population.map(({ month }) => ({
+        month,
+        total: 10,
+      })),
+    },
+    mfa: { enabledUsers: 0, eligibleUsers: 10 },
   }
   await page.reload()
-
-  await expect(users.locator('.stat-card__footer--danger')).toHaveText('-1 vs. last 30 days')
-  await expect(activity.locator('h3')).toHaveText('3')
-  await expect(activity.locator('.stat-card__footer--success')).toHaveText('+3 vs. last 30 days')
+  await expect(card.getByText('0%', { exact: true })).toBeVisible()
+  await expect(mfaProgress).toHaveAttribute('aria-valuenow', '0')
 
   summary = {
-    ...userManagementSummaryFixture,
-    users: { ...userManagementSummaryFixture.users, netLast30Days: 0, netPrior30Days: 0 },
-    activity: { last30Days: 3, prior30Days: 3 },
+    users: {
+      total: 0,
+      population: userManagementSummaryFixture.users.population.map(({ month }) => ({
+        month,
+        total: 0,
+      })),
+    },
+    mfa: { enabledUsers: 0, eligibleUsers: 0 },
   }
   await page.reload()
-
-  await expect(users.locator('.stat-card__footer--warning')).toHaveText('0 vs. last 30 days')
-  await expect(activity.locator('.stat-card__footer--warning')).toHaveText('0 vs. last 30 days')
+  await expect(card.getByText('—', { exact: true })).toBeVisible()
+  await expect(mfaProgress).toHaveCount(0)
 })

@@ -115,8 +115,7 @@
     "actions": {
       "filter": "Filter activity",
       "viewDetails": "View event details",
-      "export": "Export",
-      "openRow": "Open activity actions"
+      "export": "Export"
     },
     "detail": {
       "title": "Account activity details",

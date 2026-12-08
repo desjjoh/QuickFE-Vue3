@@ -4,9 +4,15 @@
       <FlexBox direction="column" :gap="4">
         <BlockText element="h2">{{ $t('administration.overview.activity.title') }}</BlockText>
 
-        <GridBox v-if="metrics" :gap="2">
-          <ActivityCalendar :metrics="metrics" />
-        </GridBox>
+        <AuditMetricsLayout v-if="metrics">
+          <template #summary>
+            <ActivitySummary :totals="metrics.totals" />
+          </template>
+
+          <template #calendar>
+            <ActivityCalendar :metrics="metrics" />
+          </template>
+        </AuditMetricsLayout>
 
         <TabLayout>
           <template #tabs>
@@ -24,14 +30,15 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import FlexBox from '@/library/components/flex/FlexBox.vue'
-import GridBox from '@/library/components/grid/GridBox.vue'
 import RouterComponent from '@/library/components/routers/RouterComponent.vue'
 import Tab from '@/library/components/tabs/TabRouter.vue'
 import TabLayout from '@/library/components/tabs/TabLayout.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
 import CenteredLayout from '@/shared/layouts/pages/CenteredLayout.vue'
 import { useAdministrationActivityStore } from '../../stores/activity'
+import AuditMetricsLayout from './layouts/AuditMetricsLayout.vue'
 import ActivityCalendar from './widgets/ActivityCalendar.vue'
+import ActivitySummary from './widgets/ActivitySummary.vue'
 
 const { metrics } = storeToRefs(useAdministrationActivityStore())
 </script>

@@ -207,7 +207,7 @@ describe('administration store contract integration', () => {
     expect(store.metricsRead.error).toBe('Unable to load the user summary.')
 
     await store.loadMetrics()
-    expect(store.metrics?.activity).toEqual(userManagementSummaryFixture.activity)
+    expect(store.metrics?.mfa).toEqual(userManagementSummaryFixture.mfa)
     expect(store.metricsRead.error).toBeNull()
     auth.canActivate.mockReturnValue(false)
     request.mockClear()

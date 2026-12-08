@@ -1,9 +1,13 @@
 {
   "navigation": {
     "label": "Navigation de l’administration",
-    "items": {
+    "sections": {
       "overview": "Vue d’ensemble",
-      "users": "Utilisateurs",
+      "content": "Contenu"
+    },
+    "items": {
+      "overview": "Tableau de bord",
+      "users": "Comptes",
       "auditLog": "Journal d’audit"
     }
   },
@@ -142,7 +146,7 @@
   },
   "identity": {
     "layout": {
-      "title": "Gestion des utilisateurs",
+      "title": "Gestion des comptes",
       "tabs": {
         "users": "Tous les utilisateurs"
       }
@@ -151,16 +155,14 @@
       "title": "Annuaire des utilisateurs",
       "description": "Recherchez des comptes et consultez leurs rôles, leur statut et leur historique de connexion.",
       "stats": {
-        "totalUsers": "Nombre total d’utilisateurs",
-        "activeSessions": "Sessions actives",
-        "accountActivity": "Activité des comptes",
+        "summary": "Synthèse des comptes",
+        "accountPopulation": "Nombre de comptes",
+        "totalAccounts": "Nombre total de comptes enregistrés",
         "mfaAdoption": "Adoption de l’AMF",
-        "acrossUsers": "Pour {count} utilisateur | Pour {count} utilisateur | Pour {count} utilisateurs",
-        "vsLast30Days": "vs les 30 derniers jours",
-        "protectedAccounts": "{count} compte protégé | {count} compte protégé | {count} comptes protégés",
+        "protectedAccounts": "Comptes protégés",
+        "unprotectedAccounts": "Comptes non protégés",
         "mostRepresentedCountry": "Pays le plus représenté",
         "primaryAgeGroup": "Tranche d’âge principale",
-        "inLast30Days": "au cours des 30 derniers jours",
         "ofTotalUsers": "du nombre total d’utilisateurs",
         "canada": "Canada"
       },

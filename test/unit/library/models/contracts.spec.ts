@@ -24,33 +24,33 @@ import { PaginationMetaDto } from '@/library/models/pagination'
 
 describe('UserAdministrationMetricsDto', () => {
   const payload = {
-    users: { total: 10, netLast30Days: -1, netPrior30Days: 2 },
-    sessions: { active: 5, usersWithActiveSessions: 4 },
-    activity: { last30Days: 15, prior30Days: 10 },
+    users: {
+      total: 10,
+      population: [
+        { month: '2026-11', total: 0 },
+        { month: '2026-12', total: 10 },
+      ],
+    },
     mfa: { enabledUsers: 8, eligibleUsers: 10 },
   }
 
-  it('maps the grouped counts and calculates the comparisons', () => {
+  it('maps the grouped counts and calculates MFA adoption', () => {
     const metrics = new UserAdministrationMetricsDto(payload)
 
     expect(metrics).toEqual(payload)
     expect(metrics.users).not.toBe(payload.users)
-    expect(metrics.sessions).not.toBe(payload.sessions)
-    expect(metrics.activity).not.toBe(payload.activity)
+    expect(metrics.users.population).not.toBe(payload.users.population)
+    expect(metrics.users.population[0]).not.toBe(payload.users.population[0])
     expect(metrics.mfa).not.toBe(payload.mfa)
-    expect(metrics.getUserChange()).toBe(-3)
-    expect(metrics.getActivityChange()).toBe(5)
     expect(metrics.getMfaAdoption()).toBe(0.8)
   })
 
-  it('compares activity against zero and leaves MFA adoption unavailable without eligible accounts', () => {
+  it('leaves MFA adoption unavailable without eligible accounts', () => {
     const metrics = new UserAdministrationMetricsDto({
       ...payload,
-      activity: { last30Days: 15, prior30Days: 0 },
       mfa: { enabledUsers: 0, eligibleUsers: 0 },
     })
 
-    expect(metrics.getActivityChange()).toBe(15)
     expect(metrics.getMfaAdoption()).toBeNull()
   })
 })

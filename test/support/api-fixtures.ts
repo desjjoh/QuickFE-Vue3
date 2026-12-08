@@ -65,9 +65,13 @@ export const libraryStartupFixture = {
 }
 
 export const userManagementSummaryFixture = {
-  users: { total: 1284, netLast30Days: 42, netPrior30Days: 17 },
-  sessions: { active: 214, usersWithActiveSessions: 187 },
-  activity: { last30Days: 4291, prior30Days: 3818 },
+  users: {
+    total: 1284,
+    population: Array.from({ length: 12 }, (_, index) => ({
+      month: `2026-${String(index + 1).padStart(2, '0')}`,
+      total: index < 2 ? 0 : 1284 - (11 - index) * 68,
+    })),
+  },
   mfa: { enabledUsers: 1007, eligibleUsers: 1284 },
 }
 

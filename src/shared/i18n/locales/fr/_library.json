@@ -6,6 +6,10 @@
     "less": "Moins",
     "more": "Plus"
   },
+  "lineChart": {
+    "empty": "Aucune donnée à afficher.",
+    "point": "{date}, {value}"
+  },
   "table": {
     "selectAll": "Sélectionner toutes les lignes",
     "selectRow": "Sélectionner la ligne {row}",

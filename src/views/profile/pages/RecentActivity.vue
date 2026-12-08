@@ -23,7 +23,7 @@
             </FlexBox>
 
             <FlexBox
-              :direction="rowSubDirection"
+              :direction="rowDirection"
               :justify-content="isTabletUp ? 'flex-end' : 'flex-start'"
               :gap="4"
             >
@@ -156,15 +156,11 @@ const headers = computed<DataTableHeaders>(() => ({
 }))
 
 const rowDirection = computed<'row' | 'column'>(() => {
-  return isDesktop.value ? 'row' : 'column'
+  return isTabletUp.value ? 'row' : 'column'
 })
 
 const rowAlignItems = computed<'stretch' | 'center'>(() => {
   return isDesktop.value ? 'center' : 'stretch'
-})
-
-const rowSubDirection = computed<'row' | 'column'>(() => {
-  return isTabletUp.value ? 'row' : 'column'
 })
 </script>
 

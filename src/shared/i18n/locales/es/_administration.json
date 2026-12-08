@@ -1,9 +1,13 @@
 {
   "navigation": {
     "label": "Navegación de administración",
-    "items": {
+    "sections": {
       "overview": "Resumen",
-      "users": "Usuarios",
+      "content": "Contenido"
+    },
+    "items": {
+      "overview": "Panel",
+      "users": "Cuentas",
       "auditLog": "Registro de auditoría"
     }
   },
@@ -142,7 +146,7 @@
   },
   "identity": {
     "layout": {
-      "title": "Gestión de usuarios",
+      "title": "Gestión de cuentas",
       "tabs": {
         "users": "Todos los usuarios"
       }
@@ -151,16 +155,14 @@
       "title": "Directorio de usuarios",
       "description": "Busca cuentas y consulta sus roles, su estado y su historial de inicio de sesión.",
       "stats": {
-        "totalUsers": "Total de usuarios",
-        "activeSessions": "Sesiones activas",
-        "accountActivity": "Actividad de las cuentas",
+        "summary": "Resumen de cuentas",
+        "accountPopulation": "Número de cuentas",
+        "totalAccounts": "Total de cuentas registradas",
         "mfaAdoption": "Adopción de MFA",
-        "acrossUsers": "Para {count} usuario | Entre {count} usuarios",
-        "vsLast30Days": "vs. los últimos 30 días",
-        "protectedAccounts": "{count} cuenta protegida | {count} cuentas protegidas",
+        "protectedAccounts": "Cuentas protegidas",
+        "unprotectedAccounts": "Cuentas sin protección",
         "mostRepresentedCountry": "País más representado",
         "primaryAgeGroup": "Grupo de edad principal",
-        "inLast30Days": "en los últimos 30 días",
         "ofTotalUsers": "del total de usuarios",
         "canada": "Canadá"
       },

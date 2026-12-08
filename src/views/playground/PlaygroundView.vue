@@ -127,6 +127,13 @@
         </template>
       </PlaygroundSection>
 
+      <!-- LINE CHART -->
+      <PlaygroundSection :title="$t('playground.header.sections.lineChart')">
+        <template #body>
+          <LineChartPlayground />
+        </template>
+      </PlaygroundSection>
+
       <!-- LINKS -->
       <PlaygroundSection :title="$t('playground.header.sections.link')">
         <template #body>
@@ -248,6 +255,7 @@ import BadgePlayground from './widgets/BadgePlayground.vue'
 import BlockquotePlayground from './widgets/BlockquotePlayground.vue'
 import AvatarPlayground from './widgets/AvatarPlayground.vue'
 import CalendarHeatmapPlayground from './widgets/CalendarHeatmapPlayground.vue'
+import LineChartPlayground from './widgets/LineChartPlayground.vue'
 import CalloutPlayground from './widgets/CalloutPlayground.vue'
 import IconButtonPlayground from './widgets/IconButtonPlayground.vue'
 import CardPlayground from './widgets/CardPlayground.vue'

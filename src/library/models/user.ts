@@ -472,19 +472,15 @@ export class UserAdministrationSummaryPageDto extends PaginatedDto<
   }
 }
 
+export interface AccountPopulationMonth {
+  readonly month: string
+  readonly total: number
+}
+
 export interface UserAdministrationMetrics {
   users: {
     total: number
-    netLast30Days: number
-    netPrior30Days: number
-  }
-  sessions: {
-    active: number
-    usersWithActiveSessions: number
-  }
-  activity: {
-    last30Days: number
-    prior30Days: number
+    population: readonly AccountPopulationMonth[]
   }
   mfa: {
     enabledUsers: number
@@ -494,36 +490,17 @@ export interface UserAdministrationMetrics {
 
 export class UserAdministrationMetricsDto implements UserAdministrationMetrics {
   public readonly users: Readonly<UserAdministrationMetrics['users']>
-  public readonly sessions: Readonly<UserAdministrationMetrics['sessions']>
-  public readonly activity: Readonly<UserAdministrationMetrics['activity']>
   public readonly mfa: Readonly<UserAdministrationMetrics['mfa']>
 
   public constructor(payload: UserAdministrationMetrics) {
     this.users = {
       total: payload.users.total,
-      netLast30Days: payload.users.netLast30Days,
-      netPrior30Days: payload.users.netPrior30Days,
-    }
-    this.sessions = {
-      active: payload.sessions.active,
-      usersWithActiveSessions: payload.sessions.usersWithActiveSessions,
-    }
-    this.activity = {
-      last30Days: payload.activity.last30Days,
-      prior30Days: payload.activity.prior30Days,
+      population: (payload.users.population ?? []).map(({ month, total }) => ({ month, total })),
     }
     this.mfa = {
       enabledUsers: payload.mfa.enabledUsers,
       eligibleUsers: payload.mfa.eligibleUsers,
     }
-  }
-
-  public getUserChange(): number {
-    return this.users.netLast30Days - this.users.netPrior30Days
-  }
-
-  public getActivityChange(): number {
-    return this.activity.last30Days - this.activity.prior30Days
   }
 
   public getMfaAdoption(): number | null {

@@ -4,7 +4,7 @@ import { defineComponent, reactive } from 'vue'
 import { createTestRouter, mountLibrary } from '@test/support/mount'
 import { deferred } from '@test/support/async'
 import { userFixture } from '@test/support/api-fixtures'
-import { UserAdministrationPermissions, type PermissionKey } from '@/config/permissions'
+import { RoleKey, UserAdministrationPermissions, type PermissionKey } from '@/config/permissions'
 import { UserAdministrationSummaryDto } from '@/library/models/user'
 import { useModalStore } from '@/shared/stores/modal'
 import { useUserManagement } from '@/views/administration/hooks/useUserManagement'
@@ -114,6 +114,7 @@ describe('user management actions', () => {
   it('blocks detail and deletion without their permissions or an authenticated session', async () => {
     const { management, modal } = await setup()
     mocks.auth.canActivate.mockReturnValue(false)
+    expect(management.canRemoveUser(target)).toBe(false)
     management.openUserDetail(target.id)
     management.deleteUser(target)
     expect(modal.isOpen).toBe(false)
@@ -175,7 +176,29 @@ describe('user management actions', () => {
     },
   )
 
-  it('purges the current session after self-deletion', async () => {
+  it('blocks removal of System Administrator accounts, including self-removal', async () => {
+    const { management, modal } = await setup()
+    const protectedUser = new UserAdministrationSummaryDto({
+      ...userFixture,
+      version: 9,
+      roles: [
+        ...userFixture.roles,
+        { key: RoleKey.SYSTEM_ADMINISTRATOR, label: 'System Administrator' },
+      ],
+    })
+
+    expect(management.canRemoveUser(target)).toBe(true)
+    expect(management.canRemoveUser(protectedUser)).toBe(false)
+    management.deleteUser(protectedUser)
+
+    reactive(mocks.auth).user.id = protectedUser.id
+    expect(management.canRemoveUser(protectedUser)).toBe(false)
+    management.deleteUser(protectedUser)
+    expect(modal.isOpen).toBe(false)
+    expect(mocks.deleteUser).not.toHaveBeenCalled()
+  })
+
+  it('purges the current session after a permitted self-deletion', async () => {
     const { confirmDeletion } = await setup()
     mocks.auth.user.id = target.id
     await confirmDeletion().submit()

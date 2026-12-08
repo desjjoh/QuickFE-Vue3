@@ -34,7 +34,7 @@ const route: RouteRecordRaw = {
     {
       path: 'overview',
       name: 'administration-overview',
-      component: () => import('@/views/administration/pages/overview/OverviewDashboard.vue'),
+      component: () => import('@/views/administration/pages/dashboard/OverviewDashboard.vue'),
     },
     {
       path: 'audit-log',
@@ -75,12 +75,8 @@ const route: RouteRecordRaw = {
       ],
     },
     {
-      path: 'overview/activity',
-      redirect: { name: 'administration-activity' },
-    },
-    {
-      path: 'identity',
-      name: 'administration-identity',
+      path: 'accounts',
+      name: 'administration-accounts',
       redirect: { name: 'administration-user-management' },
       component: () => import('@/views/administration/pages/users/AdministrationUsers.vue'),
       meta: {
@@ -114,6 +110,12 @@ const route: RouteRecordRaw = {
           },
         },
       ],
+    },
+    {
+      path: 'content/blog',
+      name: 'administration-blog',
+      component: () => import('@/views/administration/pages/blog/AdministrationBlog.vue'),
+      meta: { pageTitle: 'app.routes.blog' },
     },
   ],
 }

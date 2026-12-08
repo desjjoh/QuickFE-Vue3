@@ -255,7 +255,7 @@ describe('router-owned data lifecycle', () => {
     expect(parent.loader.clear).toHaveBeenCalledOnce()
   })
 
-  it('populates User management metrics before the directory loader starts', async () => {
+  it('populates Account management metrics before the directory loader starts', async () => {
     const { data } = setup()
     router.addRoute({ ...administrationRoute, path: '/administration' })
     const store = useAdministrationUsersStore()
@@ -280,7 +280,7 @@ describe('router-owned data lifecycle', () => {
     instance.defaults.adapter = summaryRequest
 
     try {
-      const entering = router.push('/administration/identity/users')
+      const entering = router.push('/administration/accounts/users')
       await vi.waitFor(() => expect(summaryRequest).toHaveBeenCalledOnce())
       expect(summaryRequest).toHaveBeenCalledWith(
         expect.objectContaining({ method: 'get', url: 'administration/metrics/users' }),
@@ -293,14 +293,14 @@ describe('router-owned data lifecycle', () => {
 
       const metrics = store.metrics
       store.clear()
-      await router.push('/administration/identity/users?page=2')
+      await router.push('/administration/accounts/users?page=2')
       expect(summaryRequest).toHaveBeenCalledOnce()
       expect(store.metrics).toBe(metrics)
 
       await router.push('/outside')
       expect(store.metrics).toBeNull()
 
-      await router.push('/administration/identity/users')
+      await router.push('/administration/accounts/users')
       expect(summaryRequest).toHaveBeenCalledTimes(2)
       expect(loadUsers).toHaveBeenCalledTimes(2)
       expect(store.metrics).toBeInstanceOf(UserAdministrationMetricsDto)

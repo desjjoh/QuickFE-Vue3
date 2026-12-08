@@ -1,9 +1,13 @@
 {
   "navigation": {
     "label": "Administration navigation",
-    "items": {
+    "sections": {
       "overview": "Overview",
-      "users": "Users",
+      "content": "Content"
+    },
+    "items": {
+      "overview": "Dashboard",
+      "users": "Accounts",
       "auditLog": "Audit log"
     }
   },
@@ -142,7 +146,7 @@
   },
   "identity": {
     "layout": {
-      "title": "User management",
+      "title": "Account management",
       "tabs": {
         "users": "All users"
       }
@@ -151,16 +155,14 @@
       "title": "User directory",
       "description": "Find accounts and review roles, status and sign-in history.",
       "stats": {
-        "totalUsers": "Total users",
-        "activeSessions": "Active sessions",
-        "accountActivity": "Account activity",
+        "summary": "Account summary",
+        "accountPopulation": "Account population",
+        "totalAccounts": "Total registered accounts",
         "mfaAdoption": "MFA adoption",
-        "acrossUsers": "Across {count} user | Across {count} users",
-        "vsLast30Days": "vs. last 30 days",
-        "protectedAccounts": "{count} protected account | {count} protected accounts",
+        "protectedAccounts": "Protected accounts",
+        "unprotectedAccounts": "Unprotected accounts",
         "mostRepresentedCountry": "Most represented country",
         "primaryAgeGroup": "Primary age group",
-        "inLast30Days": "in the last 30 days",
         "ofTotalUsers": "of total users",
         "canada": "Canada"
       },

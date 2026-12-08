@@ -26,6 +26,7 @@
                 :gap="4"
               >
                 <IconButton
+                  disabled
                   variant="surface"
                   :icon="ListFilter"
                   :label="t('accessibility.filter')"
@@ -105,7 +106,9 @@
                     @click="openUserDetail(row.id)"
                   />
 
-                  <DropdownMenu>
+                  <IconButton :icon="Ban" tone="danger" variant="surface" />
+
+                  <DropdownMenu content-align="end">
                     <template #trigger="{ toggle, triggerAttrs }">
                       <IconButton
                         :icon="EllipsisVertical"
@@ -120,7 +123,7 @@
                       <MenuViewport>
                         <MenuButton
                           tone="danger"
-                          :disabled="!canDeleteUsers"
+                          :disabled="!canRemoveUser(row)"
                           @click="deleteUser(row)"
                         >
                           <InlineText>
@@ -151,7 +154,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { EllipsisVertical, Eye, ListFilter, Trash2 } from '@lucide/vue'
+import { EllipsisVertical, Ban, Eye, ListFilter, Trash2 } from '@lucide/vue'
 
 import { useViewport } from '@/shared/hooks/useViewport'
 
@@ -186,7 +189,7 @@ const {
   updateQuery,
   toggleSort,
   canReadUsers,
-  canDeleteUsers,
+  canRemoveUser,
   openUserDetail,
   deleteUser,
 } = useUserManagement()

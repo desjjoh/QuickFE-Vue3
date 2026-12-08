@@ -3,6 +3,7 @@
     class="profile-header-layout"
     :class="{
       'is-mobile': isMobile,
+      'is-tablet': isTablet,
       'has-avatar': showStart,
       'has-details': hasValue,
       'has-actions': hasEnd,
@@ -30,7 +31,7 @@ import { computed, useSlots, type ComputedRef } from 'vue'
 import { useViewport } from '@/shared/hooks/useViewport'
 
 const slots = useSlots()
-const { isMobile } = useViewport()
+const { isMobile, isTablet } = useViewport()
 
 const hasStart: ComputedRef<boolean> = computed<boolean>(() => !!slots.start)
 const hasValue: ComputedRef<boolean> = computed<boolean>(() => !!slots.value)
@@ -130,6 +131,15 @@ const showStart: ComputedRef<boolean> = computed<boolean>(() => {
 
 .profile-header-layout.has-actions:not(.has-details) {
   grid-template-columns: minmax(0, 1fr) max-content;
+}
+
+.profile-header-layout.is-tablet.has-actions {
+  grid-template-columns: minmax(0, 1fr);
+
+  .profile-header-layout__actions {
+    grid-column: 1;
+    justify-self: end;
+  }
 }
 
 .profile-header-layout__actions :deep(button),

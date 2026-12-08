@@ -1,6 +1,6 @@
 import { computed, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
-import { UserAdministrationPermissions } from '@/config/permissions'
+import { RoleKey, UserAdministrationPermissions } from '@/config/permissions'
 import type { UserAdministrationAction, UserAdministrationSummaryDto } from '@/library/models/user'
 import { useLocalHostAPI } from '@/shared/api/useLocalhostAPI'
 import PermanentlyDelete from '@/shared/forms/PermanentlyDelete.vue'
@@ -81,13 +81,19 @@ export function useUserManagement() {
     if (activeQuery.page > lastPage) await updateQuery({ page: lastPage })
   }
 
+  function canRemoveUser(user: UserAdministrationSummaryDto): boolean {
+    return (
+      canDeleteUsers.value && !user.roles.some(({ key }) => key === RoleKey.SYSTEM_ADMINISTRATOR)
+    )
+  }
+
   function deleteUser(user: UserAdministrationSummaryDto): void {
-    if (!canDeleteUsers.value) return
+    if (!canRemoveUser(user)) return
 
     const session = createSessionScope(auth)
     const key = crypto.randomUUID()
     const isOpen = () => modal.isOpen && modal.getOptions.key === key
-    const canSubmit = () => isOpen() && canDeleteUsers.value && session.isCurrent()
+    const canSubmit = () => isOpen() && canRemoveUser(user) && session.isCurrent()
     const { id, version } = user
     const payload: UserAdministrationAction = {
       expected_version: version,
@@ -139,7 +145,7 @@ export function useUserManagement() {
     updateQuery,
     toggleSort,
     canReadUsers,
-    canDeleteUsers,
+    canRemoveUser,
     openUserDetail,
     deleteUser,
   }
