@@ -60,7 +60,7 @@ import IconButton from '@/library/components/buttons/IconButton.vue'
 import CardListSection from '@/library/components/card/CardListSection.vue'
 import FlexBox from '@/library/components/flex/FlexBox.vue'
 import InlineText from '@/library/components/text/InlineText.vue'
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 
 export type DataTableFilter<Key extends string> = {
   key: Key

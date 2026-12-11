@@ -1,4 +1,4 @@
-import type { User } from '@/library/models/user'
+import type { User } from '@/api/models/user'
 
 const base = {
   id: 'abcdefghijklmnop',
@@ -56,7 +56,7 @@ export const userFixture: User = {
   status: { ...base, key: 'active', label: 'Active', description: null },
 }
 
-import type { AuditAdministrationMetrics, AuditRecord } from '@/library/models/audit'
+import type { AuditAdministrationMetrics, AuditRecord } from '@/api/models/audit'
 
 export const libraryStartupFixture = {
   countries: [userFixture.profile.region.country],

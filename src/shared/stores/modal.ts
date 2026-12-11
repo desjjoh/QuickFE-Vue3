@@ -1,7 +1,8 @@
 import { type Component, markRaw } from 'vue'
 import { defineStore, type Store, type StoreDefinition } from 'pinia'
+import type { ModalSize } from '@/library/components/dialog'
 
-export type ModalSize = 'sm' | 'md' | 'lg' | 'xl'
+export type { ModalSize } from '@/library/components/dialog'
 type ModalStatus = 'closed' | 'open' | 'closing'
 
 export interface ModalOptions {

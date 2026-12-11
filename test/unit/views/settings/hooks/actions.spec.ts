@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { computed } from 'vue'
-import { UserDto, SessionDto } from '@/library/models/user'
+import { UserDto, SessionDto } from '@/api/models/user'
 import { userFixture } from '@test/support/api-fixtures'
 import { deferred } from '@test/support/async'
 import { flushPromises } from '@vue/test-utils'
@@ -41,7 +41,7 @@ const mocks = vi.hoisted(() => ({
   },
   sessions: { revoke: vi.fn(), revokeAll: vi.fn() },
 }))
-vi.mock('@/shared/api/useLocalhostAPI', () => ({
+vi.mock('@/api/useLocalhostAPI', () => ({
   useLocalHostAPI: () => ({ account: { profile: mocks.profile, sessions: mocks.sessions } }),
 }))
 vi.mock('@/shared/stores/auth', () => ({ useAuthStore: () => mocks.auth }))

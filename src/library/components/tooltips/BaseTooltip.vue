@@ -25,7 +25,7 @@
 <script setup lang="ts">
 import { arrow, shift } from '@floating-ui/vue'
 import { computed, type ComputedRef, onBeforeUnmount, type Ref, ref, useId, watch } from 'vue'
-import { useFloatingOverlay } from '@/shared/hooks/useFloatingOverlay'
+import { useFloatingOverlay } from '@/library/hooks/useFloatingOverlay'
 
 // TYPES
 type Side = 'top' | 'bottom' | 'left' | 'right'

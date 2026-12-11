@@ -1,13 +1,13 @@
 import { defineStore } from 'pinia'
 
-import type { PaginationMeta } from '@/library/models/pagination'
+import type { PaginationMeta } from '@/api/models/pagination'
 import type {
   UserAdministrationDto,
   UserAdministrationMetricsDto,
   UserAdministrationSummaryDto,
   AdministrationUsersQuery,
-} from '@/library/models/user'
-import { useLocalHostAPI } from '@/shared/api/useLocalhostAPI'
+} from '@/api/models/user'
+import { useLocalHostAPI } from '@/api/useLocalhostAPI'
 import { clearDetailRead, loadDetailRead, type DetailReadError } from '@/shared/helpers/detail-read'
 import { loadAuthorizedRead } from '@/shared/helpers/load-authorized-read'
 import { UserAdministrationPermissions } from '@/config/permissions'

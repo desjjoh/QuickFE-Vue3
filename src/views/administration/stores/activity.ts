@@ -7,10 +7,10 @@ import type {
   AuditActorType,
   AuditSort,
   AuditSummaryDto,
-} from '@/library/models/audit'
-import type { PaginationMeta } from '@/library/models/pagination'
-import type { AdministrationAuditQuery } from '@/shared/api/routes/useAdministrationRoutes'
-import { useLocalHostAPI } from '@/shared/api/useLocalhostAPI'
+} from '@/api/models/audit'
+import type { PaginationMeta } from '@/api/models/pagination'
+import type { AdministrationAuditQuery } from '@/api/routes/useAdministrationRoutes'
+import { useLocalHostAPI } from '@/api/useLocalhostAPI'
 import { loadAuthorizedRead } from '@/shared/helpers/load-authorized-read'
 import type { PaginatedQuery } from '@/shared/hooks/usePaginatedQuery'
 import {

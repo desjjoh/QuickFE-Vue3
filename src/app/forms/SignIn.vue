@@ -90,8 +90,8 @@ import TextField from '@/library/components/inputs/TextField.vue'
 import BaseButton from '@/library/components/buttons/BaseButton.vue'
 import LinkButton from '@/library/components/buttons/LinkButton.vue'
 
-import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
-import FormField from '@/shared/layouts/forms/FormField.vue'
+import FormLayout from '@/shared/forms/layouts/FormLayout.vue'
+import FormField from '@/shared/forms/layouts/FormField.vue'
 
 import { validationSchema, type FormValues, type proptype } from '../types/sign-in'
 import FormLabel from '@/library/components/text/FormLabel.vue'

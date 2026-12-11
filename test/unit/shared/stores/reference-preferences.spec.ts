@@ -1,20 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
-import {
-  CountryDto,
-  GenderDto,
-  TimezoneDto,
-  type LibraryStartupDto,
-} from '@/library/models/reference'
+import { CountryDto, GenderDto, TimezoneDto, type LibraryStartupDto } from '@/api/models/reference'
 import { buildUser } from '@test/support/fixtures'
 import { useLibraryStore } from '@/shared/stores/library'
 import { useThemeStore } from '@/shared/stores/theme'
-import { useLocaleStore } from '@/shared/stores/locale'
-import { i18n } from '@/shared/i18n'
+import { useLocaleStore } from '@/i18n/locale'
+import { i18n } from '@/i18n'
 import { deferred } from '@test/support/async'
 
 const routes = vi.hoisted(() => ({ getStartup: vi.fn() }))
-vi.mock('@/shared/api/routes/usePublicRoutes', () => ({
+vi.mock('@/api/routes/usePublicRoutes', () => ({
   usePublicRoutes: () => ({ library: routes }),
 }))
 const emptyStartup = { countries: [], genders: [], timezones: [] }

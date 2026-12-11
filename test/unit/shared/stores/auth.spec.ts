@@ -3,13 +3,13 @@ import { createPinia } from 'pinia'
 import { AxiosError } from 'axios'
 import { flushPromises } from '@vue/test-utils'
 import { useAuthStore } from '@/shared/stores/auth'
-import { JwtResponseDto, CsrfTokenDto } from '@/library/models/token'
+import { JwtResponseDto, CsrfTokenDto } from '@/api/models/token'
 import { buildUser } from '@test/support/fixtures'
 import { deferred, useTestClock } from '@test/support/async'
 import { AuditPermissions, RoleKey, SystemPermissions } from '@/config/permissions'
 
 const mocks = vi.hoisted(() => ({ csrf: vi.fn(), refresh: vi.fn() }))
-vi.mock('@/shared/api/useLocalhostAPI', () => ({
+vi.mock('@/api/useLocalhostAPI', () => ({
   useLocalHostAPI: () => ({
     security: { csrfToken: mocks.csrf },
     authentication: { verifyToken: mocks.refresh },

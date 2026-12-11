@@ -96,7 +96,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useAuthStore, type AuthStore } from '@/shared/stores/auth.ts'
-import type { SessionDto, UserDto } from '@/library/models/user.ts'
+import type { SessionDto, UserDto } from '@/api/models/user.ts'
 import { formatLocalizedDateTime } from '@/shared/helpers/date.ts'
 
 import BaseButton from '@/library/components/buttons/BaseButton.vue'

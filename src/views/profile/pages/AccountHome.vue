@@ -48,7 +48,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import type { UserDto } from '@/library/models/user'
+import type { UserDto } from '@/api/models/user'
 
 import { useAuthStore, type AuthStore } from '@/shared/stores/auth'
 

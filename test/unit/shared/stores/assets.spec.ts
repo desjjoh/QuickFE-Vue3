@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { useAssetsStore } from '@/shared/stores/assets'
-import { LOCALES } from '@/shared/i18n'
+import { LOCALES } from '@/i18n'
 
 describe('startup asset warming', () => {
   const load = vi.fn().mockResolvedValue([])

@@ -1,7 +1,7 @@
 import type { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from 'axios'
 import { isAxiosError } from 'axios'
 
-import { instance } from '@/shared/api/useLocalhostAPI'
+import { instance } from '@/api/useLocalhostAPI'
 import { useAuthStore, type AuthStore } from '@/shared/stores/auth'
 import { SessionChangedError } from '@/shared/helpers/session-scope'
 

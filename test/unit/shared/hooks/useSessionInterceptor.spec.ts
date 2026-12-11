@@ -12,8 +12,8 @@ const auth = vi.hoisted(() => ({
 }))
 vi.mock('@/shared/stores/auth', () => ({ useAuthStore: () => auth }))
 
-import { instance } from '@/shared/api/useLocalhostAPI'
-import { AxiosService } from '@/shared/helpers/request'
+import { instance } from '@/api/useLocalhostAPI'
+import { AxiosService } from '@/api/request'
 import { useSessionInterceptor } from '@/shared/hooks/useSessionInterceptor'
 import { SessionChangedError } from '@/shared/helpers/session-scope'
 import { deferred } from '@test/support/async'

@@ -180,10 +180,10 @@ import { computed, ref, useId, type ComputedRef, type Ref } from 'vue'
 import { validationSchema, type FormValues, type proptype } from '../types/update-profile'
 
 import { useLibraryStore, type LibraryStore } from '@/shared/stores/library.ts'
-import type { GenderDto } from '@/library/models/reference.ts'
+import type { GenderDto } from '@/api/models/reference.ts'
 
 import { useReferenceTranslations } from '@/shared/hooks/useReferenceTranslations.ts'
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 import { useFormUtil } from '@/shared/hooks/useForm'
 import { useErrorMessage } from '@/shared/hooks/useErrorMessage.ts'
 
@@ -192,12 +192,12 @@ import TextField from '@/library/components/inputs/TextField.vue'
 import BaseButton from '@/library/components/buttons/BaseButton.vue'
 import FormLabel from '@/library/components/text/FormLabel.vue'
 import DateInput from '@/library/components/inputs/DateInput.vue'
-import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
-import FormField from '@/shared/layouts/forms/FormField.vue'
+import FormLayout from '@/shared/forms/layouts/FormLayout.vue'
+import FormField from '@/shared/forms/layouts/FormField.vue'
 import GridBox from '@/library/components/grid/GridBox.vue'
 import GridCell from '@/library/components/grid/GridCell.vue'
 import SelectInput from '@/library/components/inputs/SelectInput.vue'
-import FormSection from '@/shared/layouts/forms/FormSection.vue'
+import FormSection from '@/shared/forms/layouts/FormSection.vue'
 import TextArea from '@/library/components/inputs/TextArea.vue'
 
 const { genderLabel } = useReferenceTranslations()

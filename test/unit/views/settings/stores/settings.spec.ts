@@ -5,7 +5,7 @@ import { deferred } from '@test/support/async'
 import { mountLibrary } from '@test/support/mount'
 import SessionsView from '@/views/settings/pages/SessionsView.vue'
 import { useSettingsStore } from '@/views/settings/stores/settings'
-import type { SessionDto } from '@/library/models/user'
+import type { SessionDto } from '@/api/models/user'
 
 const mocks = vi.hoisted(() => ({
   list: vi.fn(),
@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => ({
     getValidCsrfToken: vi.fn(),
   },
 }))
-vi.mock('@/shared/api/useLocalhostAPI', () => ({
+vi.mock('@/api/useLocalhostAPI', () => ({
   useLocalHostAPI: () => ({ account: { sessions: { list: mocks.list } } }),
 }))
 vi.mock('@/shared/stores/auth', () => ({ useAuthStore: () => mocks.auth }))

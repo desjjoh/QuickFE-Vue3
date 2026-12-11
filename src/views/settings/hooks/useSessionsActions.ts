@@ -1,7 +1,7 @@
 import { computed, ref, type ComputedRef, type Ref } from 'vue'
 
-import { useLocalHostAPI, type LocalHostAPI } from '@/shared/api/useLocalhostAPI.ts'
-import { SessionDto, type UserDto } from '@/library/models/user.ts'
+import { useLocalHostAPI, type LocalHostAPI } from '@/api/useLocalhostAPI.ts'
+import { SessionDto, type UserDto } from '@/api/models/user.ts'
 import { type ModalStore, useModalStore } from '@/shared/stores/modal.ts'
 import { useAuthStore, type AuthStore } from '@/shared/stores/auth.ts'
 import { useToastStore, type ToastStore } from '@/shared/stores/toasts.ts'

@@ -1,6 +1,6 @@
 import { shallowRef } from 'vue'
 import { defineStore } from 'pinia'
-import { LOCALES } from '@/shared/i18n'
+import { LOCALES } from '@/i18n'
 
 const fonts = [
   '400 16px "Nunito Sans"',

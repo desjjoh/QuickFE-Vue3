@@ -16,15 +16,15 @@
 import FlexBox from '@/library/components/flex/FlexBox.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
 
-import { type iRoute } from '../../config/navigation'
+import { type NavigationItem } from '@/config/navigation'
 
 import { computed } from 'vue'
 import { useAuthStore } from '@/shared/stores/auth'
 
-const props = defineProps<{ routes: iRoute[] }>()
+const props = defineProps<{ routes: NavigationItem[] }>()
 const authStore = useAuthStore()
 
-const visibleRoutes = computed<iRoute[]>(() =>
+const visibleRoutes = computed<NavigationItem[]>(() =>
   props.routes.filter(
     (route) =>
       (!route.roles?.length || authStore.hasRequiredRole(route.roles)) &&

@@ -16,7 +16,7 @@ import { computed } from 'vue'
 import BaseCard from '@/library/components/card/BaseCard.vue'
 import CardBody from '@/library/components/card/CardBody.vue'
 import LineChart from '@/library/components/charts/LineChart.vue'
-import type { AccountPopulationMonth } from '@/library/models/user'
+import type { AccountPopulationMonth } from '@/api/models/user'
 
 const { population } = defineProps<{ population: readonly AccountPopulationMonth[] }>()
 

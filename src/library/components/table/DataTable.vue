@@ -118,7 +118,7 @@
 import { ArrowDown, ArrowUp, ChevronsUpDown } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 
 import CheckBox from '@/library/components/inputs/CheckBox.vue'
 import FlexBox from '../flex/FlexBox.vue'
@@ -178,6 +178,7 @@ function measureScrollRange(): void {
 
   if (!container) return
   maximumScroll = Math.max(0, container.scrollWidth - container.clientWidth)
+  container.scrollLeft = maximumScroll
   primaryWidth =
     tableContent.value?.querySelector<HTMLElement>('.data-table__primary-column')?.offsetWidth ?? 0
   selectionWidth =

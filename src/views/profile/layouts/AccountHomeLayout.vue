@@ -36,7 +36,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 
 import GridBox from '@/library/components/grid/GridBox.vue'
 import GridCell from '@/library/components/grid/GridCell.vue'

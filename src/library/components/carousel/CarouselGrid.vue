@@ -53,7 +53,7 @@
 import { computed, ref, watch } from 'vue'
 import { ChevronLeft, ChevronRight } from '@lucide/vue'
 
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 
 import MediaGrid from '../grid/MediaGrid.vue'
 

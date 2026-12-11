@@ -112,6 +112,12 @@ const route: RouteRecordRaw = {
       ],
     },
     {
+      path: 'settings',
+      name: 'administration-settings',
+      component: () => import('@/views/administration/pages/settings/AdministrationSettings.vue'),
+      meta: { pageTitle: 'app.routes.settings' },
+    },
+    {
       path: 'content/blog',
       name: 'administration-blog',
       component: () => import('@/views/administration/pages/blog/AdministrationBlog.vue'),

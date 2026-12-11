@@ -1,7 +1,7 @@
 import { ref, toRef, watch } from 'vue'
 import { deepEqual } from '@/shared/helpers/object'
 
-import { useDebounceFn } from './useDebounce'
+import { useDebounceFn } from '@/library/hooks/useDebounce'
 
 export type UseSearchFilterProps = {
   value?: string

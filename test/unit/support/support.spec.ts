@@ -4,7 +4,7 @@ import { buildAudit, buildUser } from '@test/support/fixtures'
 import { deferred, useTestClock } from '@test/support/async'
 import { mountHook, createTestRouter } from '@test/support/mount'
 import { mockAnimationFrames, setTestViewport } from '@test/support/browser'
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 
 describe('shared test support', () => {
   it('creates independent nested contracts without mutating fixture defaults or overrides', () => {

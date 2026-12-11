@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { ref } from 'vue'
 import { mountHook } from '@test/support/mount'
 import { buildUser } from '@test/support/fixtures'
-import { CountryDto } from '@/library/models/reference'
+import { CountryDto } from '@/api/models/reference'
 import {
   buildPhoneValue,
   findCountryByE164,

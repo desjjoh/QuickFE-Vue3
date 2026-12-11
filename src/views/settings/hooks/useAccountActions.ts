@@ -1,11 +1,11 @@
-import type { JwtResponseDto } from '@/library/models/token'
-import type { MfaChallengeResponse } from '@/library/models/mfa'
+import type { JwtResponseDto } from '@/api/models/token'
+import type { MfaChallengeResponse } from '@/api/models/mfa'
 import type {
   EmailOtpChallenge as EmailOtpChallengeModel,
   VerifyEmailOtpInput,
-} from '@/library/models/email-otp'
+} from '@/api/models/email-otp'
 
-import { useLocalHostAPI, type LocalHostAPI } from '@/shared/api/useLocalhostAPI'
+import { useLocalHostAPI, type LocalHostAPI } from '@/api/useLocalhostAPI'
 import { useAuthStore, type AuthStore } from '@/shared/stores/auth'
 import { useToastStore, type ToastStore } from '@/shared/stores/toasts'
 import { type ModalStore, useModalStore } from '@/shared/stores/modal'
@@ -13,7 +13,7 @@ import { createSessionScope, type SessionScope } from '@/shared/helpers/session-
 import { useModalSubmit } from '@/shared/hooks/useModalSubmit.ts'
 import EmailOtpChallenge from '@/shared/forms/EmailOtpChallenge.vue'
 import PasswordVerification from '@/shared/forms/PasswordVerification.vue'
-import type { FormValues as VerifyPasswordPayload } from '@/shared/types/password-verification'
+import type { FormValues as VerifyPasswordPayload } from '@/shared/forms/types/password-verification'
 
 import type { ChangePasswordPayload } from '../types/change-password'
 import type { ChangeEmailPayload } from '../types/change-email'

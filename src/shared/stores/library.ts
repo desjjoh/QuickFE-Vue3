@@ -1,5 +1,5 @@
-import { usePublicRoutes } from '@/shared/api/routes/usePublicRoutes'
-import type { CountryDto, GenderDto, TimezoneDto } from '@/library/models/reference'
+import { usePublicRoutes } from '@/api/routes/usePublicRoutes'
+import type { CountryDto, GenderDto, TimezoneDto } from '@/api/models/reference'
 
 import { defineStore, type Store, type StoreDefinition } from 'pinia'
 

@@ -13,7 +13,7 @@ export const criticalModules = {
   ],
   authorization: ['src/config/permissions.ts', 'src/shared/helpers/route-access.ts'],
   requests: [
-    'src/shared/helpers/request.ts',
+    'src/api/request.ts',
     'src/shared/helpers/idempotency.ts',
     'src/shared/helpers/api-queries.ts',
     'src/shared/hooks/usePaginatedQuery.ts',

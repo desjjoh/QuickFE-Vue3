@@ -1,5 +1,5 @@
 import { computed, ref, watch, type Ref } from 'vue'
-import type { CountryDto } from '@/library/models/reference'
+import type { CountryDto } from '@/api/models/reference'
 import {
   buildPhoneValue,
   extractPhoneDigits,

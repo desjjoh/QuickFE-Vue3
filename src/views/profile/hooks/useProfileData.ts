@@ -2,7 +2,7 @@ import { computed, type ComputedRef, type Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { formatLocalizedDateTime } from '@/shared/helpers/date.ts'
-import type { UserDto } from '@/library/models/user'
+import type { UserDto } from '@/api/models/user'
 import { usePersonalDetails } from '@/shared/hooks/usePersonalDetails'
 
 export type ProfileDataItem = {

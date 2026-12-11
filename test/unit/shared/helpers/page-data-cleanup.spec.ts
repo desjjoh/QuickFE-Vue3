@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
     getValidCsrfToken: vi.fn(),
   },
 }))
-vi.mock('@/shared/api/useLocalhostAPI', () => ({
+vi.mock('@/api/useLocalhostAPI', () => ({
   useLocalHostAPI: () => ({
     administration: { users: { getUsers: mocks.users }, audits: { search: mocks.audits } },
     account: { sessions: { list: mocks.sessions } },

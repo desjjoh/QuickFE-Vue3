@@ -42,8 +42,8 @@ import { createFocusTrap, type FocusTrap } from 'focus-trap'
 import { size } from '@floating-ui/vue'
 
 import { DropdownMenuContextKey, type Props, type TriggerAttrs } from './dropdowns'
-import { useDismissableLayer } from '@/shared/hooks/useDismissableLayer'
-import { useFloatingOverlay } from '@/shared/hooks/useFloatingOverlay'
+import { useDismissableLayer } from '@/library/hooks/useDismissableLayer'
+import { useFloatingOverlay } from '@/library/hooks/useFloatingOverlay'
 
 // VARIABLE DECLARATIONS
 const {

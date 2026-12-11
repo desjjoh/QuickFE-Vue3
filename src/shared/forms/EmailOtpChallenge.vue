@@ -52,18 +52,27 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue'
 import { Form } from 'vee-validate'
-import type { EmailOtpChallenge, EmailOtpModalProps } from '@/library/models/email-otp'
-import { validationSchema, type FormValues } from '../types/mfa-verification'
+import type { EmailOtpChallenge, VerifyEmailOtpInput } from '@/api/models/email-otp'
+import type { JwtResponseDto } from '@/api/models/token'
+import { validationSchema, type FormValues } from './types/mfa-verification'
 import BaseButton from '@/library/components/buttons/BaseButton.vue'
 import TextField from '@/library/components/inputs/TextField.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
 import FormLabel from '@/library/components/text/FormLabel.vue'
-import FormField from '@/shared/layouts/forms/FormField.vue'
-import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
+import FormField from '@/shared/forms/layouts/FormField.vue'
+import FormLayout from '@/shared/forms/layouts/FormLayout.vue'
 import { useErrorMessage } from '@/shared/hooks/useErrorMessage'
 import { useFormUtil } from '@/shared/hooks/useForm'
 
-const props = defineProps<EmailOtpModalProps>()
+const props = defineProps<{
+  challenge: EmailOtpChallenge
+  email?: string
+  title: string
+  description: string
+  verify: (input: VerifyEmailOtpInput) => Promise<JwtResponseDto | void>
+  onSuccess: (result: JwtResponseDto | void) => void | Promise<void>
+  onCancel: () => void
+}>()
 const currentChallenge = ref<EmailOtpChallenge>({ ...props.challenge })
 const submitError = ref<string | null>(null)
 const loading = ref(false)

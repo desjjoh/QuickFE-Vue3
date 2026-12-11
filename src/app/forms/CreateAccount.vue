@@ -247,9 +247,9 @@ import type { AxiosError } from 'axios'
 import { Form } from 'vee-validate'
 import { computed, ref, useId, type ComputedRef, type Ref } from 'vue'
 
-import FormSection from '@/shared/layouts/forms/FormSection.vue'
+import FormSection from '@/shared/forms/layouts/FormSection.vue'
 
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 import { useFormUtil } from '@/shared/hooks/useForm'
 
 import BlockText from '@/library/components/text/BlockText.vue'
@@ -259,8 +259,8 @@ import AppLink from '@/library/components/links/AppLink.vue'
 import InlineText from '@/library/components/text/InlineText.vue'
 import FormLabel from '@/library/components/text/FormLabel.vue'
 
-import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
-import FormField from '@/shared/layouts/forms/FormField.vue'
+import FormLayout from '@/shared/forms/layouts/FormLayout.vue'
+import FormField from '@/shared/forms/layouts/FormField.vue'
 
 import FlexBox from '@/library/components/flex/FlexBox.vue'
 import GridBox from '@/library/components/grid/GridBox.vue'
@@ -269,7 +269,7 @@ import SelectInput from '@/library/components/inputs/SelectInput.vue'
 
 import { validationSchema, type FormValues, type proptype } from '../types/create-account'
 import { useLibraryStore, type LibraryStore } from '@/shared/stores/library.ts'
-import type { CountryDto, GenderDto, TimezoneDto } from '@/library/models/reference.ts'
+import type { CountryDto, GenderDto, TimezoneDto } from '@/api/models/reference.ts'
 import DateInput from '@/library/components/inputs/DateInput.vue'
 import PasswordInput from '@/library/components/inputs/PasswordInput.vue'
 import { useReferenceTranslations } from '@/shared/hooks/useReferenceTranslations.ts'

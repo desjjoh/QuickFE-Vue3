@@ -1,4 +1,4 @@
-import type { TimezoneDto } from '@/library/models/reference'
+import type { TimezoneDto } from '@/api/models/reference'
 import * as Yup from 'yup'
 
 export type proptype = {

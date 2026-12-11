@@ -32,8 +32,8 @@ export default defineConfigWithVueTs(
   {
     ...pluginVitest.configs.recommended,
     files: [
-      'test/unit/shared/api/*.spec.ts',
-      'test/integration/shared/api/*.spec.ts',
+      'test/unit/api/*.spec.ts',
+      'test/integration/api/*.spec.ts',
       'test/unit/support/*.spec.ts',
     ],
   },

@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 
 import BlockText from '@/library/components/text/BlockText.vue'
 

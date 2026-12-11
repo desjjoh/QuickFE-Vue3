@@ -11,14 +11,10 @@ import { useLibraryStore } from '@/shared/stores/library'
 import { useModalStore } from '@/shared/stores/modal'
 import { useOffcanvas } from '@/shared/stores/offcanvas'
 import { useToastStore } from '@/shared/stores/toasts'
-import { AccountActivitySummaryDto, AuditDto, AuditSummaryDto } from '@/library/models/audit'
-import {
-  SessionDto,
-  UserAdministrationDto,
-  UserAdministrationSummaryDto,
-} from '@/library/models/user'
-import { JwtResponseDto } from '@/library/models/token'
-import { CountryDto } from '@/library/models/reference'
+import { AccountActivitySummaryDto, AuditDto, AuditSummaryDto } from '@/api/models/audit'
+import { SessionDto, UserAdministrationDto, UserAdministrationSummaryDto } from '@/api/models/user'
+import { JwtResponseDto } from '@/api/models/token'
+import { CountryDto } from '@/api/models/reference'
 import { auditFixture, userFixture } from '@test/support/api-fixtures'
 import { deferred } from '@test/support/async'
 
@@ -26,7 +22,7 @@ const api = vi.hoisted(() => ({
   account: { activity: vi.fn(), sessions: { list: vi.fn() } },
   administration: { users: { getUsers: vi.fn() }, audits: { search: vi.fn(), detail: vi.fn() } },
 }))
-vi.mock('@/shared/api/useLocalhostAPI', () => ({ useLocalHostAPI: () => api }))
+vi.mock('@/api/useLocalhostAPI', () => ({ useLocalHostAPI: () => api }))
 let pinia: Pinia
 function jwt(id = 'account-A') {
   const now = Date.now() / 1000

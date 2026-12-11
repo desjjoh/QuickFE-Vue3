@@ -72,7 +72,7 @@ import FlexBox from '@/library/components/flex/FlexBox.vue'
 import ProgressBar from '@/library/components/progress/ProgressBar.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
 import InlineText from '@/library/components/text/InlineText.vue'
-import type { AuditAdministrationMetrics } from '@/library/models/audit'
+import type { AuditAdministrationMetrics } from '@/api/models/audit'
 
 const { totals } = defineProps<{ totals: AuditAdministrationMetrics['totals'] }>()
 </script>

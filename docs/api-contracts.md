@@ -4,7 +4,7 @@
 
 ## Backend and facade
 
-The backend is QuickAPI-NestJS. [useLocalhostAPI.ts](../src/shared/api/useLocalhostAPI.ts) creates the shared Axios instance from `APP_ENV.API_BASE_URL` and exposes domain adapters. The configured base includes `/api/v1`; adapters use relative paths.
+The backend is QuickAPI-NestJS. [useLocalhostAPI.ts](../src/api/useLocalhostAPI.ts) creates the shared Axios instance from `APP_ENV.API_BASE_URL` and exposes domain adapters. The configured base includes `/api/v1`; adapters use relative paths.
 
 | Facade member                      | Coverage                                                             |
 | ---------------------------------- | -------------------------------------------------------------------- |

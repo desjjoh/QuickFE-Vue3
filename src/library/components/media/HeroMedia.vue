@@ -21,7 +21,7 @@ import { RouterLink } from 'vue-router'
 
 import FlexBox from '@/library/components/flex/FlexBox.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 
 defineProps<{
   title: string

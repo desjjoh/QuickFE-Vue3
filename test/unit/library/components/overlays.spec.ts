@@ -1,12 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { h, ref } from 'vue'
-import { flushPromises } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
+import { createI18n } from 'vue-i18n'
 import { mountLibrary } from '@test/support/mount'
 import { useTestClock } from '@test/support/async'
 import BaseTooltip from '@/library/components/tooltips/BaseTooltip.vue'
 import BaseDropdown from '@/library/components/dropdowns/BaseDropdown.vue'
 import MenuButton from '@/library/components/dropdowns/MenuButton.vue'
 import BaseToast from '@/library/components/toasts/BaseToast.vue'
+import BaseModal from '@/library/components/modal/BaseModal.vue'
+import BaseOffcanvas from '@/library/components/offcanvas/BaseOffcanvas.vue'
 
 const trap = vi.hoisted(() => ({ create: vi.fn(), activate: vi.fn(), deactivate: vi.fn() }))
 const scrollDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView')
@@ -27,7 +30,7 @@ vi.mock('focus-trap', () => ({
     return trap
   },
 }))
-vi.mock('@/shared/hooks/useFloatingOverlay', () => ({
+vi.mock('@/library/hooks/useFloatingOverlay', () => ({
   useFloatingOverlay: () => ({
     floatingStyles: ref({}),
     resolvedSide: ref('bottom'),
@@ -35,6 +38,45 @@ vi.mock('@/shared/hooks/useFloatingOverlay', () => ({
     middlewareData: ref({}),
   }),
 }))
+
+describe('base dialogs', () => {
+  it.each([BaseModal, BaseOffcanvas])(
+    'renders and emits close without an overlay store',
+    async (Dialog) => {
+      const wrapper = mount(Dialog, {
+        props: { open: true, size: 'sm' },
+        global: {
+          plugins: [
+            createI18n({
+              legacy: false,
+              messages: { en: { accessibility: { close: 'Close' } } },
+              locale: 'en',
+            }),
+          ],
+        },
+        slots: {
+          default: ({ titleId }) =>
+            h('h2', { id: titleId, 'data-autofocus': '' }, 'Standalone dialog'),
+        },
+      })
+
+      try {
+        await flushPromises()
+        const dialog = document.querySelector('[role="dialog"]')!
+        const title = dialog.querySelector('h2')
+
+        expect(title?.id).toBe(dialog.getAttribute('aria-labelledby'))
+        expect(trap.create.mock.lastCall![1].initialFocus()).toBe(title)
+        dialog.querySelector<HTMLButtonElement>('button[aria-label="Close"]')!.click()
+        expect(wrapper.emitted('close')).toEqual([[]])
+        await wrapper.setProps({ open: false })
+        expect(document.querySelector('[role="dialog"]')).toBeNull()
+      } finally {
+        wrapper.unmount()
+      }
+    },
+  )
+})
 
 describe('tooltip, dropdown and toast lifecycle', () => {
   it('preserves keyboard focus after entry, wraps enabled menu items and releases Tab', async () => {

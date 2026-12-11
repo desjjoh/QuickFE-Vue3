@@ -45,7 +45,7 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useTextField } from '@/shared/hooks/useTextField'
-import { useDebounceFn } from '@/shared/hooks/useDebounce'
+import { useDebounceFn } from '@/library/hooks/useDebounce'
 
 type Props = {
   name: string

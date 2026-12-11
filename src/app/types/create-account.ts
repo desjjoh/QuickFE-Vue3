@@ -1,5 +1,5 @@
 import { isValidIsoDate } from '@/shared/helpers/date'
-import type { CountryDto, GenderDto, TimezoneDto } from '@/library/models/reference'
+import type { CountryDto, GenderDto, TimezoneDto } from '@/api/models/reference'
 import * as Yup from 'yup'
 
 export type proptype = {

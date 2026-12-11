@@ -1,8 +1,7 @@
 import { defineStore, type Store, type StoreDefinition } from 'pinia'
 import { type Component, markRaw } from 'vue'
+import type { OffcanvasSide, OffcanvasSize } from '@/library/components/dialog'
 
-type OffcanvasSide = 'left' | 'right' | 'top' | 'bottom'
-type OffcanvasSize = 'sm' | 'md' | 'lg' | 'xl' | 'full'
 type OffcanvasStatus = 'closed' | 'open' | 'closing'
 
 interface OffcanvasOptions {

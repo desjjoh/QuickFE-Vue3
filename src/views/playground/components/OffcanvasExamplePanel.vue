@@ -18,5 +18,5 @@
 import BaseButton from '@/library/components/buttons/BaseButton.vue'
 import TextField from '@/library/components/inputs/TextField.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
-import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
+import FormLayout from '@/shared/forms/layouts/FormLayout.vue'
 </script>

@@ -136,7 +136,7 @@ import { useAuditPresentation } from '@/shared/hooks/useAuditPresentation'
 import { usePersonalDetails } from '@/shared/hooks/usePersonalDetails'
 import { useReferenceTranslations } from '@/shared/hooks/useReferenceTranslations'
 import { useUserPresentation } from '@/shared/hooks/useUserPresentation'
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 import { useUserDetail } from '@/views/administration/hooks/useUserDetail'
 
 const props = defineProps<{ userId: string }>()

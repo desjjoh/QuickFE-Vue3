@@ -31,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 import FlexBox from '@/library/components/flex/FlexBox.vue'
 import AppLink from '@/library/components/links/AppLink.vue'
 import BlockText from '@/library/components/text/BlockText.vue'

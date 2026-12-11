@@ -47,9 +47,9 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 
-import type { AdministrationNavigationSection } from '../config/navigation'
+import type { AdministrationNavigationSection } from '@/config/navigation'
 import BlockText from '@/library/components/text/BlockText.vue'
 import { useAuthStore } from '@/shared/stores/auth'
 

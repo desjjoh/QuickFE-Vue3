@@ -38,9 +38,9 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 
-import RouterComponent from '@/library/components/routers/RouterComponent.vue'
+import RouterComponent from '@/shared/widgets/RouterComponent.vue'
 
 import HelloWorld from './components/HelloWorld.vue'
 

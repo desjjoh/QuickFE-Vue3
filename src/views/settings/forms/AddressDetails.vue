@@ -179,9 +179,9 @@ import type { AxiosError } from 'axios'
 import { Form, type FormActions, type GenericObject } from 'vee-validate'
 import { computed, ref, useId } from 'vue'
 
-import type { CountryDto, RegionDto } from '@/library/models/reference'
+import type { CountryDto, RegionDto } from '@/api/models/reference'
 import { useLibraryStore } from '@/shared/stores/library'
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 
 import BaseButton from '@/library/components/buttons/BaseButton.vue'
 import SelectInput from '@/library/components/inputs/SelectInput.vue'
@@ -189,8 +189,8 @@ import TextField from '@/library/components/inputs/TextField.vue'
 import FormLabel from '@/library/components/text/FormLabel.vue'
 import GridBox from '@/library/components/grid/GridBox.vue'
 import GridCell from '@/library/components/grid/GridCell.vue'
-import FormField from '@/shared/layouts/forms/FormField.vue'
-import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
+import FormField from '@/shared/forms/layouts/FormField.vue'
+import FormLayout from '@/shared/forms/layouts/FormLayout.vue'
 
 import {
   validationSchema,

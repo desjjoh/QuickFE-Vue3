@@ -40,8 +40,8 @@
 <script setup lang="ts">
 import { Languages } from '@lucide/vue'
 
-import { LOCALES, type AppLocales } from '@/shared/i18n'
-import { useLocaleStore, type LocaleStore } from '@/shared/stores/locale'
+import { LOCALES, type AppLocales } from '@/i18n'
+import { useLocaleStore, type LocaleStore } from '@/i18n/locale'
 
 import IconButton from '@/library/components/buttons/IconButton.vue'
 import DropdownMenu from '@/library/components/dropdowns/BaseDropdown.vue'

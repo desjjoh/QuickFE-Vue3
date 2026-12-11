@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 
 import CardListItem from '@/library/components/card/CardListItem.vue'
 import BlockText from '@/library/components/text/BlockText.vue'

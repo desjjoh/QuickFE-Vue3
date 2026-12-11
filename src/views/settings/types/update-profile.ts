@@ -1,5 +1,5 @@
 import { isValidIsoDate } from '@/shared/helpers/date'
-import type { GenderDto } from '@/library/models/reference'
+import type { GenderDto } from '@/api/models/reference'
 import * as Yup from 'yup'
 
 const BIO_MAX_LENGTH = 250

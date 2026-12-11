@@ -1,5 +1,5 @@
 import { vi } from 'vitest'
-import { initViewport } from '@/shared/hooks/useViewport'
+import { initViewport } from '@/library/hooks/useViewport'
 
 export function setTestViewport(width: number, height = 900) {
   vi.stubGlobal('innerWidth', width)

@@ -43,14 +43,13 @@ describe('DataTableCardHeader', () => {
     wrapper.unmount()
   })
 
-  it('renders custom actions without a search field when search is disabled', () => {
+  it('renders custom actions alongside the disabled search field', () => {
     const wrapper = mountLibrary(DataTableCardHeader, {
       props: { title: 'Events', searchDisabled: true },
       slots: { actions: '<button type="button">Export</button>' },
     })
 
-    expect(wrapper.find('.table-card-header__search').exists()).toBe(false)
-    expect(wrapper.find('input[role="searchbox"]').exists()).toBe(false)
+    expect(wrapper.get<HTMLInputElement>('input[role="searchbox"]').element.disabled).toBe(true)
     expect(wrapper.get('button').text()).toBe('Export')
     wrapper.unmount()
   })

@@ -4,7 +4,7 @@ import { mountLibrary } from '@test/support/mount'
 import AuditMetricsLayout from '@/views/administration/pages/audit-log/layouts/AuditMetricsLayout.vue'
 import ActivityCalendar from '@/views/administration/pages/audit-log/widgets/ActivityCalendar.vue'
 import ActivitySummary from '@/views/administration/pages/audit-log/widgets/ActivitySummary.vue'
-import type { AuditAdministrationMetrics } from '@/library/models/audit'
+import type { AuditAdministrationMetrics } from '@/api/models/audit'
 
 describe('Audit log activity calendar', () => {
   afterEach(() => vi.unstubAllGlobals())

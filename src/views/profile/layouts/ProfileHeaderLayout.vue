@@ -28,7 +28,7 @@
 <script setup lang="ts">
 import { computed, useSlots, type ComputedRef } from 'vue'
 
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 
 const slots = useSlots()
 const { isMobile, isTablet } = useViewport()

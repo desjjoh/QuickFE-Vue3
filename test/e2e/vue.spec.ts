@@ -21,6 +21,8 @@ async function verifyStickyPrimaryColumn(page: Page, selectable: boolean, testWi
     await new Promise<void>((resolve) =>
       requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
     )
+    const initialScroll = scroller.scrollLeft
+    scroller.scrollLeft = 0
     const before = {
       header: header.offsetLeft,
       cell: cell.getBoundingClientRect().left,
@@ -56,6 +58,7 @@ async function verifyStickyPrimaryColumn(page: Page, selectable: boolean, testWi
     return {
       before,
       after,
+      initialScroll,
       maximum,
       left: bounds.left,
       index,
@@ -72,6 +75,7 @@ async function verifyStickyPrimaryColumn(page: Page, selectable: boolean, testWi
     }
   }, testWidth)
   expect(result.maximum).toBeGreaterThan(0)
+  expect(result.initialScroll).toBeCloseTo(result.maximum, 0)
   expect(result.index).toBe(selectable ? 1 : 0)
   expect(result.after.header).toBeCloseTo(result.left, 0)
   expect(result.after.cell).toBeCloseTo(result.left, 0)
@@ -471,18 +475,30 @@ test('navigates administration sections and their nested tabs', async ({
   await page.goto('/administration')
   await expect(page).toHaveURL(/\/administration\/overview$/)
   const nav = page.getByRole('navigation', { name: 'Administration navigation' })
-  await expect(nav.getByRole('link')).toHaveText(['Dashboard', 'Audit log', 'Accounts', 'Blog'])
+  await expect(nav.getByRole('link')).toHaveText([
+    'Dashboard',
+    'Audit log',
+    'Accounts',
+    'Settings',
+    'Blog',
+  ])
   await expect(nav.getByRole('region', { name: 'Overview' }).getByRole('link')).toHaveText([
     'Dashboard',
     'Audit log',
   ])
   await expect(nav.getByRole('region', { name: 'Administration' }).getByRole('link')).toHaveText([
     'Accounts',
+    'Settings',
   ])
   const blogLink = nav.getByRole('region', { name: 'Content' }).getByRole('link', { name: 'Blog' })
   await expect(nav.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('aria-current', 'page')
   await expect(page.getByRole('tab')).toHaveCount(0)
   expect(requests).toEqual([])
+
+  const settingsLink = nav.getByRole('link', { name: 'Settings', exact: true })
+  await settingsLink.click()
+  await expect(page).toHaveURL(/\/administration\/settings$/)
+  await expect(settingsLink).toHaveAttribute('aria-current', 'page')
 
   await blogLink.click()
   await expect(page).toHaveURL(/\/administration\/content\/blog$/)
@@ -653,7 +669,7 @@ test.describe('administration audit details', () => {
     await page.goto('/administration/audit-log')
     await expect(page).toHaveURL(/\/administration\/audit-log\/events$/)
     const nav = page.getByRole('navigation', { name: 'Administration navigation' })
-    await expect(nav.getByRole('link')).toHaveText(['Dashboard', 'Audit log', 'Blog'])
+    await expect(nav.getByRole('link')).toHaveText(['Dashboard', 'Audit log', 'Settings', 'Blog'])
     await expect(nav.getByRole('link', { name: 'Audit log' })).toHaveAttribute(
       'aria-current',
       'page',

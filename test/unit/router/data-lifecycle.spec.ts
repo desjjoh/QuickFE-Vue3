@@ -9,9 +9,9 @@ import { deferred } from '@test/support/async'
 import administrationRoute from '@/router/routes/_administration'
 import { useAdministrationActivityStore } from '@/views/administration/stores/activity'
 import { useAdministrationUsersStore } from '@/views/administration/stores/users'
-import { AuditAdministrationMetricsDto } from '@/library/models/audit'
-import { UserAdministrationMetricsDto } from '@/library/models/user'
-import { instance } from '@/shared/api/useLocalhostAPI'
+import { AuditAdministrationMetricsDto } from '@/api/models/audit'
+import { UserAdministrationMetricsDto } from '@/api/models/user'
+import { instance } from '@/api/useLocalhostAPI'
 import { userManagementSummaryFixture } from '@test/support/api-fixtures'
 
 const auth = reactive({

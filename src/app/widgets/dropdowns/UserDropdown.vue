@@ -61,7 +61,7 @@ import MenuSeperator from '@/library/components/dropdowns/MenuSeperator.vue'
 import MenuRouter from '@/library/components/dropdowns/MenuRouter.vue'
 import InlineText from '@/library/components/text/InlineText.vue'
 import ImageButton from '@/library/components/buttons/ImageButton.vue'
-import type { UserDto } from '@/library/models/user'
+import type { UserDto } from '@/api/models/user'
 
 const { t } = useI18n()
 const { signOut } = useAppActions(t)

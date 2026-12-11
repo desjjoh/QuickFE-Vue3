@@ -14,11 +14,11 @@
 <script setup lang="ts">
 import { useDynamicPageTitle } from '@/shared/hooks/useDynamicTitle'
 
-import RouterComponent from '@/library/components/routers/RouterComponent.vue'
-import PageLoadProgress from '@/library/components/progress/PageLoadProgress.vue'
+import RouterComponent from '@/shared/widgets/RouterComponent.vue'
+import PageLoadProgress from '@/shared/widgets/PageLoadProgress.vue'
 
-import InitializingSplashView from '@/library/components/splash/InitializingSplashView.vue'
-import ErrorSplashView from '@/library/components/splash/ErrorSplashView.vue'
+import InitializingSplashView from '@/shared/pages/InitializingSplashView.vue'
+import ErrorSplashView from '@/shared/pages/ErrorSplashView.vue'
 
 useDynamicPageTitle()
 </script>

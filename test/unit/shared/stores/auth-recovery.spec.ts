@@ -4,11 +4,11 @@ import { AxiosError, type AxiosAdapter, type AxiosInstance } from 'axios'
 import { flushPromises } from '@vue/test-utils'
 import { buildUser } from '@test/support/fixtures'
 import { deferred, useTestClock } from '@test/support/async'
-import { JwtResponseDto } from '@/library/models/token'
+import { JwtResponseDto } from '@/api/models/token'
 
 let auth: ReturnType<typeof import('@/shared/stores/auth').useAuthStore>
 let instance: AxiosInstance
-let requestConfig: typeof import('@/shared/helpers/request').AxiosService.requestConfig
+let requestConfig: typeof import('@/api/request').AxiosService.requestConfig
 let refreshes: number
 let revoked: boolean
 let refreshFailure: number | undefined
@@ -40,11 +40,11 @@ beforeEach(async () => {
       removeEventListener = vi.fn()
     },
   )
-  instance = (await import('@/shared/api/useLocalhostAPI')).instance
+  instance = (await import('@/api/useLocalhostAPI')).instance
   const { useAuthStore } = await import('@/shared/stores/auth')
   auth = useAuthStore()
   auth.authenticate(new JwtResponseDto(credentials('old-access')))
-  requestConfig = (await import('@/shared/helpers/request')).AxiosService.requestConfig
+  requestConfig = (await import('@/api/request')).AxiosService.requestConfig
   const { useSessionInterceptor } = await import('@/shared/hooks/useSessionInterceptor')
   useSessionInterceptor()
   refreshes = 0

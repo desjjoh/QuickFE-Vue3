@@ -26,7 +26,7 @@
           </FlexBox>
         </template>
 
-        <BaseButton :variant="$variant" tone="neutral" @click="updateEmail">
+        <BaseButton variant="surface" tone="neutral" @click="updateEmail">
           {{ $t('common.edit') }}
         </BaseButton>
       </SettingsListItem>
@@ -46,7 +46,7 @@
           </FlexBox>
         </template>
 
-        <BaseButton :variant="$variant" tone="neutral" @click="updatePassword">
+        <BaseButton variant="surface" tone="neutral" @click="updatePassword">
           {{ $t('common.edit') }}
         </BaseButton>
       </SettingsListItem>
@@ -77,14 +77,14 @@
 
         <BaseButton
           v-if="!authenticatedUser.metadata.mfaEnabled"
-          :variant="$variant"
+          variant="surface"
           tone="success"
           @click="updateMfa(true)"
         >
           {{ $t('common.enable') }}
         </BaseButton>
 
-        <BaseButton v-else :variant="$variant" tone="danger" @click="updateMfa(false)">
+        <BaseButton v-else variant="surface" tone="danger" @click="updateMfa(false)">
           {{ $t('common.disable') }}
         </BaseButton>
       </SettingsListItem>
@@ -105,7 +105,7 @@
           <AlertCircle stroke-width="2.5" class="alert__danger" />
         </template>
 
-        <BaseButton :variant="$variant" tone="danger" @click="deleteAccount">
+        <BaseButton variant="surface" tone="danger" @click="deleteAccount">
           {{ $t('settings.security.items.deleteAccount.action') }}
         </BaseButton>
       </SettingsListItem>
@@ -119,7 +119,7 @@ import { computed, useId } from 'vue'
 import { AlertCircle, CircleCheck } from '@lucide/vue'
 
 import { useAuthStore } from '@/shared/stores/auth.ts'
-import type { UserDto } from '@/library/models/user.ts'
+import type { UserDto } from '@/api/models/user.ts'
 import { formatLocalizedDateTime } from '@/shared/helpers/date.ts'
 
 import BaseButton from '@/library/components/buttons/BaseButton.vue'
@@ -127,7 +127,6 @@ import BlockText from '@/library/components/text/BlockText.vue'
 import FlexBox from '@/library/components/flex/FlexBox.vue'
 import BaseBadge from '@/library/components/badges/BaseBadge.vue'
 
-import { $variant } from '../config/settings.ts'
 import { useSettingsActions } from '../hooks/useAccountActions.ts'
 import SettingsLayout from '../layouts/SettingsLayout.vue'
 import SettingsSection from '../layouts/SettingsSection.vue'

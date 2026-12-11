@@ -62,19 +62,19 @@ import { computed, nextTick, onMounted, provide, ref, watch, type Ref } from 'vu
 
 import { useAuthStore, type AuthStore } from '@/shared/stores/auth'
 import { APP_SHELL_SCROLL_REF_KEY } from '@/shared/helpers/window'
-import { useViewport } from '@/shared/hooks/useViewport.ts'
+import { useViewport } from '@/library/hooks/useViewport.ts'
 
-import RouterComponent from '@/library/components/routers/RouterComponent.vue'
-import ToastHost from '@/library/components/toasts/ToastHost.vue'
-import ModalHost from '@/library/components/modal/ModalHost.vue'
-import OffcanvasHost from '@/library/components/offcanvas/OffcanvasHost.vue'
+import RouterComponent from '@/shared/widgets/RouterComponent.vue'
+import ToastHost from '@/shared/widgets/ToastHost.vue'
+import ModalHost from '@/shared/widgets/ModalHost.vue'
+import OffcanvasHost from '@/shared/widgets/OffcanvasHost.vue'
 import NavBar from '@/library/components/navbar/NavBar.vue'
 import RouteAccessGuard from '@/router/guards/RouteAccessGuard.vue'
-import type { UserDto } from '@/library/models/user.ts'
+import type { UserDto } from '@/api/models/user.ts'
 import FlexBox from '@/library/components/flex/FlexBox.vue'
-import ErrorSplashView from '@/library/components/splash/ErrorSplashView.vue'
+import ErrorSplashView from '@/shared/pages/ErrorSplashView.vue'
 
-import { mainNavigation, moreNavigation } from './config/navigation'
+import { mainNavigation, moreNavigation } from '@/config/navigation'
 
 import ScrollToTopButton from './widgets/buttons/ScrollToTopButton.vue'
 import BrandNavigation from './widgets/navigation/BrandNavigation.vue'

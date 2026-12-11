@@ -9,7 +9,7 @@ import type {
   RoleDto,
   TimezoneDto,
   AccountStatusDto,
-} from '@/library/models/reference'
+} from '@/api/models/reference'
 
 function normalizeKey(value: string): string {
   return value.trim().replace(/[./]/g, '_')

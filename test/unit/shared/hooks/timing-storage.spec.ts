@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { nextTick, reactive } from 'vue'
-import { useDebounceFn } from '@/shared/hooks/useDebounce'
+import { useDebounceFn } from '@/library/hooks/useDebounce'
 import { useSearchFilter } from '@/shared/hooks/useSearchFilter'
 import { useLocalStorageUtil } from '@/shared/hooks/useLocalStorage'
 import { useTestClock } from '@test/support/async'

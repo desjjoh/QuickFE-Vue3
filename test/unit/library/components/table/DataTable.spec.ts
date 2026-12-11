@@ -9,7 +9,7 @@ import { h } from 'vue'
 afterEach(() => vi.unstubAllGlobals())
 
 describe('DataTable scroll shadows', () => {
-  it('fades each edge with the remaining distance and clears shadows when the table fits', async () => {
+  it('starts at the right edge, fades on manual scroll and clears shadows when the table fits', async () => {
     let resize = () => {}
     const disconnect = vi.fn()
     const frames = mockAnimationFrames()
@@ -47,9 +47,15 @@ describe('DataTable scroll shadows', () => {
 
     resize()
     flushFrame()
+    expect(element.scrollLeft).toBe(400)
+    expect(opacity('left')).toBe('1')
+    expect(opacity('right')).toBe('0')
+    expect(opacity('height')).toBe('300px')
+    element.scrollLeft = 0
+    await scroller.trigger('scroll')
+    flushFrame()
     expect(opacity('left')).toBe('0')
     expect(opacity('right')).toBe('1')
-    expect(opacity('height')).toBe('300px')
     element.scrollLeft = 80
     await scroller.trigger('scroll')
     flushFrame()
@@ -68,6 +74,7 @@ describe('DataTable scroll shadows', () => {
     height = 240
     resize()
     flushFrame()
+    expect(element.scrollLeft).toBe(0)
     expect(opacity('left')).toBe('0')
     expect(opacity('right')).toBe('0')
     expect(opacity('height')).toBe('240px')

@@ -1,5 +1,5 @@
-import type { AccountActivityQuery, AuditSort } from '@/library/models/audit'
-import type { AdministrationUsersQuery, AdministrationUserSort } from '@/library/models/user'
+import type { AccountActivityQuery, AuditSort } from '@/api/models/audit'
+import type { AdministrationUsersQuery, AdministrationUserSort } from '@/api/models/user'
 import type { PaginatedQuery } from '@/shared/hooks/usePaginatedQuery'
 
 export function toAdministrationUsersQuery(query: PaginatedQuery): AdministrationUsersQuery {

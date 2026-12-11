@@ -24,7 +24,7 @@ const mocks = vi.hoisted(() => ({
     confirmMfa: vi.fn(),
   },
 }))
-vi.mock('@/shared/api/useLocalhostAPI', () => ({
+vi.mock('@/api/useLocalhostAPI', () => ({
   useLocalHostAPI: () => ({ account: mocks.account }),
 }))
 vi.mock('@/shared/stores/auth', () => ({ useAuthStore: () => mocks.auth }))

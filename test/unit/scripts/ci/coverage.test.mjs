@@ -98,7 +98,7 @@ test('includes untested Vue/application files and excludes only declared fixture
     'src/a.d.ts',
     'src/a.generated.ts',
     'src/a.generated.vue',
-    'src/shared/api/__tests__/fixtures.ts',
+    'src/api/__tests__/fixtures.ts',
     'src/fixtures/account.ts',
     'test/support/mount.ts',
     'scripts/build/bundle-exposure.ts',

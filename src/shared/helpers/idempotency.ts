@@ -1,4 +1,4 @@
-import type { IdempotencyOptions } from './request'
+import type { IdempotencyOptions } from '@/api/request'
 
 function canonicalPayload(value: unknown): unknown {
   if (value instanceof Date) return value.toJSON()

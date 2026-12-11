@@ -5,7 +5,7 @@ import { flushPromises } from '@vue/test-utils'
 import { mountHook, mountLibrary, createTestRouter } from '@test/support/mount'
 import { deferred } from '@test/support/async'
 import { mockAnimationFrames, setTestViewport } from '@test/support/browser'
-import { useDismissableLayer } from '@/shared/hooks/useDismissableLayer'
+import { useDismissableLayer } from '@/library/hooks/useDismissableLayer'
 import { afterLayoutReady } from '@/shared/hooks/useLayoutReadiness'
 import {
   usePaginatedQuery,
@@ -13,7 +13,7 @@ import {
   getNextSortQuery,
 } from '@/shared/hooks/usePaginatedQuery'
 import { useDynamicPageTitle } from '@/shared/hooks/useDynamicTitle'
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 import { useTextField } from '@/shared/hooks/useTextField'
 import { useFormUtil } from '@/shared/hooks/useForm'
 import * as yup from 'yup'

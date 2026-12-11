@@ -66,7 +66,7 @@
 </template>
 
 <script setup lang="ts">
-import type { UserDto } from '@/library/models/user'
+import type { UserDto } from '@/api/models/user'
 
 import BaseCard from '@/library/components/card/BaseCard.vue'
 import FlexBox from '@/library/components/flex/FlexBox.vue'

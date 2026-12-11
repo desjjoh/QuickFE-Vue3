@@ -1,12 +1,12 @@
 import { defineStore } from 'pinia'
 
-import type { AccountActivityDetailDto, AccountActivitySummaryDto } from '@/library/models/audit'
-import type { PaginationMeta } from '@/library/models/pagination'
-import { useLocalHostAPI } from '@/shared/api/useLocalhostAPI'
+import type { AccountActivityDetailDto, AccountActivitySummaryDto } from '@/api/models/audit'
+import type { PaginationMeta } from '@/api/models/pagination'
+import { useLocalHostAPI } from '@/api/useLocalhostAPI'
 import { useErrorMessage } from '@/shared/hooks/useErrorMessage'
 import { runAuthenticatedRead } from '@/shared/helpers/load-authorized-read'
 import { clearDetailRead, loadDetailRead, type DetailReadError } from '@/shared/helpers/detail-read'
-import type { AccountActivityQuery } from '@/shared/api/routes/useAccountRoutes'
+import type { AccountActivityQuery } from '@/api/routes/useAccountRoutes'
 
 export type ProfileActivityTarget = 'feedActivity' | 'tableActivity'
 

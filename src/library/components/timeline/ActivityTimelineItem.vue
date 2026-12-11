@@ -47,7 +47,7 @@
 
 <script setup lang="ts">
 import BlockText from '@/library/components/text/BlockText.vue'
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 
 const { isMobile } = useViewport()
 

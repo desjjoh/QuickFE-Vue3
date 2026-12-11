@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { computed, reactive, ref } from 'vue'
-import { useFloatingOverlay } from '@/shared/hooks/useFloatingOverlay'
+import { useFloatingOverlay } from '@/library/hooks/useFloatingOverlay'
 
 const mocks = vi.hoisted(() => ({ floating: vi.fn(), auto: vi.fn(), cleanup: vi.fn() }))
 vi.mock('@floating-ui/vue', () => ({

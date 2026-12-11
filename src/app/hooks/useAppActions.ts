@@ -9,22 +9,22 @@ import EmailTokenRequest from '../forms/EmailTokenRequest.vue'
 import ResetPassword from '../forms/ResetPassword.vue'
 
 import { useModalStore, type ModalOptions } from '@/shared/stores/modal'
-import { useLocalHostAPI } from '@/shared/api/useLocalhostAPI'
+import { useLocalHostAPI } from '@/api/useLocalhostAPI'
 import { useAuthStore } from '@/shared/stores/auth'
 import { useToastStore } from '@/shared/stores/toasts'
 import { useModalSubmit } from '@/shared/hooks/useModalSubmit.ts'
 
-import type { PasswordResetAuthorization } from '@/shared/api/routes/useAuthRoutes'
+import type { PasswordResetAuthorization } from '@/api/routes/useAuthRoutes'
 import EmailOtpChallenge from '@/shared/forms/EmailOtpChallenge.vue'
 
 import LogOutDialog from '@/app/widgets/dialogs/LogOutDialog.vue'
 
-import { isMfaChallenge } from '@/library/models/mfa'
+import { isMfaChallenge } from '@/api/models/mfa'
 import type {
   EmailOtpChallenge as EmailOtpChallengeModel,
   RegistrationChallenge,
   VerifyEmailOtpInput,
-} from '@/library/models/email-otp'
+} from '@/api/models/email-otp'
 
 import { createAuthWorkflow, type AuthWorkflow } from '@/shared/helpers/auth-workflow'
 import { SessionChangedError } from '@/shared/helpers/session-scope'

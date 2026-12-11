@@ -54,10 +54,10 @@ import BaseButton from '@/library/components/buttons/BaseButton.vue'
 import PasswordInput from '@/library/components/inputs/PasswordInput.vue'
 
 import { useFormUtil } from '@/shared/hooks/useForm'
-import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
-import FormField from '@/shared/layouts/forms/FormField.vue'
+import FormLayout from '@/shared/forms/layouts/FormLayout.vue'
+import FormField from '@/shared/forms/layouts/FormField.vue'
 
-import { validationSchema, type FormValues, type proptype } from '../types/password-verification'
+import { validationSchema, type FormValues, type proptype } from './types/password-verification'
 import { useErrorMessage } from '../hooks/useErrorMessage.ts'
 
 const { callbackSubmit, callbackCancel } = defineProps<proptype>()

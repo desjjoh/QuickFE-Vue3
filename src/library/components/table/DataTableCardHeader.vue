@@ -57,7 +57,7 @@ import CardListSection from '@/library/components/card/CardListSection.vue'
 import FlexBox from '@/library/components/flex/FlexBox.vue'
 import SearchField from '@/library/components/inputs/SearchField.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 
 defineProps<{
   title: string

@@ -15,7 +15,7 @@
 import BaseCard from '@/library/components/card/BaseCard.vue'
 import CardBody from '@/library/components/card/CardBody.vue'
 import Heatmap from '@/library/components/charts/heatmap.vue'
-import type { AuditAdministrationMetrics } from '@/library/models/audit'
+import type { AuditAdministrationMetrics } from '@/api/models/audit'
 
 const { metrics } = defineProps<{ metrics: AuditAdministrationMetrics }>()
 </script>

@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia } from 'pinia'
 import { flushPromises } from '@vue/test-utils'
-import { JwtResponseDto, CsrfTokenDto } from '@/library/models/token'
+import { JwtResponseDto, CsrfTokenDto } from '@/api/models/token'
 import { buildUser } from '@test/support/fixtures'
 import { deferred, useTestClock } from '@test/support/async'
 
 const api = vi.hoisted(() => ({ csrf: vi.fn(), refresh: vi.fn() }))
-vi.mock('@/shared/api/useLocalhostAPI', () => ({
+vi.mock('@/api/useLocalhostAPI', () => ({
   useLocalHostAPI: () => ({
     security: { csrfToken: api.csrf },
     authentication: { verifyToken: api.refresh },

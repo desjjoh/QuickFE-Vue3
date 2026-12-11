@@ -3,12 +3,12 @@ import { createPinia } from 'pinia'
 import { flushPromises } from '@vue/test-utils'
 import { deferred, useTestClock } from '@test/support/async'
 import { buildUser } from '@test/support/fixtures'
-import { JwtResponseDto, CsrfTokenDto } from '@/library/models/token'
-import { UserDto } from '@/library/models/user'
+import { JwtResponseDto, CsrfTokenDto } from '@/api/models/token'
+import { UserDto } from '@/api/models/user'
 import { AuditPermissions, RoleKey } from '@/config/permissions'
 
 const api = vi.hoisted(() => ({ csrf: vi.fn(), refresh: vi.fn(), deletePhone: vi.fn() }))
-vi.mock('@/shared/api/useLocalhostAPI', () => ({
+vi.mock('@/api/useLocalhostAPI', () => ({
   useLocalHostAPI: () => ({
     security: { csrfToken: api.csrf },
     authentication: { verifyToken: api.refresh },

@@ -1,4 +1,4 @@
-import { useLocalHostAPI, type LocalHostAPI } from '@/shared/api/useLocalhostAPI'
+import { useLocalHostAPI, type LocalHostAPI } from '@/api/useLocalhostAPI'
 
 import { useAuthStore, type AuthStore } from '@/shared/stores/auth'
 import { useToastStore, type ToastStore } from '@/shared/stores/toasts'
@@ -12,10 +12,10 @@ import {
 import { CountryPayload, type FormValues as UpdateCountryPayload } from '../types/update-country.ts'
 
 import UpdateTimeZone from '../forms/UpdateTimeZone.vue'
-import type { UserDto } from '@/library/models/user.ts'
+import type { UserDto } from '@/api/models/user.ts'
 import UpdateCountry from '../forms/UpdateCountry.vue'
 
-import type { CountryDto, GenderDto, TimezoneDto } from '@/library/models/reference.ts'
+import type { CountryDto, GenderDto, TimezoneDto } from '@/api/models/reference.ts'
 import UpdateProfile from '../forms/UpdateProfile.vue'
 import UploadAvatar from '../forms/UploadAvatar.vue'
 import { ProfilePayload, type FormValues as UpdateProfilePayload } from '../types/update-profile.ts'

@@ -91,12 +91,12 @@ import { useAppActions } from '@/app/hooks/useAppActions'
 import { useOffcanvas } from '@/shared/stores/offcanvas'
 import { useOverlayFlow } from '@/shared/hooks/useOverlayFlow'
 
-import type { UserDto } from '@/library/models/user'
+import type { UserDto } from '@/api/models/user'
 import BaseButton from '@/library/components/buttons/BaseButton.vue'
 import FlexBox from '@/library/components/flex/FlexBox.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
 
-import type { iRoute } from '../../config/navigation'
+import type { NavigationItem } from '@/config/navigation'
 import BrandNavigation from '../navigation/BrandNavigation.vue'
 import CreateAccountButton from '../buttons/CreateAccountButton.vue'
 import SignInButton from '../buttons/SignInButton.vue'
@@ -111,16 +111,16 @@ const { afterOffcanvasClose } = useOverlayFlow()
 const { register, signIn, signOut } = useAppActions(t)
 
 const props = defineProps<{
-  mainRoutes: iRoute[]
-  moreRoutes: iRoute[]
-  userRoutes: iRoute[]
+  mainRoutes: NavigationItem[]
+  moreRoutes: NavigationItem[]
+  userRoutes: NavigationItem[]
   isGuestRoute: boolean
   isAuthenticated: boolean
   user: UserDto | null
 }>()
 
 const authStore = useAuthStore()
-const visibleMainRoutes = computed<iRoute[]>(() =>
+const visibleMainRoutes = computed<NavigationItem[]>(() =>
   props.mainRoutes.filter(
     (route) =>
       (!route.roles?.length || authStore.hasRequiredRole(route.roles)) &&

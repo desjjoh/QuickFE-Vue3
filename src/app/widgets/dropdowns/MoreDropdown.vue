@@ -29,7 +29,7 @@ import MenuViewport from '@/library/components/dropdowns/MenuViewport.vue'
 import IconButton from '@/library/components/buttons/IconButton.vue'
 import MenuRouter from '@/library/components/dropdowns/MenuRouter.vue'
 
-import { type iRoute } from '../../config/navigation'
+import { type NavigationItem } from '@/config/navigation'
 
-const { routes } = defineProps<{ routes: iRoute[] }>()
+const { routes } = defineProps<{ routes: NavigationItem[] }>()
 </script>

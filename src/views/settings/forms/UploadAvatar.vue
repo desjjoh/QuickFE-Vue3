@@ -62,8 +62,8 @@ import BlockText from '@/library/components/text/BlockText.vue'
 import FormLabel from '@/library/components/text/FormLabel.vue'
 import { useErrorMessage } from '@/shared/hooks/useErrorMessage.ts'
 import { useFormUtil } from '@/shared/hooks/useForm.ts'
-import FormField from '@/shared/layouts/forms/FormField.vue'
-import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
+import FormField from '@/shared/forms/layouts/FormField.vue'
+import FormLayout from '@/shared/forms/layouts/FormLayout.vue'
 import {
   initialValues,
   validationSchema,

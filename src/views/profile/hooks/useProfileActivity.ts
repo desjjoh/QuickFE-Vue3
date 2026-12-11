@@ -1,7 +1,7 @@
 import { computed, type ComputedRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { ActivityTimelineItemData } from '@/library/components/timeline/ActivityTimeline.vue'
-import type { AccountActivityDetailDto } from '@/library/models/audit'
+import type { AccountActivityDetailDto } from '@/api/models/audit'
 import { useProfileStore } from '../stores/profile'
 import { useAuditPresentation } from '@/shared/hooks/useAuditPresentation'
 

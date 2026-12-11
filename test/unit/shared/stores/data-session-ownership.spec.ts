@@ -3,8 +3,8 @@ import { createPinia, setActivePinia } from 'pinia'
 import { flushPromises } from '@vue/test-utils'
 import { deferred } from '@test/support/async'
 import { buildAudit, buildUser } from '@test/support/fixtures'
-import { AccountActivitySummaryDto, AuditDto, AuditSummaryDto } from '@/library/models/audit'
-import { SessionDto, UserAdministrationSummaryDto } from '@/library/models/user'
+import { AccountActivitySummaryDto, AuditDto, AuditSummaryDto } from '@/api/models/audit'
+import { SessionDto, UserAdministrationSummaryDto } from '@/api/models/user'
 import { useProfileStore } from '@/views/profile/stores/profile'
 import { useSettingsStore } from '@/views/settings/stores/settings'
 import { useAdministrationUsersStore } from '@/views/administration/stores/users'
@@ -26,7 +26,7 @@ const mocks = vi.hoisted(() => ({
   },
 }))
 vi.mock('@/shared/stores/auth', () => ({ useAuthStore: () => mocks.auth }))
-vi.mock('@/shared/api/useLocalhostAPI', () => ({
+vi.mock('@/api/useLocalhostAPI', () => ({
   useLocalHostAPI: () => ({
     account: { activity: mocks.activity, sessions: { list: mocks.sessions } },
     administration: {

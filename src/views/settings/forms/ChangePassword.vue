@@ -132,8 +132,8 @@ import { useFormUtil } from '@/shared/hooks/useForm'
 import BaseButton from '@/library/components/buttons/BaseButton.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
 import FormLabel from '@/library/components/text/FormLabel.vue'
-import FormField from '@/shared/layouts/forms/FormField.vue'
-import FormLayout from '@/shared/layouts/forms/FormLayout.vue'
+import FormField from '@/shared/forms/layouts/FormField.vue'
+import FormLayout from '@/shared/forms/layouts/FormLayout.vue'
 
 import {
   validationSchema,
@@ -143,7 +143,7 @@ import {
 
 import PasswordInput from '@/library/components/inputs/PasswordInput.vue'
 import FlexBox from '@/library/components/flex/FlexBox.vue'
-import FormSection from '@/shared/layouts/forms/FormSection.vue'
+import FormSection from '@/shared/forms/layouts/FormSection.vue'
 import { useErrorMessage } from '@/shared/hooks/useErrorMessage.ts'
 
 const { callbackSubmit, callbackCancel } = defineProps<ChangePasswordFormProps>()

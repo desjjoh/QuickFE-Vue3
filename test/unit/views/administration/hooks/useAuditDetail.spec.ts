@@ -3,11 +3,11 @@ import { defineComponent, ref, reactive } from 'vue'
 import { createPinia, setActivePinia } from 'pinia'
 import { mountLibrary } from '@test/support/mount'
 import AuditDetailModal from '@/views/administration/pages/audit-log/components/AuditDetailModal.vue'
-import ModalHost from '@/library/components/modal/ModalHost.vue'
+import ModalHost from '@/shared/widgets/ModalHost.vue'
 import { useAdministrationActivityStore } from '@/views/administration/stores/activity'
 import { useModalStore } from '@/shared/stores/modal'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
-import { AuditDto, AuditSummaryDto } from '@/library/models/audit'
+import { AuditDto, AuditSummaryDto } from '@/api/models/audit'
 import { auditFixture } from '@test/support/api-fixtures'
 import { useAuditDetail } from '@/views/administration/hooks/useAuditDetail'
 import { deferred } from '@test/support/async'
@@ -26,7 +26,7 @@ vi.mock('@/shared/stores/auth', () => ({ useAuthStore: () => reactive(mocks.auth
 vi.mock('focus-trap', () => ({
   createFocusTrap: () => ({ activate: vi.fn(), deactivate: vi.fn() }),
 }))
-vi.mock('@/shared/api/useLocalhostAPI', () => ({
+vi.mock('@/api/useLocalhostAPI', () => ({
   useLocalHostAPI: () => ({ administration: { audits: { detail: mocks.detail } } }),
 }))
 const wrappers: VueWrapper[] = []

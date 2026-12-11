@@ -103,7 +103,7 @@ import IconButton from '@/library/components/buttons/IconButton.vue'
 import SelectInput from '@/library/components/inputs/SelectInput.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
 
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 import FormLabel from '../text/FormLabel.vue'
 
 const props = withDefaults(

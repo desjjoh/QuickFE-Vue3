@@ -7,9 +7,9 @@ import { useReferenceTranslations } from '@/shared/hooks/useReferenceTranslation
 import { useAuditPresentation } from '@/shared/hooks/useAuditPresentation'
 import { useJsonViewer } from '@/shared/hooks/useJsonViewer'
 import { useErrorMessage, getFallbackMessage, getStack } from '@/shared/hooks/useErrorMessage'
-import { RoleDto } from '@/library/models/reference'
+import { RoleDto } from '@/api/models/reference'
 import { buildUser, buildAudit } from '@test/support/fixtures'
-import { AuditDto } from '@/library/models/audit'
+import { AuditDto } from '@/api/models/audit'
 
 describe('reactive presentation and fallbacks', () => {
   it('uses translated roles/status/domains, preserves unknown labels and reacts to locale changes', async () => {

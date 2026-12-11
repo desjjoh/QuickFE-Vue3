@@ -64,7 +64,7 @@ import FlexBox from '@/library/components/flex/FlexBox.vue'
 import ProgressBar from '@/library/components/progress/ProgressBar.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
 import InlineText from '@/library/components/text/InlineText.vue'
-import type { UserAdministrationMetricsDto } from '@/library/models/user'
+import type { UserAdministrationMetricsDto } from '@/api/models/user'
 
 const { metrics } = defineProps<{ metrics: UserAdministrationMetricsDto }>()
 const mfaAdoption = computed(() => metrics.getMfaAdoption())

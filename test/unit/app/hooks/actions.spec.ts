@@ -49,7 +49,7 @@ vi.mock('@/shared/stores/modal', () => ({ useModalStore: () => mocks.modal }))
 vi.mock('@/shared/stores/offcanvas', () => ({ useOffcanvas: () => mocks.offcanvas }))
 vi.mock('@/shared/stores/toasts', () => ({ useToastStore: () => mocks.toast }))
 vi.mock('@/shared/stores/auth', () => ({ useAuthStore: () => mocks.auth }))
-vi.mock('@/shared/api/useLocalhostAPI', () => ({
+vi.mock('@/api/useLocalhostAPI', () => ({
   useLocalHostAPI: () => ({ authentication: mocks.authentication, account: mocks.account }),
 }))
 beforeEach(() => {

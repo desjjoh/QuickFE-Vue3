@@ -1,4 +1,4 @@
-import type { CountryDto } from '@/library/models/reference'
+import type { CountryDto } from '@/api/models/reference'
 import * as Yup from 'yup'
 
 export type proptype = {

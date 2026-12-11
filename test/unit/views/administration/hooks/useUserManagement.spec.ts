@@ -5,7 +5,7 @@ import { createTestRouter, mountLibrary } from '@test/support/mount'
 import { deferred } from '@test/support/async'
 import { userFixture } from '@test/support/api-fixtures'
 import { RoleKey, UserAdministrationPermissions, type PermissionKey } from '@/config/permissions'
-import { UserAdministrationSummaryDto } from '@/library/models/user'
+import { UserAdministrationSummaryDto } from '@/api/models/user'
 import { useModalStore } from '@/shared/stores/modal'
 import { useUserManagement } from '@/views/administration/hooks/useUserManagement'
 import UserDetailModal from '@/views/administration/pages/users/components/UserDetailModal.vue'
@@ -25,7 +25,7 @@ const mocks = vi.hoisted(() => ({
   },
 }))
 vi.mock('@/shared/stores/auth', () => ({ useAuthStore: () => reactive(mocks.auth) }))
-vi.mock('@/shared/api/useLocalhostAPI', () => ({
+vi.mock('@/api/useLocalhostAPI', () => ({
   useLocalHostAPI: () => ({
     administration: { users: { getUsers: mocks.getUsers, deleteUser: mocks.deleteUser } },
   }),

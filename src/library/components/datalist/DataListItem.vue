@@ -28,7 +28,7 @@
 
 <script setup lang="ts">
 import BlockText from '@/library/components/text/BlockText.vue'
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 import { computed, type ComputedRef } from 'vue'
 import type { Size } from '../text/text.ts'
 

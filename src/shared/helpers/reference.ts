@@ -1,4 +1,4 @@
-import type { CountryDto } from '@/library/models/reference'
+import type { CountryDto } from '@/api/models/reference'
 
 export function formatPostalCode(postalCode: string, country: CountryDto | undefined): string {
   const normalized = postalCode.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()

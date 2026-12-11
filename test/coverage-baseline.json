@@ -2,7 +2,7 @@
   "version": 1,
   "provider": "v8",
   "vitest": "4.1.11",
-  "reason": "Archive the article feature and remeasure active code with regression checks for remaining account and audit behavior. Existing coverage floors are preserved.",
+  "reason": "Move the API layer, UI hooks, app widgets, shared form and layout files, and i18n into their owning directories, consolidate navigation under config, and retire the Settings button variant file. Preserve coverage counters for retained code.",
   "policy": {
     "include": ["src/**/*.ts", "src/**/*.vue"],
     "exclude": [
@@ -18,11 +18,11 @@
   "global": {
     "statements": {
       "covered": 3831,
-      "total": 6640
+      "total": 6639
     },
     "lines": {
       "covered": 3413,
-      "total": 5925
+      "total": 5924
     },
     "functions": {
       "covered": 1122,
@@ -52,6 +52,60 @@
         "total": 4
       }
     },
+    "src/api": {
+      "statements": {
+        "covered": 30,
+        "total": 30
+      },
+      "lines": {
+        "covered": 25,
+        "total": 25
+      },
+      "functions": {
+        "covered": 8,
+        "total": 8
+      },
+      "branches": {
+        "covered": 26,
+        "total": 26
+      }
+    },
+    "src/api/models": {
+      "statements": {
+        "covered": 224,
+        "total": 226
+      },
+      "lines": {
+        "covered": 221,
+        "total": 221
+      },
+      "functions": {
+        "covered": 48,
+        "total": 50
+      },
+      "branches": {
+        "covered": 57,
+        "total": 62
+      }
+    },
+    "src/api/routes": {
+      "statements": {
+        "covered": 95,
+        "total": 100
+      },
+      "lines": {
+        "covered": 95,
+        "total": 100
+      },
+      "functions": {
+        "covered": 64,
+        "total": 69
+      },
+      "branches": {
+        "covered": 14,
+        "total": 16
+      }
+    },
     "src/app": {
       "statements": {
         "covered": 0,
@@ -68,24 +122,6 @@
       "branches": {
         "covered": 0,
         "total": 21
-      }
-    },
-    "src/app/config": {
-      "statements": {
-        "covered": 0,
-        "total": 3
-      },
-      "lines": {
-        "covered": 0,
-        "total": 3
-      },
-      "functions": {
-        "covered": 0,
-        "total": 0
-      },
-      "branches": {
-        "covered": 0,
-        "total": 0
       }
     },
     "src/app/forms": {
@@ -163,11 +199,11 @@
     "src/config": {
       "statements": {
         "covered": 40,
-        "total": 40
+        "total": 44
       },
       "lines": {
         "covered": 34,
-        "total": 34
+        "total": 38
       },
       "functions": {
         "covered": 7,
@@ -176,6 +212,42 @@
       "branches": {
         "covered": 16,
         "total": 16
+      }
+    },
+    "src/i18n": {
+      "statements": {
+        "covered": 55,
+        "total": 66
+      },
+      "lines": {
+        "covered": 48,
+        "total": 54
+      },
+      "functions": {
+        "covered": 14,
+        "total": 15
+      },
+      "branches": {
+        "covered": 23,
+        "total": 35
+      }
+    },
+    "src/i18n/locales": {
+      "statements": {
+        "covered": 0,
+        "total": 0
+      },
+      "lines": {
+        "covered": 0,
+        "total": 0
+      },
+      "functions": {
+        "covered": 0,
+        "total": 0
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0
       }
     },
     "src/library/components": {
@@ -448,24 +520,6 @@
         "total": 5
       }
     },
-    "src/library/components/modal": {
-      "statements": {
-        "covered": 56,
-        "total": 63
-      },
-      "lines": {
-        "covered": 49,
-        "total": 52
-      },
-      "functions": {
-        "covered": 17,
-        "total": 18
-      },
-      "branches": {
-        "covered": 20,
-        "total": 27
-      }
-    },
     "src/library/components/navbar": {
       "statements": {
         "covered": 0,
@@ -484,76 +538,22 @@
         "total": 0
       }
     },
-    "src/library/components/offcanvas": {
-      "statements": {
-        "covered": 61,
-        "total": 68
-      },
-      "lines": {
-        "covered": 51,
-        "total": 54
-      },
-      "functions": {
-        "covered": 18,
-        "total": 20
-      },
-      "branches": {
-        "covered": 26,
-        "total": 36
-      }
-    },
     "src/library/components/progress": {
       "statements": {
         "covered": 25,
-        "total": 56
+        "total": 25
       },
       "lines": {
         "covered": 25,
-        "total": 52
+        "total": 25
       },
       "functions": {
         "covered": 9,
-        "total": 15
+        "total": 9
       },
       "branches": {
         "covered": 10,
-        "total": 21
-      }
-    },
-    "src/library/components/routers": {
-      "statements": {
-        "covered": 0,
-        "total": 21
-      },
-      "lines": {
-        "covered": 0,
-        "total": 20
-      },
-      "functions": {
-        "covered": 0,
-        "total": 11
-      },
-      "branches": {
-        "covered": 0,
-        "total": 11
-      }
-    },
-    "src/library/components/splash": {
-      "statements": {
-        "covered": 0,
-        "total": 39
-      },
-      "lines": {
-        "covered": 0,
-        "total": 36
-      },
-      "functions": {
-        "covered": 0,
-        "total": 29
-      },
-      "branches": {
-        "covered": 0,
-        "total": 4
+        "total": 12
       }
     },
     "src/library/components/table": {
@@ -631,19 +631,19 @@
     "src/library/components/toasts": {
       "statements": {
         "covered": 15,
-        "total": 58
+        "total": 16
       },
       "lines": {
         "covered": 14,
-        "total": 55
+        "total": 15
       },
       "functions": {
         "covered": 4,
-        "total": 17
+        "total": 5
       },
       "branches": {
         "covered": 9,
-        "total": 18
+        "total": 9
       }
     },
     "src/library/components/tooltips": {
@@ -664,22 +664,22 @@
         "total": 32
       }
     },
-    "src/library/models": {
+    "src/library/hooks": {
       "statements": {
-        "covered": 224,
-        "total": 226
+        "covered": 95,
+        "total": 112
       },
       "lines": {
-        "covered": 221,
-        "total": 221
+        "covered": 84,
+        "total": 92
       },
       "functions": {
-        "covered": 48,
-        "total": 50
+        "covered": 27,
+        "total": 30
       },
       "branches": {
-        "covered": 57,
-        "total": 62
+        "covered": 45,
+        "total": 65
       }
     },
     "src/router": {
@@ -736,148 +736,130 @@
         "total": 0
       }
     },
-    "src/shared/api": {
-      "statements": {
-        "covered": 103,
-        "total": 108
-      },
-      "lines": {
-        "covered": 103,
-        "total": 108
-      },
-      "functions": {
-        "covered": 65,
-        "total": 70
-      },
-      "branches": {
-        "covered": 14,
-        "total": 16
-      }
-    },
     "src/shared/forms": {
       "statements": {
-        "covered": 31,
-        "total": 103
+        "covered": 62,
+        "total": 140
       },
       "lines": {
-        "covered": 27,
-        "total": 93
+        "covered": 57,
+        "total": 129
       },
       "functions": {
-        "covered": 17,
-        "total": 60
+        "covered": 40,
+        "total": 88
       },
       "branches": {
-        "covered": 1,
-        "total": 15
+        "covered": 12,
+        "total": 27
       }
     },
     "src/shared/helpers": {
       "statements": {
-        "covered": 331,
-        "total": 345
+        "covered": 309,
+        "total": 323
       },
       "lines": {
-        "covered": 279,
-        "total": 286
+        "covered": 262,
+        "total": 269
       },
       "functions": {
-        "covered": 71,
-        "total": 71
+        "covered": 64,
+        "total": 64
       },
       "branches": {
-        "covered": 260,
-        "total": 276
+        "covered": 234,
+        "total": 250
       }
     },
     "src/shared/hooks": {
       "statements": {
-        "covered": 502,
-        "total": 528
+        "covered": 407,
+        "total": 416
       },
       "lines": {
-        "covered": 439,
-        "total": 453
+        "covered": 355,
+        "total": 361
       },
       "functions": {
-        "covered": 149,
-        "total": 154
+        "covered": 122,
+        "total": 124
       },
       "branches": {
-        "covered": 306,
-        "total": 342
-      }
-    },
-    "src/shared/i18n": {
-      "statements": {
-        "covered": 15,
-        "total": 15
-      },
-      "lines": {
-        "covered": 13,
-        "total": 13
-      },
-      "functions": {
-        "covered": 3,
-        "total": 3
-      },
-      "branches": {
-        "covered": 6,
-        "total": 6
+        "covered": 261,
+        "total": 277
       }
     },
     "src/shared/layouts": {
       "statements": {
-        "covered": 29,
-        "total": 88
+        "covered": 0,
+        "total": 53
       },
       "lines": {
-        "covered": 28,
-        "total": 81
+        "covered": 0,
+        "total": 47
       },
       "functions": {
-        "covered": 23,
-        "total": 37
+        "covered": 0,
+        "total": 9
       },
       "branches": {
-        "covered": 11,
-        "total": 25
+        "covered": 0,
+        "total": 13
+      }
+    },
+    "src/shared/pages": {
+      "statements": {
+        "covered": 0,
+        "total": 39
+      },
+      "lines": {
+        "covered": 0,
+        "total": 36
+      },
+      "functions": {
+        "covered": 0,
+        "total": 29
+      },
+      "branches": {
+        "covered": 0,
+        "total": 4
       }
     },
     "src/shared/stores": {
       "statements": {
-        "covered": 639,
-        "total": 666
+        "covered": 599,
+        "total": 615
       },
       "lines": {
-        "covered": 552,
-        "total": 566
+        "covered": 517,
+        "total": 525
       },
       "functions": {
-        "covered": 150,
-        "total": 157
+        "covered": 139,
+        "total": 145
       },
       "branches": {
-        "covered": 403,
-        "total": 432
+        "covered": 386,
+        "total": 403
       }
     },
-    "src/shared/types": {
+    "src/shared/widgets": {
       "statements": {
-        "covered": 2,
-        "total": 2
+        "covered": 117,
+        "total": 225
       },
       "lines": {
-        "covered": 2,
-        "total": 2
+        "covered": 100,
+        "total": 193
       },
       "functions": {
-        "covered": 0,
-        "total": 0
+        "covered": 35,
+        "total": 67
       },
       "branches": {
-        "covered": 0,
-        "total": 0
+        "covered": 46,
+        "total": 92
       }
     },
     "src/views/administration": {
@@ -892,24 +874,6 @@
       "functions": {
         "covered": 0,
         "total": 2
-      },
-      "branches": {
-        "covered": 0,
-        "total": 0
-      }
-    },
-    "src/views/administration/config": {
-      "statements": {
-        "covered": 0,
-        "total": 1
-      },
-      "lines": {
-        "covered": 0,
-        "total": 1
-      },
-      "functions": {
-        "covered": 0,
-        "total": 0
       },
       "branches": {
         "covered": 0,
@@ -1240,24 +1204,6 @@
         "total": 0
       }
     },
-    "src/views/settings/config": {
-      "statements": {
-        "covered": 0,
-        "total": 1
-      },
-      "lines": {
-        "covered": 0,
-        "total": 1
-      },
-      "functions": {
-        "covered": 0,
-        "total": 0
-      },
-      "branches": {
-        "covered": 0,
-        "total": 0
-      }
-    },
     "src/views/settings/forms": {
       "statements": {
         "covered": 2,
@@ -1458,6 +1404,312 @@
         "total": 0
       }
     },
+    "src/api/models/administration.ts": {
+      "statements": {
+        "covered": 13,
+        "total": 13
+      },
+      "lines": {
+        "covered": 13,
+        "total": 13
+      },
+      "functions": {
+        "covered": 4,
+        "total": 4
+      },
+      "branches": {
+        "covered": 13,
+        "total": 13
+      }
+    },
+    "src/api/models/audit.ts": {
+      "statements": {
+        "covered": 63,
+        "total": 63
+      },
+      "lines": {
+        "covered": 63,
+        "total": 63
+      },
+      "functions": {
+        "covered": 9,
+        "total": 9
+      },
+      "branches": {
+        "covered": 15,
+        "total": 15
+      }
+    },
+    "src/api/models/base.ts": {
+      "statements": {
+        "covered": 3,
+        "total": 3
+      },
+      "lines": {
+        "covered": 3,
+        "total": 3
+      },
+      "functions": {
+        "covered": 1,
+        "total": 1
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0
+      }
+    },
+    "src/api/models/email-otp.ts": {
+      "statements": {
+        "covered": 0,
+        "total": 0
+      },
+      "lines": {
+        "covered": 0,
+        "total": 0
+      },
+      "functions": {
+        "covered": 0,
+        "total": 0
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0
+      }
+    },
+    "src/api/models/mfa.ts": {
+      "statements": {
+        "covered": 2,
+        "total": 2
+      },
+      "lines": {
+        "covered": 2,
+        "total": 2
+      },
+      "functions": {
+        "covered": 2,
+        "total": 2
+      },
+      "branches": {
+        "covered": 2,
+        "total": 2
+      }
+    },
+    "src/api/models/pagination.ts": {
+      "statements": {
+        "covered": 9,
+        "total": 9
+      },
+      "lines": {
+        "covered": 8,
+        "total": 8
+      },
+      "functions": {
+        "covered": 3,
+        "total": 3
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0
+      }
+    },
+    "src/api/models/reference.ts": {
+      "statements": {
+        "covered": 41,
+        "total": 43
+      },
+      "lines": {
+        "covered": 41,
+        "total": 41
+      },
+      "functions": {
+        "covered": 6,
+        "total": 8
+      },
+      "branches": {
+        "covered": 5,
+        "total": 6
+      }
+    },
+    "src/api/models/token.ts": {
+      "statements": {
+        "covered": 8,
+        "total": 8
+      },
+      "lines": {
+        "covered": 8,
+        "total": 8
+      },
+      "functions": {
+        "covered": 2,
+        "total": 2
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0
+      }
+    },
+    "src/api/models/user.ts": {
+      "statements": {
+        "covered": 85,
+        "total": 85
+      },
+      "lines": {
+        "covered": 83,
+        "total": 83
+      },
+      "functions": {
+        "covered": 21,
+        "total": 21
+      },
+      "branches": {
+        "covered": 22,
+        "total": 26
+      }
+    },
+    "src/api/request.ts": {
+      "statements": {
+        "covered": 22,
+        "total": 22
+      },
+      "lines": {
+        "covered": 17,
+        "total": 17
+      },
+      "functions": {
+        "covered": 7,
+        "total": 7
+      },
+      "branches": {
+        "covered": 26,
+        "total": 26
+      }
+    },
+    "src/api/routes/useAccountRoutes.ts": {
+      "statements": {
+        "covered": 38,
+        "total": 42
+      },
+      "lines": {
+        "covered": 38,
+        "total": 42
+      },
+      "functions": {
+        "covered": 19,
+        "total": 23
+      },
+      "branches": {
+        "covered": 8,
+        "total": 9
+      }
+    },
+    "src/api/routes/useAdministrationRoutes.ts": {
+      "statements": {
+        "covered": 18,
+        "total": 18
+      },
+      "lines": {
+        "covered": 18,
+        "total": 18
+      },
+      "functions": {
+        "covered": 13,
+        "total": 13
+      },
+      "branches": {
+        "covered": 5,
+        "total": 5
+      }
+    },
+    "src/api/routes/useAuthRoutes.ts": {
+      "statements": {
+        "covered": 21,
+        "total": 22
+      },
+      "lines": {
+        "covered": 21,
+        "total": 22
+      },
+      "functions": {
+        "covered": 18,
+        "total": 19
+      },
+      "branches": {
+        "covered": 1,
+        "total": 2
+      }
+    },
+    "src/api/routes/usePublicRoutes.ts": {
+      "statements": {
+        "covered": 8,
+        "total": 8
+      },
+      "lines": {
+        "covered": 8,
+        "total": 8
+      },
+      "functions": {
+        "covered": 7,
+        "total": 7
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0
+      }
+    },
+    "src/api/routes/useSecurityRoutes.ts": {
+      "statements": {
+        "covered": 3,
+        "total": 3
+      },
+      "lines": {
+        "covered": 3,
+        "total": 3
+      },
+      "functions": {
+        "covered": 2,
+        "total": 2
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0
+      }
+    },
+    "src/api/routes/useSessionRoutes.ts": {
+      "statements": {
+        "covered": 7,
+        "total": 7
+      },
+      "lines": {
+        "covered": 7,
+        "total": 7
+      },
+      "functions": {
+        "covered": 5,
+        "total": 5
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0
+      }
+    },
+    "src/api/useLocalhostAPI.ts": {
+      "statements": {
+        "covered": 8,
+        "total": 8
+      },
+      "lines": {
+        "covered": 8,
+        "total": 8
+      },
+      "functions": {
+        "covered": 1,
+        "total": 1
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0
+      }
+    },
     "src/app/AppFrame.vue": {
       "statements": {
         "covered": 0,
@@ -1474,24 +1726,6 @@
       "branches": {
         "covered": 0,
         "total": 21
-      }
-    },
-    "src/app/config/navigation.ts": {
-      "statements": {
-        "covered": 0,
-        "total": 3
-      },
-      "lines": {
-        "covered": 0,
-        "total": 3
-      },
-      "functions": {
-        "covered": 0,
-        "total": 0
-      },
-      "branches": {
-        "covered": 0,
-        "total": 0
       }
     },
     "src/app/forms/CreateAccount.vue": {
@@ -1906,6 +2140,24 @@
       "branches": {
         "covered": 4,
         "total": 4
+      }
+    },
+    "src/config/navigation.ts": {
+      "statements": {
+        "covered": 0,
+        "total": 4
+      },
+      "lines": {
+        "covered": 0,
+        "total": 4
+      },
+      "functions": {
+        "covered": 0,
+        "total": 0
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0
       }
     },
     "src/config/permissions.ts": {
@@ -2934,7 +3186,7 @@
         "total": 2
       }
     },
-    "src/library/components/modal/ModalHost.vue": {
+    "src/shared/widgets/ModalHost.vue": {
       "statements": {
         "covered": 56,
         "total": 63
@@ -2970,7 +3222,7 @@
         "total": 0
       }
     },
-    "src/library/components/offcanvas/OffcanvasHost.vue": {
+    "src/shared/widgets/OffcanvasHost.vue": {
       "statements": {
         "covered": 61,
         "total": 68
@@ -3024,7 +3276,7 @@
         "total": 0
       }
     },
-    "src/library/components/progress/PageLoadProgress.vue": {
+    "src/shared/widgets/PageLoadProgress.vue": {
       "statements": {
         "covered": 0,
         "total": 31
@@ -3078,7 +3330,7 @@
         "total": 0
       }
     },
-    "src/library/components/routers/RouterComponent.vue": {
+    "src/shared/widgets/RouterComponent.vue": {
       "statements": {
         "covered": 0,
         "total": 21
@@ -3096,7 +3348,7 @@
         "total": 11
       }
     },
-    "src/library/components/splash/ErrorSplashView.vue": {
+    "src/shared/pages/ErrorSplashView.vue": {
       "statements": {
         "covered": 0,
         "total": 18
@@ -3114,7 +3366,7 @@
         "total": 4
       }
     },
-    "src/library/components/splash/InitializingSplashView.vue": {
+    "src/shared/pages/InitializingSplashView.vue": {
       "statements": {
         "covered": 0,
         "total": 11
@@ -3132,7 +3384,7 @@
         "total": 0
       }
     },
-    "src/library/components/splash/UnauthorizedView.vue": {
+    "src/shared/pages/UnauthorizedView.vue": {
       "statements": {
         "covered": 0,
         "total": 10
@@ -3456,7 +3708,7 @@
         "total": 9
       }
     },
-    "src/library/components/toasts/ToastHost.vue": {
+    "src/shared/widgets/ToastHost.vue": {
       "statements": {
         "covered": 0,
         "total": 42
@@ -3490,168 +3742,6 @@
       "branches": {
         "covered": 15,
         "total": 32
-      }
-    },
-    "src/library/models/administration.ts": {
-      "statements": {
-        "covered": 13,
-        "total": 13
-      },
-      "lines": {
-        "covered": 13,
-        "total": 13
-      },
-      "functions": {
-        "covered": 4,
-        "total": 4
-      },
-      "branches": {
-        "covered": 13,
-        "total": 13
-      }
-    },
-    "src/library/models/audit.ts": {
-      "statements": {
-        "covered": 63,
-        "total": 63
-      },
-      "lines": {
-        "covered": 63,
-        "total": 63
-      },
-      "functions": {
-        "covered": 9,
-        "total": 9
-      },
-      "branches": {
-        "covered": 15,
-        "total": 15
-      }
-    },
-    "src/library/models/base.ts": {
-      "statements": {
-        "covered": 3,
-        "total": 3
-      },
-      "lines": {
-        "covered": 3,
-        "total": 3
-      },
-      "functions": {
-        "covered": 1,
-        "total": 1
-      },
-      "branches": {
-        "covered": 0,
-        "total": 0
-      }
-    },
-    "src/library/models/email-otp.ts": {
-      "statements": {
-        "covered": 0,
-        "total": 0
-      },
-      "lines": {
-        "covered": 0,
-        "total": 0
-      },
-      "functions": {
-        "covered": 0,
-        "total": 0
-      },
-      "branches": {
-        "covered": 0,
-        "total": 0
-      }
-    },
-    "src/library/models/mfa.ts": {
-      "statements": {
-        "covered": 2,
-        "total": 2
-      },
-      "lines": {
-        "covered": 2,
-        "total": 2
-      },
-      "functions": {
-        "covered": 2,
-        "total": 2
-      },
-      "branches": {
-        "covered": 2,
-        "total": 2
-      }
-    },
-    "src/library/models/pagination.ts": {
-      "statements": {
-        "covered": 9,
-        "total": 9
-      },
-      "lines": {
-        "covered": 8,
-        "total": 8
-      },
-      "functions": {
-        "covered": 3,
-        "total": 3
-      },
-      "branches": {
-        "covered": 0,
-        "total": 0
-      }
-    },
-    "src/library/models/reference.ts": {
-      "statements": {
-        "covered": 41,
-        "total": 43
-      },
-      "lines": {
-        "covered": 41,
-        "total": 41
-      },
-      "functions": {
-        "covered": 6,
-        "total": 8
-      },
-      "branches": {
-        "covered": 5,
-        "total": 6
-      }
-    },
-    "src/library/models/token.ts": {
-      "statements": {
-        "covered": 8,
-        "total": 8
-      },
-      "lines": {
-        "covered": 8,
-        "total": 8
-      },
-      "functions": {
-        "covered": 2,
-        "total": 2
-      },
-      "branches": {
-        "covered": 0,
-        "total": 0
-      }
-    },
-    "src/library/models/user.ts": {
-      "statements": {
-        "covered": 85,
-        "total": 85
-      },
-      "lines": {
-        "covered": 83,
-        "total": 83
-      },
-      "functions": {
-        "covered": 21,
-        "total": 21
-      },
-      "branches": {
-        "covered": 22,
-        "total": 26
       }
     },
     "src/main.ts": {
@@ -3846,132 +3936,6 @@
       "functions": {
         "covered": 0,
         "total": 0
-      },
-      "branches": {
-        "covered": 0,
-        "total": 0
-      }
-    },
-    "src/shared/api/routes/useAccountRoutes.ts": {
-      "statements": {
-        "covered": 38,
-        "total": 42
-      },
-      "lines": {
-        "covered": 38,
-        "total": 42
-      },
-      "functions": {
-        "covered": 19,
-        "total": 23
-      },
-      "branches": {
-        "covered": 8,
-        "total": 9
-      }
-    },
-    "src/shared/api/routes/useAdministrationRoutes.ts": {
-      "statements": {
-        "covered": 18,
-        "total": 18
-      },
-      "lines": {
-        "covered": 18,
-        "total": 18
-      },
-      "functions": {
-        "covered": 13,
-        "total": 13
-      },
-      "branches": {
-        "covered": 5,
-        "total": 5
-      }
-    },
-    "src/shared/api/routes/useAuthRoutes.ts": {
-      "statements": {
-        "covered": 21,
-        "total": 22
-      },
-      "lines": {
-        "covered": 21,
-        "total": 22
-      },
-      "functions": {
-        "covered": 18,
-        "total": 19
-      },
-      "branches": {
-        "covered": 1,
-        "total": 2
-      }
-    },
-    "src/shared/api/routes/usePublicRoutes.ts": {
-      "statements": {
-        "covered": 8,
-        "total": 8
-      },
-      "lines": {
-        "covered": 8,
-        "total": 8
-      },
-      "functions": {
-        "covered": 7,
-        "total": 7
-      },
-      "branches": {
-        "covered": 0,
-        "total": 0
-      }
-    },
-    "src/shared/api/routes/useSecurityRoutes.ts": {
-      "statements": {
-        "covered": 3,
-        "total": 3
-      },
-      "lines": {
-        "covered": 3,
-        "total": 3
-      },
-      "functions": {
-        "covered": 2,
-        "total": 2
-      },
-      "branches": {
-        "covered": 0,
-        "total": 0
-      }
-    },
-    "src/shared/api/routes/useSessionRoutes.ts": {
-      "statements": {
-        "covered": 7,
-        "total": 7
-      },
-      "lines": {
-        "covered": 7,
-        "total": 7
-      },
-      "functions": {
-        "covered": 5,
-        "total": 5
-      },
-      "branches": {
-        "covered": 0,
-        "total": 0
-      }
-    },
-    "src/shared/api/useLocalhostAPI.ts": {
-      "statements": {
-        "covered": 8,
-        "total": 8
-      },
-      "lines": {
-        "covered": 8,
-        "total": 8
-      },
-      "functions": {
-        "covered": 1,
-        "total": 1
       },
       "branches": {
         "covered": 0,
@@ -4284,24 +4248,6 @@
         "total": 0
       }
     },
-    "src/shared/helpers/request.ts": {
-      "statements": {
-        "covered": 22,
-        "total": 22
-      },
-      "lines": {
-        "covered": 17,
-        "total": 17
-      },
-      "functions": {
-        "covered": 7,
-        "total": 7
-      },
-      "branches": {
-        "covered": 26,
-        "total": 26
-      }
-    },
     "src/shared/helpers/route-access.ts": {
       "statements": {
         "covered": 7,
@@ -4464,7 +4410,7 @@
         "total": 38
       }
     },
-    "src/shared/hooks/useDebounce.ts": {
+    "src/library/hooks/useDebounce.ts": {
       "statements": {
         "covered": 13,
         "total": 13
@@ -4482,7 +4428,7 @@
         "total": 5
       }
     },
-    "src/shared/hooks/useDismissableLayer.ts": {
+    "src/library/hooks/useDismissableLayer.ts": {
       "statements": {
         "covered": 39,
         "total": 43
@@ -4536,7 +4482,7 @@
         "total": 26
       }
     },
-    "src/shared/hooks/useFloatingOverlay.ts": {
+    "src/library/hooks/useFloatingOverlay.ts": {
       "statements": {
         "covered": 19,
         "total": 20
@@ -4842,7 +4788,7 @@
         "total": 12
       }
     },
-    "src/shared/hooks/useViewport.ts": {
+    "src/library/hooks/useViewport.ts": {
       "statements": {
         "covered": 24,
         "total": 36
@@ -4860,7 +4806,7 @@
         "total": 18
       }
     },
-    "src/shared/i18n/index.ts": {
+    "src/i18n/index.ts": {
       "statements": {
         "covered": 15,
         "total": 15
@@ -4878,7 +4824,7 @@
         "total": 6
       }
     },
-    "src/shared/i18n/locales/en/index.ts": {
+    "src/i18n/locales/en/index.ts": {
       "statements": {
         "covered": 0,
         "total": 0
@@ -4896,7 +4842,7 @@
         "total": 0
       }
     },
-    "src/shared/i18n/locales/es/index.ts": {
+    "src/i18n/locales/es/index.ts": {
       "statements": {
         "covered": 0,
         "total": 0
@@ -4914,7 +4860,7 @@
         "total": 0
       }
     },
-    "src/shared/i18n/locales/fr/index.ts": {
+    "src/i18n/locales/fr/index.ts": {
       "statements": {
         "covered": 0,
         "total": 0
@@ -4932,7 +4878,7 @@
         "total": 0
       }
     },
-    "src/shared/layouts/pages/CenteredLayout.vue": {
+    "src/shared/layouts/CenteredLayout.vue": {
       "statements": {
         "covered": 0,
         "total": 3
@@ -4950,7 +4896,7 @@
         "total": 0
       }
     },
-    "src/shared/layouts/forms/CheckBoxGroup.vue": {
+    "src/shared/forms/layouts/CheckBoxGroup.vue": {
       "statements": {
         "covered": 0,
         "total": 6
@@ -4968,7 +4914,7 @@
         "total": 1
       }
     },
-    "src/shared/layouts/pages/FixedSidebar.vue": {
+    "src/shared/layouts/FixedSidebar.vue": {
       "statements": {
         "covered": 0,
         "total": 47
@@ -4986,7 +4932,7 @@
         "total": 12
       }
     },
-    "src/shared/layouts/forms/FormField.vue": {
+    "src/shared/forms/layouts/FormField.vue": {
       "statements": {
         "covered": 8,
         "total": 8
@@ -5004,7 +4950,7 @@
         "total": 3
       }
     },
-    "src/shared/layouts/forms/FormLayout.vue": {
+    "src/shared/forms/layouts/FormLayout.vue": {
       "statements": {
         "covered": 13,
         "total": 13
@@ -5022,7 +4968,7 @@
         "total": 4
       }
     },
-    "src/shared/layouts/forms/FormSection.vue": {
+    "src/shared/forms/layouts/FormSection.vue": {
       "statements": {
         "covered": 8,
         "total": 8
@@ -5040,7 +4986,7 @@
         "total": 4
       }
     },
-    "src/shared/layouts/pages/StackedLayout.vue": {
+    "src/shared/layouts/StackedLayout.vue": {
       "statements": {
         "covered": 0,
         "total": 3
@@ -5112,7 +5058,7 @@
         "total": 7
       }
     },
-    "src/shared/stores/locale.ts": {
+    "src/i18n/locale.ts": {
       "statements": {
         "covered": 40,
         "total": 51
@@ -5220,7 +5166,7 @@
         "total": 8
       }
     },
-    "src/shared/types/confirm-action.ts": {
+    "src/shared/forms/types/confirm-action.ts": {
       "statements": {
         "covered": 0,
         "total": 0
@@ -5238,7 +5184,7 @@
         "total": 0
       }
     },
-    "src/shared/types/mfa-verification.ts": {
+    "src/shared/forms/types/mfa-verification.ts": {
       "statements": {
         "covered": 1,
         "total": 1
@@ -5256,7 +5202,7 @@
         "total": 0
       }
     },
-    "src/shared/types/password-verification.ts": {
+    "src/shared/forms/types/password-verification.ts": {
       "statements": {
         "covered": 1,
         "total": 1
@@ -5286,24 +5232,6 @@
       "functions": {
         "covered": 0,
         "total": 2
-      },
-      "branches": {
-        "covered": 0,
-        "total": 0
-      }
-    },
-    "src/views/administration/config/navigation.ts": {
-      "statements": {
-        "covered": 0,
-        "total": 1
-      },
-      "lines": {
-        "covered": 0,
-        "total": 1
-      },
-      "functions": {
-        "covered": 0,
-        "total": 0
       },
       "branches": {
         "covered": 0,
@@ -6568,24 +6496,6 @@
       "branches": {
         "covered": 0,
         "total": 4
-      }
-    },
-    "src/views/settings/config/settings.ts": {
-      "statements": {
-        "covered": 0,
-        "total": 1
-      },
-      "lines": {
-        "covered": 0,
-        "total": 1
-      },
-      "functions": {
-        "covered": 0,
-        "total": 0
-      },
-      "branches": {
-        "covered": 0,
-        "total": 0
       }
     },
     "src/views/settings/forms/AddressDetails.vue": {

@@ -1,6 +1,6 @@
 import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 import { useI18n } from 'vue-i18n'
-import type { UserProfileDto } from '@/library/models/user'
+import type { UserProfileDto } from '@/api/models/user'
 import { formatIsoDate } from '@/shared/helpers/date'
 import { useFormatter } from './useFormatter'
 import { useReferenceTranslations } from './useReferenceTranslations'

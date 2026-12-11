@@ -1,4 +1,4 @@
-import type { AuditAdministrationMetrics } from '@/library/models/audit'
+import type { AuditAdministrationMetrics } from '@/api/models/audit'
 
 const firstRecordedDate = '2026-09-08'
 const endDate = '2026-12-01'

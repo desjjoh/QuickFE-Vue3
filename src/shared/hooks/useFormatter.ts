@@ -1,5 +1,5 @@
-import type { CountryDto } from '@/library/models/reference'
-import type { AddressDto, PhoneDto } from '@/library/models/user'
+import type { CountryDto } from '@/api/models/reference'
+import type { AddressDto, PhoneDto } from '@/api/models/user'
 import { useLibraryStore, type LibraryStore } from '@/shared/stores/library'
 import { formatPostalCode } from '@/shared/helpers/reference.ts'
 import { formatPhoneDigitGroups } from '@/shared/helpers/phone'

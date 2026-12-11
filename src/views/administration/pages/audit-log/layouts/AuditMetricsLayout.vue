@@ -20,7 +20,7 @@
 import FlexBox from '@/library/components/flex/FlexBox.vue'
 import GridBox from '@/library/components/grid/GridBox.vue'
 import GridCell from '@/library/components/grid/GridCell.vue'
-import { useViewport } from '@/shared/hooks/useViewport'
+import { useViewport } from '@/library/hooks/useViewport'
 
 const { isMobile } = useViewport()
 </script>

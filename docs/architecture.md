@@ -6,17 +6,19 @@
 
 ```text
 src/
+  api/       HTTP client, route adapters, and API models
   app/       Application shell, navigation, auth forms, and actions
-  config/    Environment defaults and permission definitions
-  library/   Reusable UI components, DTOs, SCSS tokens, and demo data
+  config/    Environment defaults, navigation menus, and permission definitions
+  i18n/      Translation setup, locale catalogues, and locale preferences
+  library/   Reusable UI components, UI hooks, SCSS tokens, and demo data
   router/    Route modules and route-access rendering
-  shared/    API adapters, stores, composables, helpers, layouts, and forms
+  shared/    Stores, composables, helpers, layouts, forms, and app widgets
   views/     Feature pages, widgets, stores, and form actions
   App.vue    Root route loading/error presentation
   main.ts    Application bootstrap
 ```
 
-Put generic UI in `library/components`, API-facing models in `library/models`, shared infrastructure in `shared`, and feature-specific behavior in its `views` area. The `@` alias resolves to `src`. Extend existing components and playground examples when a feature needs shared behavior.
+Put generic UI in `library/components`, API models in `api/models`, shared infrastructure in `shared`, and feature-specific behavior in its `views` area. The `@` alias resolves to `src`. Extend existing components and playground examples when a feature needs shared behavior.
 
 ## Runtime flow
 

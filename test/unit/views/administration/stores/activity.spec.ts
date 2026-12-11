@@ -3,7 +3,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { flushPromises } from '@vue/test-utils'
 import { deferred } from '@test/support/async'
 import { buildAudit } from '@test/support/fixtures'
-import { AuditAdministrationMetricsDto, AuditSummaryPageDto } from '@/library/models/audit'
+import { AuditAdministrationMetricsDto, AuditSummaryPageDto } from '@/api/models/audit'
 import {
   useAdministrationActivityStore,
   normalizeAdministrationActivityQuery,
@@ -21,7 +21,7 @@ const mocks = vi.hoisted(() => ({
     getValidAccessToken: vi.fn(),
   },
 }))
-vi.mock('@/shared/api/useLocalhostAPI', () => ({
+vi.mock('@/api/useLocalhostAPI', () => ({
   useLocalHostAPI: () => ({
     administration: { audits: { search: mocks.search }, metrics: { audits: mocks.metrics } },
   }),

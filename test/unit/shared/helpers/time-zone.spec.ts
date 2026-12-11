@@ -5,7 +5,7 @@ import {
   getTimezoneOffsetMinutes,
   sortTimezonesByOffset,
 } from '@/shared/helpers/time-zone'
-import { CountryDto } from '@/library/models/reference'
+import { CountryDto } from '@/api/models/reference'
 import { buildUser } from '@test/support/fixtures'
 import { formatPostalCode } from '@/shared/helpers/reference'
 

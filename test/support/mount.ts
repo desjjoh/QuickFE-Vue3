@@ -3,9 +3,9 @@ import { mount, type ComponentMountingOptions } from '@vue/test-utils'
 import { createI18n } from 'vue-i18n'
 import { createPinia } from 'pinia'
 import { createMemoryHistory, createRouter, type RouteRecordRaw } from 'vue-router'
-import en from '@/shared/i18n/locales/en'
-import fr from '@/shared/i18n/locales/fr'
-import es from '@/shared/i18n/locales/es'
+import en from '@/i18n/locales/en'
+import fr from '@/i18n/locales/fr'
+import es from '@/i18n/locales/es'
 
 export function createTestPlugins(locale: 'en' | 'fr' | 'es' = 'en') {
   return [

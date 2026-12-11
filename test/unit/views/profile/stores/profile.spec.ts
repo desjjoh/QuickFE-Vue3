@@ -4,7 +4,7 @@ import {
   AccountActivityDetailDto,
   AccountActivitySummaryPageDto,
   type AuditRecord,
-} from '@/library/models/audit'
+} from '@/api/models/audit'
 import { buildAudit } from '@test/support/fixtures'
 import { useProfileStore } from '@/views/profile/stores/profile'
 import { deferred as rejectable } from '@test/support/async'
@@ -21,7 +21,7 @@ const mocks = vi.hoisted(() => ({
     getValidCsrfToken: vi.fn(),
   },
 }))
-vi.mock('@/shared/api/useLocalhostAPI', () => ({
+vi.mock('@/api/useLocalhostAPI', () => ({
   useLocalHostAPI: () => ({
     account: { activity: mocks.activity, activityDetail: mocks.activityDetail },
   }),

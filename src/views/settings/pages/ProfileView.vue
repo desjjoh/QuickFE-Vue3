@@ -25,12 +25,12 @@
         </template>
 
         <template v-if="!authenticatedUser.profile.media.avatar">
-          <IconButton :icon="Plus" :variant="$variant" tone="success" @click="updateAvatar" />
+          <IconButton :icon="Plus" variant="surface" tone="success" @click="updateAvatar" />
         </template>
 
         <template v-else>
-          <IconButton :icon="Pen" :variant="$variant" tone="warning" @click="updateAvatar" />
-          <IconButton :icon="Trash2" :variant="$variant" tone="danger" @click="deleteAvatar" />
+          <IconButton :icon="Pen" variant="surface" tone="warning" @click="updateAvatar" />
+          <IconButton :icon="Trash2" variant="surface" tone="danger" @click="deleteAvatar" />
         </template>
       </SettingsListItem>
     </SettingsSection>
@@ -58,7 +58,7 @@
         </template>
 
         <BaseButton
-          :variant="$variant"
+          variant="surface"
           tone="neutral"
           @click="(_: MouseEvent) => updateProfileDetails(authenticatedUser)"
         >
@@ -84,7 +84,7 @@
         </template>
 
         <BaseButton
-          :variant="$variant"
+          variant="surface"
           tone="neutral"
           @click="(_: MouseEvent) => updateCountry(authenticatedUser)"
         >
@@ -106,7 +106,7 @@
         </template>
 
         <BaseButton
-          :variant="$variant"
+          variant="surface"
           tone="neutral"
           @click="(_: MouseEvent) => updateTimezone(authenticatedUser)"
         >
@@ -153,7 +153,7 @@
         <template v-if="!authenticatedUser.profile.contact.phone">
           <IconButton
             :icon="Plus"
-            :variant="$variant"
+            variant="surface"
             tone="success"
             @click="(_: MouseEvent) => updatePhone(authenticatedUser)"
           />
@@ -162,11 +162,11 @@
         <template v-else>
           <IconButton
             :icon="Pen"
-            :variant="$variant"
+            variant="surface"
             tone="warning"
             @click="(_: MouseEvent) => updatePhone(authenticatedUser)"
           />
-          <IconButton :icon="Trash2" :variant="$variant" tone="danger" @click="deletePhone" />
+          <IconButton :icon="Trash2" variant="surface" tone="danger" @click="deletePhone" />
         </template>
       </SettingsListItem>
 
@@ -200,7 +200,7 @@
         <template v-if="!contactValues.hasAddress">
           <IconButton
             :icon="Plus"
-            :variant="$variant"
+            variant="surface"
             tone="success"
             @click="(_: MouseEvent) => updateAddress(authenticatedUser)"
           />
@@ -209,7 +209,7 @@
         <template v-else>
           <IconButton
             :icon="Pen"
-            :variant="$variant"
+            variant="surface"
             tone="warning"
             @click="(_: MouseEvent) => updateAddress(authenticatedUser)"
           />
@@ -217,7 +217,7 @@
           <IconButton
             v-if="contactValues.hasAddress"
             :icon="Trash2"
-            :variant="$variant"
+            variant="surface"
             tone="danger"
             @click="deleteAddress"
           />
@@ -231,9 +231,9 @@
 import { computed, useId } from 'vue'
 import { Trash2, Plus, Clock, Pen, CircleCheck } from '@lucide/vue'
 
-import { type LocaleStore, useLocaleStore } from '@/shared/stores/locale.ts'
+import { type LocaleStore, useLocaleStore } from '@/i18n/locale.ts'
 import { useAuthStore, type AuthStore } from '@/shared/stores/auth.ts'
-import type { UserDto } from '@/library/models/user.ts'
+import type { UserDto } from '@/api/models/user.ts'
 import { formatIsoDate, formatLocalizedDateTime } from '@/shared/helpers/date.ts'
 
 import { useReferenceTranslations } from '@/shared/hooks/useReferenceTranslations.ts'
@@ -243,8 +243,6 @@ import IconButton from '@/library/components/buttons/IconButton.vue'
 import FlexBox from '@/library/components/flex/FlexBox.vue'
 import BlockText from '@/library/components/text/BlockText.vue'
 import BaseButton from '@/library/components/buttons/BaseButton.vue'
-
-import { $variant } from '../config/settings.ts'
 
 import SettingsLayout from '../layouts/SettingsLayout.vue'
 import SettingsSection from '../layouts/SettingsSection.vue'
